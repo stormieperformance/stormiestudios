@@ -6,7 +6,7 @@
 <title>Masters Gym Built by Stormie Studios</title>
 <meta name="description" content="How Masters Gym Stockholm's site was rebuilt: bilingual, conversion-focused, self-service CMS. Built by Stormie Studios." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -301,6 +301,159 @@ footer { padding:24px 0;display:flex;justify-content:space-between;align-items:c
   footer{flex-direction:column;gap:8px;text-align:center}
   .hide-mobile{display:none}
 }
+
+/* INSIDE THE CMS */
+.cms { padding: 88px 0; border-bottom: 1px solid var(--line); }
+.cms-title { font-family: var(--serif); font-size: clamp(34px, 4vw, 52px); font-weight: 300; line-height: 1.1; margin: 18px 0 20px; max-width: 18ch; }
+.cms-title em { font-style: italic; color: var(--muted); }
+.cms-intro { font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.85; max-width: 600px; margin-bottom: 40px; }
+.cms-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 28px; }
+.cms-stat { background: var(--bg); padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 8px; }
+.cms-stat-num { font-family: var(--serif); font-style: italic; font-size: 48px; line-height: 1; color: var(--gold-bright); }
+.cms-stat-num small { font-size: 22px; margin-left: 2px; }
+.cms-stat-label { font-size: 12px; color: var(--muted); line-height: 1.55; }
+.cms-map { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 64px; }
+.cms-chip { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 8px 14px; transition: color .25s, border-color .25s; }
+.cms-chip.is-hot { color: var(--gold-bright); border-color: var(--gold-line); }
+.cms-chip.is-sheet { border-style: dashed; }
+.cms-section-in .cms-chip { animation: cmsChip .6s both; }
+
+.cms-tour { border: 1px solid var(--line); background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,169,110,.07), transparent 70%), var(--bg2); padding: 28px 28px 22px; }
+.cms-tour-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+.cms-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.cms-tab { background: none; border: 1px solid var(--line); color: var(--muted); font-family: var(--sans); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; padding: 9px 14px; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.cms-tab:hover { color: var(--text); }
+.cms-tab.active { color: var(--bg); background: var(--gold); border-color: var(--gold); }
+
+.cms-stage { display: grid; grid-template-columns: 1fr 56px 300px; align-items: center; gap: 0; }
+.cms-editor { background: #f7f7f5; color: #1a1a1a; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; min-height: 400px; display: flex; flex-direction: column; }
+.cms-editor-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #e9e8e4; border-bottom: 1px solid #dddbd5; font-size: 11px; color: #6b6b66; }
+.cms-editor-bar i { width: 9px; height: 9px; border-radius: 50%; background: #cfcdc6; display: block; }
+.cms-editor-bar span { margin-left: 8px; }
+.cms-editor-doc { padding: 16px 20px 4px; font-size: 12px; color: #6b6b66; display: flex; align-items: center; gap: 8px; }
+.cms-editor-doc b { color: #1a1a1a; font-size: 15px; font-weight: 600; }
+.cms-editor-fields { padding: 8px 20px 12px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.cms-field label { display: block; font-size: 11px; font-weight: 600; color: #2a2a2a; margin-bottom: 6px; }
+.cms-field label em { font-style: normal; font-weight: 400; color: #8a8a84; }
+.cms-input { background: #fff; border: 1px solid #d9d7d0; border-radius: 5px; padding: 9px 11px; font-size: 13px; line-height: 1.5; color: #1a1a1a; min-height: 37px; white-space: pre-wrap; word-break: break-word; transition: border-color .2s, box-shadow .2s; }
+.cms-input.is-area { min-height: 86px; font-size: 12px; }
+.cms-input.is-focus { border-color: #3b6bea; box-shadow: 0 0 0 3px rgba(59,107,234,.15); }
+.cms-input.is-focus::after { content: ''; display: inline-block; width: 1.5px; height: 1.05em; background: #3b6bea; vertical-align: text-bottom; margin-left: 1px; animation: cmsCaret 1s steps(1) infinite; }
+.cms-input.is-image { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #6b6b66; }
+.cms-input.is-image i { width: 46px; height: 30px; border-radius: 3px; background: linear-gradient(135deg,#2b2b2b,#555); display: block; }
+.cms-editor-foot { display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 12px 20px; border-top: 1px solid #e3e1db; }
+.cms-saved { font-size: 11px; color: #3f8f5b; opacity: 0; transition: opacity .3s; }
+.cms-saved.on { opacity: 1; }
+.cms-publish { background: #2a2a2a; color: #fff; border: 0; border-radius: 5px; padding: 9px 18px; font-size: 12px; font-weight: 600; font-family: inherit; transition: transform .15s, background .2s; }
+.cms-publish.is-press { transform: scale(.94); background: #3f8f5b; }
+
+.cms-arrow { display: flex; justify-content: center; }
+.cms-arrow span { width: 30px; height: 1px; background: var(--gold-line); position: relative; }
+.cms-arrow span::after { content: ''; position: absolute; right: 0; top: -3px; border: 3.5px solid transparent; border-left: 6px solid var(--gold); border-right: 0; }
+.cms-arrow.is-pulse span { animation: cmsPulse .9s ease; }
+
+.cms-phone { position: relative; width: 300px; height: 600px; border-radius: 42px; background: #050505; padding: 12px; box-shadow: 0 0 0 1.5px #2c2c2a, 0 40px 80px -30px rgba(0,0,0,.85), 0 0 60px -20px rgba(201,169,110,.25); justify-self: end; }
+.cms-phone-notch { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 84px; height: 22px; border-radius: 12px; background: #000; z-index: 5; }
+.cms-phone-screen { position: relative; width: 100%; height: 100%; border-radius: 31px; overflow: hidden; background: #0a0a0a; color: #f0ede6; font-family: 'DM Sans', sans-serif; }
+
+/* Phone: Masters Gym look */
+.mg { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.mg-banner { background: #111; color: #fff; text-align: center; font-size: 9.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 0 14px; max-height: 0; overflow: hidden; transition: max-height .55s cubic-bezier(.2,.8,.2,1), padding .55s; flex-shrink: 0; }
+.mg-banner.on { max-height: 80px; padding: 46px 14px 10px; }
+.mg-banner-text { display: block; transition: opacity .25s; }
+.mg-banner-text.fade { opacity: 0; }
+.mg-banner-more { display: inline-block; margin-top: 4px; color: #74C1BB; text-decoration: underline; text-underline-offset: 2px; font-size: 8.5px; }
+.mg-dots { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: middle; }
+.mg-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.3); display: block; transition: background .25s; }
+.mg-dots i.on { background: #74C1BB; }
+.mg-nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; padding-top: 44px; border-bottom: 1px solid rgba(255,255,255,.06); flex-shrink: 0; transition: padding .55s; }
+.mg-banner.on + .mg-nav { padding-top: 14px; }
+.mg-logo { font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 17px; letter-spacing: .02em; }
+.mg-logo b { color: #74C1BB; }
+.mg-burger { width: 18px; height: 9px; border-top: 1.5px solid #fff; border-bottom: 1.5px solid #fff; }
+.mg-lang { font-size: 9px; letter-spacing: .14em; color: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.2); border-radius: 20px; padding: 3px 8px; margin-right: 10px; transition: color .3s, border-color .3s; }
+.mg-lang.on { color: #74C1BB; border-color: #74C1BB; }
+.mg-hero { position: relative; flex: 1; padding: 26px 18px; background: radial-gradient(ellipse 120% 70% at 30% 20%, rgba(116,193,187,.16), transparent 70%), linear-gradient(180deg, #161616, #0a0a0a); overflow: hidden; }
+.mg-hero h4 { font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 44px; line-height: .88; text-transform: uppercase; color: rgba(240,237,230,.9); }
+.mg-hero h4 span { color: #74C1BB; }
+.mg-hero p { font-size: 11px; color: rgba(240,237,230,.55); line-height: 1.6; margin-top: 14px; max-width: 220px; }
+.mg-cta { display: inline-block; margin-top: 16px; background: #74C1BB; color: #0a0a0a; font-size: 10px; font-weight: 700; letter-spacing: .08em; padding: 10px 16px; border-radius: 30px; }
+
+.mg-modal { position: absolute; inset: 0; background: rgba(0,0,0,.7); display: flex; align-items: center; justify-content: center; padding: 14px; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 3; }
+.mg-modal.on { opacity: 1; }
+.mg-modal-box { background: #141414; border-radius: 12px; overflow: hidden; width: 100%; transform: scale(.94); transition: transform .3s; }
+.mg-modal.on .mg-modal-box { transform: scale(1); }
+.mg-modal-img { height: 110px; background: linear-gradient(90deg, #0a0a0a 30%, rgba(10,10,10,.2)), radial-gradient(circle at 75% 40%, #3a3a38, #151515); position: relative; padding: 14px; }
+.mg-modal-img b { font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 24px; line-height: .9; text-transform: uppercase; display: block; max-width: 150px; }
+.mg-modal-img b span { color: #74C1BB; display: block; font-size: 34px; }
+.mg-modal-body { padding: 14px 16px 16px; }
+.mg-modal-body h5 { font-size: 13px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+.mg-modal-body p { font-size: 10.5px; color: rgba(240,237,230,.7); line-height: 1.55; white-space: pre-line; }
+.mg-sms-btn { display: block; text-align: center; margin-top: 12px; background: #74C1BB; color: #0a0a0a; font-size: 10px; font-weight: 800; letter-spacing: .06em; padding: 11px; border-radius: 8px; transition: transform .15s; }
+.mg-sms-btn.is-press { transform: scale(.95); }
+
+.mg-sms { position: absolute; inset: 0; background: #f2f2f7; color: #111; z-index: 4; transform: translateY(100%); transition: transform .5s cubic-bezier(.2,.8,.2,1); display: flex; flex-direction: column; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.mg-sms.on { transform: translateY(0); }
+.mg-sms-head { text-align: center; padding: 44px 0 10px; border-bottom: 1px solid #ddd; background: #fafafa; font-size: 11px; color: #666; }
+.mg-sms-head b { display: block; color: #111; font-size: 12px; margin-top: 3px; }
+.mg-sms-body { flex: 1; }
+.mg-sms-compose { margin: 10px; background: #fff; border: 1px solid #d6d6db; border-radius: 16px; padding: 9px 12px; font-size: 11px; line-height: 1.45; white-space: pre-line; display: flex; gap: 8px; align-items: flex-end; }
+.mg-sms-compose span { flex: 1; }
+.mg-sms-compose i { width: 22px; height: 22px; border-radius: 50%; background: #2f7cf6; flex-shrink: 0; display: block; position: relative; }
+.mg-sms-compose i::after { content: ''; position: absolute; left: 7px; top: 5px; border: 4px solid transparent; border-bottom: 6px solid #fff; border-top: 0; }
+
+.mg-coach { position: absolute; inset: 0; overflow: hidden; padding: 44px 0 0; }
+.mg-coach-photo { height: 150px; background: radial-gradient(circle at 50% 38%, #4a4a46 0 22%, transparent 23%), radial-gradient(ellipse 50% 40% at 50% 100%, #3a3a37 0 70%, transparent 71%), linear-gradient(180deg, #232321, #121211); position: relative; }
+.mg-coach-photo::after { content: 'COACH'; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 11px; letter-spacing: .1em; color: #74C1BB; }
+.mg-coach-info { padding: 14px 18px 18px; text-align: center; }
+.mg-coach-pill { display: inline-block; font-size: 7.5px; letter-spacing: .16em; text-transform: uppercase; color: #74C1BB; border: 1px solid rgba(116,193,187,.4); padding: 4px 9px; margin-bottom: 8px; }
+.mg-coach-name { font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 34px; line-height: 1; }
+.mg-coach-bio { text-align: left; margin-top: 10px; font-size: 9.5px; line-height: 1.6; color: rgba(240,237,230,.72); }
+.mg-coach-bio > * { opacity: 0; transform: translateY(6px); transition: opacity .45s, transform .45s; }
+.mg-coach-bio > .in { opacity: 1; transform: none; }
+.mg-coach-bio .lead { font-size: 11px; color: rgba(240,237,230,.95); margin-bottom: 8px; }
+.mg-coach-bio blockquote { border-left: 2px solid rgba(116,193,187,.6); padding-left: 9px; font-style: italic; margin: 8px 0; color: rgba(240,237,230,.9); }
+.mg-coach-bio ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 8px 0 0; }
+.mg-coach-bio li { border-left: 2px solid rgba(116,193,187,.3); padding-left: 7px; }
+.mg-coach-bio li b { display: block; font-size: 7.5px; letter-spacing: .12em; color: #f0ede6; }
+.mg-coach-bio li span { color: #74C1BB; font-size: 8.5px; }
+
+.mg-tap { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.35); border: 2px solid rgba(255,255,255,.75); transform: translate(-50%,-50%) scale(.4); opacity: 0; pointer-events: none; z-index: 9; }
+.mg-tap.go { animation: cmsTap .7s ease; }
+
+.cms-caption-row { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.cms-play { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--gold-line); background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cms-play-icon { width: 10px; height: 11px; border-left: 3px solid var(--gold); border-right: 3px solid var(--gold); }
+.cms-play.is-paused .cms-play-icon { width: 0; height: 0; border: 6px solid transparent; border-left: 9px solid var(--gold); border-right: 0; margin-left: 3px; }
+.cms-caption { flex: 1; font-family: var(--serif); font-size: 19px; font-style: italic; color: var(--text); line-height: 1.35; min-height: 1.35em; transition: opacity .25s; }
+.cms-caption.fade { opacity: 0; }
+.cms-progress { font-size: 10px; letter-spacing: .16em; color: var(--muted2); white-space: nowrap; }
+.cms-note { font-size: 11px; color: var(--muted2); margin-top: 12px; line-height: 1.6; }
+
+@keyframes cmsCaret { 50% { opacity: 0; } }
+@keyframes cmsPulse { 0% { box-shadow: 0 0 0 0 rgba(201,169,110,.0); } 40% { background: var(--gold-bright); box-shadow: 0 0 12px 2px rgba(201,169,110,.6); } 100% { box-shadow: none; } }
+@keyframes cmsTap { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.4); } 30% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.5); } }
+@keyframes cmsChip { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+  .cms-stage { grid-template-columns: 1fr; gap: 18px; }
+  .cms-arrow { transform: rotate(90deg); height: 20px; }
+  .cms-phone { justify-self: center; }
+  .cms-editor { min-height: 0; }
+}
+@media (max-width: 768px) {
+  .cms-stats { grid-template-columns: 1fr; }
+  .cms-tour { padding: 20px 16px 18px; margin: 0 -8px; }
+  .cms-caption { font-size: 16px; }
+  .cms-phone { width: 250px; height: 500px; border-radius: 36px; }
+  .cms-phone-screen { border-radius: 26px; }
+  .cms-tour { display: flex; flex-direction: column; }
+  .cms-tour-head { order: 0; margin-bottom: 16px; }
+  .cms-caption-row { order: 1; margin: 0 0 18px; padding: 0 0 14px; border-top: 0; border-bottom: 1px solid var(--line); }
+  .cms-stage { order: 2; }
+  .cms-note { order: 3; }
+  .cms-editor-fields { gap: 10px; }
+}
 </style>
 </head>
 <body>
@@ -419,6 +572,61 @@ footer { padding:24px 0;display:flex;justify-content:space-between;align-items:c
       <p class="system-desc" data-i18n="s8_desc">Every page works in Swedish and English from one system. Fully usable with a keyboard, readable by screen readers, and set up to actually get found on Google.</p>
     </div>
 
+  </div>
+</section>
+
+<!-- INSIDE THE CMS -->
+<section class="cms" id="cms">
+  <span class="section-label" data-i18n="cms_label">Inside the content system</span>
+  <h2 class="cms-title" data-i18n="cms_title">The club runs the site. <em>Not the other way around.</em></h2>
+  <p class="cms-intro" data-i18n="cms_intro">Almost everything a visitor sees is edited by the gym itself in Sanity Studio: plain text fields, no code, no formatting rules to remember. The site does the design work: it turns what they type into paragraphs, merit lists, rotating banners and ready-to-send text messages.</p>
+
+  <div class="cms-stats">
+    <div class="cms-stat"><span class="cms-stat-num">12</span><span class="cms-stat-label" data-i18n="cms_stat1">content types the gym edits itself</span></div>
+    <div class="cms-stat"><span class="cms-stat-num">2</span><span class="cms-stat-label" data-i18n="cms_stat2">languages on every field, Swedish and English</span></div>
+    <div class="cms-stat"><span class="cms-stat-num">~60<small>s</small></span><span class="cms-stat-label" data-i18n="cms_stat3">from Publish to live on the site</span></div>
+  </div>
+
+  <div class="cms-map" aria-label="Content the gym manages">
+    <span class="cms-chip" data-i18n="cms_c1">News</span>
+    <span class="cms-chip is-hot" data-i18n="cms_c2">Campaigns</span>
+    <span class="cms-chip" data-i18n="cms_c3">Prices</span>
+    <span class="cms-chip is-hot" data-i18n="cms_c4">Coach profiles</span>
+    <span class="cms-chip" data-i18n="cms_c5">Classes</span>
+    <span class="cms-chip" data-i18n="cms_c6">Homepage hero</span>
+    <span class="cms-chip" data-i18n="cms_c7">About</span>
+    <span class="cms-chip" data-i18n="cms_c8">FAQ</span>
+    <span class="cms-chip" data-i18n="cms_c9">Contact &amp; hours</span>
+    <span class="cms-chip" data-i18n="cms_c10">Footer</span>
+    <span class="cms-chip" data-i18n="cms_c11">Corporate page</span>
+    <span class="cms-chip" data-i18n="cms_c12">Kids &amp; junior page</span>
+    <span class="cms-chip is-sheet" data-i18n="cms_c13">+ Weekly schedule (Google Sheet)</span>
+  </div>
+
+  <div class="cms-tour" id="cmsTour">
+    <div class="cms-tour-head">
+      <span class="section-label" data-i18n="cms_tour_label">Watch it work</span>
+      <div class="cms-tabs" role="tablist" id="cmsTabs"></div>
+    </div>
+    <div class="cms-stage">
+      <div class="cms-editor" aria-hidden="true">
+        <div class="cms-editor-bar"><i></i><i></i><i></i><span>Sanity Studio · Masters Gym</span></div>
+        <div class="cms-editor-doc" id="cmsDoc"></div>
+        <div class="cms-editor-fields" id="cmsFields"></div>
+        <div class="cms-editor-foot"><span class="cms-saved" id="cmsSaved"></span><button type="button" class="cms-publish" id="cmsPublish" tabindex="-1">Publish</button></div>
+      </div>
+      <div class="cms-arrow" aria-hidden="true"><span></span></div>
+      <div class="cms-phone" aria-hidden="true">
+        <div class="cms-phone-notch"></div>
+        <div class="cms-phone-screen" id="cmsScreen"></div>
+      </div>
+    </div>
+    <div class="cms-caption-row">
+      <button type="button" class="cms-play" id="cmsPlay" aria-label="Pause"><span class="cms-play-icon"></span></button>
+      <p class="cms-caption" id="cmsCaption" aria-live="polite"></p>
+      <span class="cms-progress" id="cmsProgress"></span>
+    </div>
+    <p class="cms-note" data-i18n="cms_note">An illustration of the real editing flow, built from the club's actual content. Every behaviour shown is live on the site today.</p>
   </div>
 </section>
 
@@ -583,6 +791,13 @@ footer { padding:24px 0;display:flex;justify-content:space-between;align-items:c
 <script>
 const I18N = {
   en: {
+    cms_label:"Inside the content system",
+    cms_title:'The club runs the site. <em>Not the other way around.</em>',
+    cms_intro:"Almost everything a visitor sees is edited by the gym itself in Sanity Studio: plain text fields, no code, no formatting rules to remember. The site does the design work: it turns what they type into paragraphs, merit lists, rotating banners and ready-to-send text messages.",
+    cms_stat1:"content types the gym edits itself", cms_stat2:"languages on every field, Swedish and English", cms_stat3:"from Publish to live on the site",
+    cms_c1:"News", cms_c2:"Campaigns", cms_c3:"Prices", cms_c4:"Coach profiles", cms_c5:"Classes", cms_c6:"Homepage hero", cms_c7:"About", cms_c8:"FAQ", cms_c9:"Contact &amp; hours", cms_c10:"Footer", cms_c11:"Corporate page", cms_c12:"Kids &amp; junior page", cms_c13:"+ Weekly schedule (Google Sheet)",
+    cms_tour_label:"Watch it work",
+    cms_note:"An illustration of the real editing flow, built from the club's actual content. Every behaviour shown is live on the site today.",
     nav_cta:"Work with us",
     hero_eyebrow:"Client project · Kickboxing & Muay Thai club",
     hero_title:'Masters <span class="gold-shimmer">Gym.</span>',
@@ -635,6 +850,13 @@ const I18N = {
     cta_btn:"Request a consultation", ft_back:"Back to index"
   },
   sv: {
+    cms_label:"Inuti innehållssystemet",
+    cms_title:'Klubben styr sajten. <em>Inte tvärtom.</em>',
+    cms_intro:"Nästan allt en besökare ser redigerar gymmet själva i Sanity Studio: vanliga textfält, ingen kod, inga formateringsregler att komma ihåg. Sajten sköter designen: den gör om det de skriver till stycken, meritlistor, roterande banners och färdigskrivna sms.",
+    cms_stat1:"innehållstyper som gymmet redigerar själva", cms_stat2:"språk i varje fält, svenska och engelska", cms_stat3:"från Publicera till live på sajten",
+    cms_c1:"Nyheter", cms_c2:"Kampanjer", cms_c3:"Priser", cms_c4:"Coachprofiler", cms_c5:"Pass", cms_c6:"Startsidans hero", cms_c7:"Om oss", cms_c8:"FAQ", cms_c9:"Kontakt &amp; tider", cms_c10:"Sidfot", cms_c11:"Företagssidan", cms_c12:"Barn- &amp; juniorsidan", cms_c13:"+ Veckoschema (Google Sheet)",
+    cms_tour_label:"Se hur det funkar",
+    cms_note:"En illustration av det riktiga redigeringsflödet, byggd på klubbens faktiska innehåll. Allt som visas fungerar på sajten i dag.",
     nav_cta:"Jobba med oss",
     hero_eyebrow:"Kunduppdrag · Kickboxning & Thaiboxningsklubb",
     hero_title:'Masters <span class="gold-shimmer">Gym.</span>',
@@ -700,6 +922,222 @@ function setLang(lang) {
   try { localStorage.setItem('sp-lang', lang); } catch(e) {}
 }
 
+
+/* CMS tour: editor on the left types real content, the phone on the right shows what the live site does with it. */
+function initCmsTour() {
+  const root = document.getElementById('cmsTour');
+  if (!root) return;
+  const $ = id => document.getElementById(id);
+  const tabsEl = $('cmsTabs'), docEl = $('cmsDoc'), fieldsEl = $('cmsFields'), screen = $('cmsScreen');
+  const capEl = $('cmsCaption'), progEl = $('cmsProgress'), playBtn = $('cmsPlay'), pubBtn = $('cmsPublish'), savedEl = $('cmsSaved');
+  const arrow = root.querySelector('.cms-arrow');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const L = () => (document.documentElement.lang === 'sv' ? 'sv' : 'en');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  let runId = 0, paused = reduce, inView = false, current = 0, stepNow = 0, stepTotal = 0;
+
+  // Sleep that respects pause, visibility and scenario switches.
+  function sleep(ms, id) {
+    return new Promise((resolve, reject) => {
+      let left = reduce ? Math.min(ms, 2500) : ms, last = performance.now();
+      (function tick(now) {
+        if (id !== runId) return reject('abort');
+        if (!paused && inView && !document.hidden) left -= now - last;
+        last = now;
+        if (left <= 0) resolve(); else requestAnimationFrame(tick);
+      })(last);
+    });
+  }
+  async function type(el, text, id, speed) {
+    el.classList.add('is-focus');
+    if (reduce) { el.textContent = text; await sleep(200, id); el.classList.remove('is-focus'); return; }
+    el.textContent = '';
+    for (const ch of text) { el.textContent += ch; await sleep(ch === '\n' ? 160 : (speed || 32), id); }
+    await sleep(250, id);
+    el.classList.remove('is-focus');
+  }
+  function caption(t, n) {
+    capEl.classList.add('fade');
+    setTimeout(() => { capEl.textContent = t[L()]; capEl.classList.remove('fade'); }, reduce ? 0 : 200);
+    stepNow = n; progEl.textContent = String(n).padStart(2, '0') + ' / ' + String(stepTotal).padStart(2, '0');
+  }
+  async function publish(id) {
+    pubBtn.classList.add('is-press');
+    await sleep(220, id);
+    pubBtn.classList.remove('is-press');
+    savedEl.textContent = L() === 'sv' ? '✓ Publicerad' : '✓ Published';
+    savedEl.classList.add('on');
+    arrow.classList.remove('is-pulse'); void arrow.offsetWidth; arrow.classList.add('is-pulse');
+    await sleep(600, id);
+  }
+  async function tap(sel, id) {
+    const target = screen.querySelector(sel); if (!target) return;
+    const s = screen.getBoundingClientRect(), r = target.getBoundingClientRect();
+    const dot = screen.querySelector('.mg-tap');
+    dot.style.left = (r.left - s.left + r.width / 2) + 'px'; dot.style.top = (r.top - s.top + r.height / 2) + 'px';
+    dot.classList.remove('go'); void dot.offsetWidth; dot.classList.add('go');
+    await sleep(380, id);
+  }
+
+  function field(label, opts) {
+    opts = opts || {};
+    const f = document.createElement('div'); f.className = 'cms-field';
+    f.innerHTML = '<label>' + label + (opts.hint ? ' <em>' + opts.hint + '</em>' : '') + '</label><div class="cms-input' + (opts.area ? ' is-area' : '') + (opts.image ? ' is-image' : '') + '"></div>';
+    fieldsEl.appendChild(f);
+    const inp = f.querySelector('.cms-input');
+    if (opts.value) inp.textContent = opts.value;
+    return inp;
+  }
+  function setDoc(type, title) { docEl.innerHTML = '<span>' + type + ' /</span><b>' + esc(title) + '</b>'; }
+  function phoneSite() {
+    screen.innerHTML =
+      '<div class="mg">' +
+        '<div class="mg-banner" id="mgBanner"><span class="mg-banner-text" id="mgBannerText"></span><span class="mg-banner-more" id="mgMore"></span><span class="mg-dots" id="mgDots"></span></div>' +
+        '<div class="mg-nav"><span class="mg-logo">MASTERS <b>GYM</b></span><span style="display:flex;align-items:center"><span class="mg-lang" id="mgLang">SV</span><span class="mg-burger"></span></span></div>' +
+        '<div class="mg-hero"><h4>Where<br><span>everyone</span><br>is equal</h4><p id="mgHeroP">Kick- och thaiboxning för alla nivåer. Från nybörjare till världsmästare.</p><span class="mg-cta" id="mgHeroCta">BOKA PROVPASS</span></div>' +
+      '</div>' +
+      '<div class="mg-modal" id="mgModal"><div class="mg-modal-box"><div class="mg-modal-img" id="mgModalImg"></div><div class="mg-modal-body"><h5 id="mgModalTitle"></h5><p id="mgModalText"></p><span class="mg-sms-btn" id="mgSmsBtn"></span></div></div></div>' +
+      '<div class="mg-sms" id="mgSms"><div class="mg-sms-head">Masters Gym<b>070 942 72 80</b></div><div class="mg-sms-body"></div><div class="mg-sms-compose"><span id="mgSmsText"></span><i></i></div></div>' +
+      '<span class="mg-tap"></span>';
+  }
+  const q = id => screen.querySelector('#' + id);
+  function banner(text, more, dots, on) {
+    q('mgBannerText').textContent = text; q('mgMore').textContent = more;
+    q('mgDots').innerHTML = dots ? dots.map(d => '<i' + (d ? ' class="on"' : '') + '></i>').join('') : '';
+    q('mgBanner').classList.toggle('on', on !== false);
+  }
+  function modal(o) {
+    q('mgModalImg').innerHTML = o.img;
+    q('mgModalTitle').textContent = o.title; q('mgModalText').textContent = o.text; q('mgSmsBtn').textContent = o.btn;
+    q('mgModal').classList.add('on');
+  }
+  function reset() { fieldsEl.innerHTML = ''; savedEl.classList.remove('on'); savedEl.textContent = ''; }
+
+  const OFFER1 = { banner: 'Morgon & lunch: 350 kr/mån', details: 'Tis & tor kl. 07.00\nMån, ons & fre kl. 12.00\n6 mån avtal för nya medlemmar.' };
+  const OFFER2 = { banner: 'Prova gratis v.3–4 + upp till 2 mån gratis', details: 'Barn, ungdom och vuxna.\nSms:a ditt namn och din ålder.' };
+  const IMG1 = '<b>Träna före jobbet <span>350 KR</span></b>', IMG2 = '<b>Prova gratis <span>+2 MÅN</span></b>';
+
+  const SCENARIOS = [
+    { tab: { en: 'Launch a campaign', sv: 'Starta en kampanj' }, steps: 8, run: async id => {
+      reset(); setDoc('Offer / Kampanj', 'Morgon & lunch HT26'); phoneSite();
+      const b = field('Banner text'), d = field('Details', { area: true }), img = field('Image', { image: true }), end = field('End date');
+      caption({ en: 'Type a short headline for the banner.', sv: 'Skriv en kort rubrik till bannern.' }, 1); await sleep(500, id);
+      await type(b, OFFER1.banner, id);
+      caption({ en: 'Add the details. Line breaks are kept exactly as written.', sv: 'Lägg till detaljerna. Radbrytningar behålls som de skrivs.' }, 2);
+      await type(d, OFFER1.details, id, 24);
+      caption({ en: 'Drop in an image and pick an end date.', sv: 'Lägg in en bild och välj ett slutdatum.' }, 3);
+      img.innerHTML = '<i></i>Erbjudande-morgon-lunch.jpg'; await sleep(500, id);
+      await type(end, '31 jan 2027', id, 60);
+      caption({ en: 'Hit Publish.', sv: 'Tryck på Publicera.' }, 4); await sleep(500, id);
+      await publish(id); banner(OFFER1.banner, 'LÄS MER →');
+      caption({ en: 'It is live: a banner across every page of the site.', sv: 'Den är live: en banner överst på varje sida.' }, 5); await sleep(2200, id);
+      caption({ en: 'Tap it and the campaign opens with its own image and text.', sv: 'Ett tryck öppnar kampanjen med egen bild och text.' }, 6);
+      await tap('#mgBanner', id);
+      modal({ img: IMG1, title: OFFER1.banner, text: OFFER1.details, btn: 'SMS:A OSS, TEXTEN ÄR KLAR' }); await sleep(2400, id);
+      caption({ en: 'On a phone, the button opens a text message that is already written.', sv: 'På mobilen öppnar knappen ett sms som redan är skrivet.' }, 7);
+      await tap('#mgSmsBtn', id);
+      q('mgSmsText').textContent = 'Hej! Jag vill boka en gratis provträning. Jag såg erbjudandet på hemsidan: ' + OFFER1.banner + '\nMitt namn är: ';
+      q('mgSms').classList.add('on'); await sleep(3200, id);
+      caption({ en: 'When the end date passes, the campaign takes itself down.', sv: 'När slutdatumet passerat plockar kampanjen ner sig själv.' }, 8);
+      q('mgSms').classList.remove('on'); q('mgModal').classList.remove('on'); await sleep(700, id);
+      q('mgBanner').classList.remove('on'); await sleep(2400, id);
+    } },
+    { tab: { en: 'Two at once', sv: 'Två samtidigt' }, steps: 5, run: async id => {
+      reset(); setDoc('Offer / Kampanj', 'Vinter 2027'); phoneSite(); banner(OFFER1.banner, 'LÄS MER →');
+      const b = field('Banner text'), d = field('Details', { area: true }), end = field('End date');
+      caption({ en: 'A second campaign? Just create another one.', sv: 'En kampanj till? Skapa bara en till.' }, 1); await sleep(600, id);
+      await type(b, OFFER2.banner, id); await type(d, OFFER2.details, id, 24); await type(end, '31 jan 2027', id, 60);
+      caption({ en: 'Publish, and nothing on the site needs rearranging.', sv: 'Publicera, inget på sajten behöver flyttas om.' }, 2); await sleep(400, id);
+      await publish(id); banner(OFFER2.banner, 'LÄS MER →', [1, 0]);
+      caption({ en: 'Both run at once. The banner rotates between them, without the page jumping.', sv: 'Båda körs samtidigt. Bannern växlar mellan dem utan att sidan hoppar.' }, 3);
+      for (let i = 0; i < 3; i++) {
+        await sleep(1900, id);
+        q('mgBannerText').classList.add('fade'); await sleep(250, id);
+        const two = i % 2 === 0; banner(two ? OFFER1.banner : OFFER2.banner, 'LÄS MER →', two ? [0, 1] : [1, 0]);
+        q('mgBannerText').classList.remove('fade');
+      }
+      await sleep(1200, id);
+      caption({ en: 'Each opens its own offer. This one asks for age, so the message asks too.', sv: 'Var och en öppnar sitt erbjudande. Det här vill veta åldern, så sms:et frågar också.' }, 4);
+      await tap('#mgBanner', id);
+      modal({ img: IMG2, title: OFFER2.banner, text: OFFER2.details, btn: 'SMS:A OSS, TEXTEN ÄR KLAR' }); await sleep(1800, id);
+      await tap('#mgSmsBtn', id);
+      q('mgSmsText').textContent = 'Hej! Jag vill boka en gratis provträning. Jag såg erbjudandet på hemsidan: ' + OFFER2.banner + '\nMitt namn är: \nMin ålder: ';
+      q('mgSms').classList.add('on'); await sleep(3000, id);
+      caption({ en: 'On a computer it opens a booking form instead, tagged with the campaign name.', sv: 'På datorn öppnas ett bokningsformulär i stället, märkt med kampanjens namn.' }, 5);
+      await sleep(3000, id);
+    } },
+    { tab: { en: 'Write a coach bio', sv: 'Skriv en coachtext' }, steps: 5, run: async id => {
+      reset(); setDoc('Coach', 'Thamer');
+      field('Name', { value: 'Thamer' });
+      const bio = field('Bio (Svenska)', { area: true });
+      screen.innerHTML = '<div class="mg-coach"><div class="mg-coach-photo"></div><div class="mg-coach-info"><span class="mg-coach-pill">Head coach · Grundare</span><div class="mg-coach-name">Thamer</div><div class="mg-coach-bio" id="mgBio"></div></div></div><span class="mg-tap"></span>';
+      const raw = 'Thamer är huvudtränaren på Masters Gym, med stora internationella framgångar.\n“Jag älskar kickboxning. Det ger självförtroende och vänner för livet!”\nIRAQ CHAMPION\n1985-1994\nWORLD CUP CHAMPION\n2003\nMaster of Muay Thai\n2009(Ajarn)';
+      caption({ en: 'Coaches paste their bio exactly as they would write it. No formatting, no rules.', sv: 'Coacherna klistrar in sin text precis som de skriver den. Ingen formatering, inga regler.' }, 1);
+      await sleep(400, id); await type(bio, raw, id, 14);
+      caption({ en: 'Publish.', sv: 'Publicera.' }, 2); await sleep(400, id); await publish(id);
+      const out = q('mgBio');
+      out.innerHTML = '<p class="lead">Thamer är huvudtränaren på Masters Gym, med stora internationella framgångar.</p>' +
+        '<blockquote>“Jag älskar kickboxning. Det ger självförtroende och vänner för livet!”</blockquote>' +
+        '<ul><li><b>IRAQ CHAMPION</b><span>1985-1994</span></li><li><b>WORLD CUP CHAMPION</b><span>2003</span></li><li><b>MASTER OF MUAY THAI</b><span>2009 (Ajarn)</span></li></ul>';
+      const parts = out.children;
+      caption({ en: 'The site reads it. The first line becomes the intro…', sv: 'Sajten läser texten. Första raden blir ingress…' }, 3);
+      parts[0].classList.add('in'); await sleep(1700, id);
+      caption({ en: '…anything in quotation marks is styled as a quote…', sv: '…allt inom citattecken blir ett citat…' }, 4);
+      parts[1].classList.add('in'); await sleep(1700, id);
+      caption({ en: '…and titles followed by a year turn into a merit list.', sv: '…och titlar följda av ett årtal blir en meritlista.' }, 5);
+      parts[2].classList.add('in'); await sleep(3600, id);
+    } },
+    { tab: { en: 'Add English', sv: 'Lägg till engelska' }, steps: 4, run: async id => {
+      reset(); setDoc('Offer / Kampanj', 'Morgon & lunch HT26'); phoneSite(); banner(OFFER1.banner, 'LÄS MER →');
+      field('Banner text', { value: OFFER1.banner });
+      const en = field('Banner text', { hint: '(English, optional)' });
+      caption({ en: 'Every field has an optional English twin.', sv: 'Varje fält har en valfri engelsk tvilling.' }, 1); await sleep(600, id);
+      await type(en, 'Morning & lunch: 350 SEK/month', id);
+      await publish(id);
+      caption({ en: 'Visitors who switch to English get the English version.', sv: 'Besökare som byter till engelska får den engelska versionen.' }, 2);
+      await tap('#mgLang', id);
+      q('mgLang').textContent = 'EN'; q('mgLang').classList.add('on');
+      q('mgBannerText').classList.add('fade'); await sleep(250, id);
+      banner('Morning & lunch: 350 SEK/month', 'READ MORE →'); q('mgBannerText').classList.remove('fade');
+      q('mgHeroP').textContent = 'Kickboxing and Muay Thai for all levels. From beginners to world champions.'; q('mgHeroCta').textContent = 'BOOK A TRIAL';
+      await sleep(2000, id);
+      caption({ en: 'Buttons and the prefilled text message switch language too.', sv: 'Knappar och det förskrivna sms:et byter också språk.' }, 3);
+      await tap('#mgBanner', id);
+      modal({ img: IMG1, title: 'Morning & lunch: 350 SEK/month', text: 'Tue & Thu at 07.00\nMon, Wed & Fri at 12.00\n6-month agreement for new members.', btn: 'TEXT US, MESSAGE IS READY' });
+      await sleep(1800, id); await tap('#mgSmsBtn', id);
+      q('mgSmsText').textContent = 'Hi! I would like to book a free trial class. I saw this offer on your website: Morning & lunch: 350 SEK/month\nMy name is: ';
+      q('mgSms').classList.add('on'); await sleep(2800, id);
+      caption({ en: 'Leave the English field empty and the Swedish text is shown instead. Nothing breaks.', sv: 'Lämnas det engelska fältet tomt visas den svenska texten. Inget går sönder.' }, 4);
+      await sleep(3200, id);
+    } }
+  ];
+
+  function renderTabs() {
+    tabsEl.innerHTML = SCENARIOS.map((s, i) => '<button type="button" role="tab" class="cms-tab' + (i === current ? ' active' : '') + '" aria-selected="' + (i === current) + '" data-i="' + i + '">' + s.tab[L()] + '</button>').join('');
+    tabsEl.querySelectorAll('.cms-tab').forEach(b => b.addEventListener('click', () => { paused = false; syncPlay(); start(Number(b.dataset.i)); }));
+  }
+  function syncPlay() {
+    playBtn.classList.toggle('is-paused', paused);
+    playBtn.setAttribute('aria-label', paused ? (L() === 'sv' ? 'Spela' : 'Play') : (L() === 'sv' ? 'Pausa' : 'Pause'));
+  }
+  async function start(i) {
+    const id = ++runId; current = i; stepTotal = SCENARIOS[i].steps; renderTabs();
+    try {
+      await SCENARIOS[i].run(id);
+      await sleep(800, id);
+      if (id === runId) start((i + 1) % SCENARIOS.length);
+    } catch (e) { /* switched scenario */ }
+  }
+  playBtn.addEventListener('click', () => { paused = !paused; syncPlay(); });
+  new MutationObserver(() => { renderTabs(); syncPlay(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; }), { threshold: 0.25 }).observe(root);
+  } else inView = true;
+  syncPlay();
+  start(0);
+}
+
 function initCompare() {
   const track = document.getElementById('compareTrack');
   if (!track) return;
@@ -757,6 +1195,7 @@ function initCraftTabs() {
 
   initCompare();
   initCraftTabs();
+  initCmsTour();
 
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
