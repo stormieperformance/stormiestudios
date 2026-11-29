@@ -236,6 +236,18 @@
 
   .fw-grid.fw-grid-single { grid-template-columns: minmax(0, 400px); justify-content: center; }
   @media (max-width: 900px) { .fw-grid.fw-grid-single { grid-auto-flow: row; grid-template-columns: minmax(0, 340px); overflow: visible; } }
+  .fw-tour { display: grid; grid-template-columns: 1fr 340px; gap: 72px; align-items: center; max-width: 980px; margin: 110px auto 0; }
+  .fw-tour h3 { color: #fff; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; margin: 14px 0 18px; }
+  .fw-tour-text > p { color: rgba(255,255,255,0.62); font-size: 16px; line-height: 1.7; margin: 0; }
+  .fw-tour-list { list-style: none; padding: 0; margin: 26px 0 30px; display: flex; flex-direction: column; gap: 12px; }
+  .fw-tour-list li { position: relative; padding-left: 26px; color: rgba(255,255,255,0.82); font-size: 15px; line-height: 1.55; }
+  .fw-tour-list li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .fw-tour-phone { position: relative; aspect-ratio: 9 / 16; border-radius: 34px; overflow: hidden; background: #111214; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 40px 80px -30px rgba(0,0,0,0.8), 0 0 0 6px #0b0b0b, 0 0 0 7px rgba(255,255,255,0.08); }
+  .fw-tour-phone video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 900px) {
+    .fw-tour { grid-template-columns: 1fr; gap: 40px; margin-top: 80px; }
+    .fw-tour-phone { width: min(320px, 82vw); margin: 0 auto; }
+  }
   .fw-notice { max-width: 640px; margin: 56px auto 0; text-align: center; padding: 56px 32px; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; background: #111214; }
   .fw-notice-title { color: #fff; font-size: clamp(20px, 2.4vw, 26px); margin: 20px 0 10px; }
   .fw-notice-text { color: rgba(255,255,255,0.55); font-size: 15px; line-height: 1.6; margin: 0; }
@@ -427,6 +439,48 @@
     </div>
   </div>
 
+
+  <div class="fw-tour reveal">
+    <div class="fw-tour-text">
+      <p class="eyebrow2 on-dark"><span class="eyebrow2-slash">/</span> <span data-i18n="ft_eyebrow">See it in action</span> <span class="eyebrow2-slash">/</span></p>
+      <h3 data-i18n="ft_h">The club runs the site. Not the other way around.</h3>
+      <p data-i18n="ft_p">Masters Gym edits their own website in plain text fields. No code, no developer, no formatting rules. The site handles the design.</p>
+      <ul class="fw-tour-list">
+        <li data-i18n="ft_l1">Campaigns go live in a minute and take themselves down on their end date</li>
+        <li data-i18n="ft_l2">Visitors book a trial with a text message that is already written</li>
+        <li data-i18n="ft_l3">Coach bios, prices, news and the schedule, in Swedish and English</li>
+      </ul>
+      <a class="fw-preview-link" href="masters-gym-case.html#cms"><span data-i18n="ft_link">Try the interactive tour</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="fw-tour-phone">
+      <video id="cmsTourVideo" muted loop playsinline preload="none" poster="/cms-tour-en-poster.jpg" aria-label="Video: Masters Gym publishing a campaign and a coach bio in their content system, and the website updating on a phone"></video>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var v = document.getElementById('cmsTourVideo'); if (!v) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function pick() {
+      var l = (document.documentElement.lang || 'en').slice(0, 2) === 'sv' ? 'sv' : 'en';
+      if (v.dataset.l === l) return;
+      v.dataset.l = l; v.poster = '/cms-tour-' + l + '-poster.jpg'; v.src = '/cms-tour-' + l + '.mp4';
+      if (v.dataset.playing === '1') v.play().catch(function () {});
+    }
+    pick();
+    new MutationObserver(pick).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    if (reduce) { v.controls = true; return; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { v.dataset.playing = '1'; v.play().catch(function () {}); }
+          else { v.dataset.playing = ''; v.pause(); }
+        });
+      }, { threshold: 0.35 }).observe(v);
+    } else { v.autoplay = true; }
+  })();
+  </script>
 
   <div class="feature-strip reveal-group">
     <div class="feature-item reveal">
@@ -796,7 +850,7 @@
       fw_eyebrow: '<span class="eyebrow2-slash">/</span> Featured work <span class="eyebrow2-slash">/</span>',
       fw_h2: 'Websites for brands that perform.',
       fw_cat_website: 'Website', fw_cat_ecom: 'E-commerce',
-      fw_status_dev: 'In development', fw_preview_link: 'View preview', fw_cat_mg: 'Website + self-service content system', fw_case_link: 'See how it works',
+      fw_status_dev: 'In development', fw_preview_link: 'View preview', fw_cat_mg: 'Website + self-service content system', fw_case_link: 'See how it works', ft_eyebrow: 'See it in action', ft_h: 'The club runs the site. Not the other way around.', ft_p: 'Masters Gym edits their own website in plain text fields. No code, no developer, no formatting rules. The site handles the design.', ft_l1: 'Campaigns go live in a minute and take themselves down on their end date', ft_l2: 'Visitors book a trial with a text message that is already written', ft_l3: 'Coach bios, prices, news and the schedule, in Swedish and English', ft_link: 'Try the interactive tour',
       fw_uc_badge: 'Under construction', fw_uc_title: 'Stormie Studios is under construction.', fw_uc_text: 'The portfolio is being rebuilt. New work will be shown here soon.',
       fw_status_prelaunch: 'Pre-launch', fw_preview_store: 'Preview the store', fw_status_concept: 'Brand concept', fw_cat_ecomdesign: 'E-commerce design', fw_preview_concept: 'View the concept',
       feat_1_t: 'Custom design', feat_1_d: 'Built around your brand',
@@ -848,7 +902,7 @@
       fw_eyebrow: '<span class="eyebrow2-slash">/</span> Utvalda projekt <span class="eyebrow2-slash">/</span>',
       fw_h2: 'Webbplatser f\u00f6r varum\u00e4rken som presterar.',
       fw_cat_website: 'Webbplats', fw_cat_ecom: 'E-handel',
-      fw_status_dev: 'Under utveckling', fw_preview_link: 'Se f\u00f6rhandsvisning', fw_cat_mg: 'Hemsida + innehållssystem de sköter själva', fw_case_link: 'Se hur det funkar',
+      fw_status_dev: 'Under utveckling', fw_preview_link: 'Se f\u00f6rhandsvisning', fw_cat_mg: 'Hemsida + innehållssystem de sköter själva', fw_case_link: 'Se hur det funkar', ft_eyebrow: 'Se hur det funkar', ft_h: 'Klubben styr sajten. Inte tvärtom.', ft_p: 'Masters Gym redigerar sin egen hemsida i vanliga textfält. Ingen kod, ingen utvecklare, inga formateringsregler. Sajten sköter designen.', ft_l1: 'Kampanjer går live på en minut och plockar ner sig själva på slutdatumet', ft_l2: 'Besökare bokar provpass med ett sms som redan är skrivet', ft_l3: 'Coachtexter, priser, nyheter och schemat, på svenska och engelska', ft_link: 'Testa den interaktiva genomgången',
       fw_uc_badge: 'Under uppbyggnad', fw_uc_title: 'Stormie Studios \u00e4r under uppbyggnad.', fw_uc_text: 'Portfolion byggs om. Nya projekt visas h\u00e4r snart.',
       fw_status_prelaunch: 'F\u00f6re lansering', fw_preview_store: 'Se butiken', fw_status_concept: 'Varum\u00e4rkeskoncept', fw_cat_ecomdesign: 'E-handelsdesign', fw_preview_concept: 'Se konceptet',
       feat_1_t: 'Skr\u00e4ddarsydd design', feat_1_d: 'Byggd kring ert varum\u00e4rke',
@@ -900,7 +954,7 @@
       fw_eyebrow: '<span class="eyebrow2-slash">/</span> \u0e1c\u0e25\u0e07\u0e32\u0e19\u0e40\u0e14\u0e48\u0e19 <span class="eyebrow2-slash">/</span>',
       fw_h2: '\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e41\u0e1a\u0e23\u0e19\u0e14\u0e4c\u0e17\u0e35\u0e48\u0e43\u0e2b\u0e49\u0e1c\u0e25\u0e25\u0e31\u0e1e\u0e18\u0e4c',
       fw_cat_website: '\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c', fw_cat_ecom: '\u0e2d\u0e35\u0e04\u0e2d\u0e21\u0e40\u0e21\u0e34\u0e23\u0e4c\u0e0b',
-      fw_cat_mg: 'เว็บไซต์ + ระบบจัดการเนื้อหาที่ลูกค้าดูแลเอง', fw_case_link: 'ดูวิธีการทำงาน', fw_status_dev: '\u0e01\u0e33\u0e25\u0e31\u0e07\u0e1e\u0e31\u0e12\u0e19\u0e32', fw_preview_link: '\u0e14\u0e39\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07',
+      fw_cat_mg: 'เว็บไซต์ + ระบบจัดการเนื้อหาที่ลูกค้าดูแลเอง', fw_case_link: 'ดูวิธีการทำงาน', ft_eyebrow: 'ดูการทำงานจริง', ft_h: 'ยิมเป็นผู้ดูแลเว็บไซต์เอง ไม่ใช่ในทางกลับกัน', ft_p: 'Masters Gym แก้ไขเว็บไซต์ของตัวเองผ่านช่องข้อความธรรมดา ไม่ต้องเขียนโค้ด ไม่ต้องพึ่งนักพัฒนา เว็บไซต์จัดการเรื่องดีไซน์ให้เอง', ft_l1: 'แคมเปญเผยแพร่ได้ในหนึ่งนาที และปิดตัวเองเมื่อถึงวันสิ้นสุด', ft_l2: 'ผู้เยี่ยมชมจองคลาสทดลองด้วยข้อความ SMS ที่เขียนไว้ให้แล้ว', ft_l3: 'ประวัติโค้ช ราคา ข่าวสาร และตารางเรียน ทั้งภาษาสวีเดนและอังกฤษ', ft_link: 'ลองทัวร์แบบอินเทอร์แอคทีฟ', fw_status_dev: '\u0e01\u0e33\u0e25\u0e31\u0e07\u0e1e\u0e31\u0e12\u0e19\u0e32', fw_preview_link: '\u0e14\u0e39\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07',
       fw_uc_badge: '\u0e01\u0e33\u0e25\u0e31\u0e07\u0e1b\u0e23\u0e31\u0e1a\u0e1b\u0e23\u0e38\u0e07', fw_uc_title: 'Stormie Studios \u0e01\u0e33\u0e25\u0e31\u0e07\u0e1b\u0e23\u0e31\u0e1a\u0e1b\u0e23\u0e38\u0e07', fw_uc_text: '\u0e1c\u0e25\u0e07\u0e32\u0e19\u0e01\u0e33\u0e25\u0e31\u0e07\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15 \u0e40\u0e23\u0e47\u0e27\u0e46 \u0e19\u0e35\u0e49\u0e08\u0e30\u0e21\u0e35\u0e1c\u0e25\u0e07\u0e32\u0e19\u0e43\u0e2b\u0e21\u0e48',
       fw_status_prelaunch: '\u0e01\u0e48\u0e2d\u0e19\u0e40\u0e1b\u0e34\u0e14\u0e15\u0e31\u0e27', fw_preview_store: '\u0e14\u0e39\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e23\u0e49\u0e32\u0e19\u0e04\u0e49\u0e32', fw_status_concept: '\u0e41\u0e19\u0e27\u0e04\u0e34\u0e14\u0e41\u0e1a\u0e23\u0e19\u0e14\u0e4c', fw_cat_ecomdesign: '\u0e2d\u0e2d\u0e01\u0e41\u0e1a\u0e1a\u0e2d\u0e35\u0e04\u0e2d\u0e21\u0e40\u0e21\u0e34\u0e23\u0e4c\u0e0b', fw_preview_concept: '\u0e14\u0e39\u0e04\u0e2d\u0e19\u0e40\u0e0b\u0e1b\u0e15\u0e4c',
       feat_1_t: '\u0e14\u0e35\u0e44\u0e0b\u0e19\u0e4c\u0e40\u0e09\u0e1e\u0e32\u0e30', feat_1_d: '\u0e2d\u0e2d\u0e01\u0e41\u0e1a\u0e1a\u0e15\u0e32\u0e21\u0e41\u0e1a\u0e23\u0e19\u0e14\u0e4c\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13',
