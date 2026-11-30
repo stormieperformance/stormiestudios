@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stormie Studios | Custom websites for gyms, coaches &amp; fitness brands</title>
-<meta name="description" content="Custom websites for gyms, martial arts clubs, personal trainers and fitness brands. Built to turn visitors into members and fully managed. Based in Stockholm, Sweden.">
+<title>Stormie Studios | Custom websites, built to perform and professionally managed</title>
+<meta name="description" content="Custom websites for established businesses. Website design, development and ongoing support, professionally managed. Based in Stockholm, Sweden.">
 <link rel="alternate" hreflang="en" href="https://stormiestudios.com/">
 <link rel="alternate" hreflang="sv" href="https://stormiestudios.com/sv/">
 <link rel="alternate" hreflang="x-default" href="https://stormiestudios.com/">
 <link rel="canonical" href="https://stormiestudios.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stormie Studios">
-<meta property="og:title" content="Stormie Studios | Custom websites for gyms, coaches &amp; fitness brands">
-<meta property="og:description" content="Custom websites for gyms, martial arts clubs, personal trainers and fitness brands. Built to turn visitors into members and fully managed. Based in Stockholm, Sweden.">
+<meta property="og:title" content="Stormie Studios | Custom websites, built to perform and professionally managed">
+<meta property="og:description" content="Custom websites for established businesses. Website design, development and ongoing support, professionally managed. Based in Stockholm, Sweden.">
 <meta property="og:url" content="https://stormiestudios.com/">
 <meta property="og:image" content="https://stormiestudios.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
    "logo": "https://stormiestudios.com/logo.png",
    "image": "https://stormiestudios.com/og-image.jpg",
    "email": "hello@stormiestudios.com",
-   "description": "Web studio building custom, fully managed websites for gyms, martial arts clubs, personal trainers and fitness brands.",
+   "description": "Web studio building custom, professionally managed websites for established businesses: design, development and ongoing support.",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Stockholm",
@@ -41,48 +41,11 @@
     "Sweden",
     "Worldwide"
    ],
-   "founder": {
-    "@id": "https://stormiestudios.com/#storm"
-   },
    "knowsAbout": [
     "Web design",
     "Web development",
-    "Search engine optimization",
-    "Fitness industry"
-   ]
-  },
-  {
-   "@type": "Person",
-   "@id": "https://stormiestudios.com/#storm",
-   "name": "Storm Kolmodin",
-   "url": "https://stormiestudios.com/about.html",
-   "jobTitle": "Web developer and licensed personal trainer",
-   "worksFor": {
-    "@id": "https://stormiestudios.com/#studio"
-   },
-   "homeLocation": {
-    "@type": "Place",
-    "name": "Stockholm, Sweden"
-   },
-   "alumniOf": [
-    {
-     "@type": "CollegeOrUniversity",
-     "name": "Stockholm University"
-    },
-    {
-     "@type": "CollegeOrUniversity",
-     "name": "KTH Royal Institute of Technology"
-    },
-    {
-     "@type": "CollegeOrUniversity",
-     "name": "Luleå University of Technology"
-    }
-   ],
-   "knowsAbout": [
-    "Web development",
-    "Agile project management",
-    "Personal training",
-    "Muay Thai"
+    "Content management",
+    "Search engine optimization"
    ]
   },
   {
@@ -134,6 +97,9 @@
     .sweep-in-left { opacity: 1 !important; transform: none !important; animation: none !important; }
   }
   .hero2-btn { padding: 15px 26px; font-size: 13px; }
+  .hero2-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .hero2-secondary { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 980px; border: 1px solid var(--line); color: var(--text); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; transition: border-color .2s ease, background .2s ease; }
+  .hero2-secondary:hover { border-color: var(--text); background: var(--bg2); }
 
   /* ---- Hero CTA: circle-arrow "rolls out" into full pill + label on load ---- */
   .cta-knob {
@@ -355,7 +321,7 @@
     <a href="#work" data-i18n="nav_work">Work</a>
     <a href="who-i-work-with.html" data-i18n="nav_services">Services</a>
     <a href="about.html" data-i18n="nav_about">About</a>
-    <a href="what-you-get.html" data-i18n="nav_process">Process</a>
+    <a href="what-you-get.html" data-i18n="nav_process">What you get</a>
   </nav>
   <div class="nav-right">
     <div class="lang-select">
@@ -374,8 +340,8 @@
   <a href="#work" data-i18n="nav_work">Work</a>
   <a href="who-i-work-with.html" data-i18n="nav_services">Services</a>
   <a href="about.html" data-i18n="nav_about">About</a>
-  <a href="what-you-get.html" data-i18n="nav_process">Process</a>
-  <a href="#contact" data-i18n="nav_cta">Request a consultation</a>
+  <a href="what-you-get.html" data-i18n="nav_process">What you get</a>
+  <a href="#contact" data-i18n="nav_cta">Discuss a project</a>
   <div class="mobile-menu-controls">
     <div class="lang-select">
       <button class="active" data-lang="en">EN</button><span style="color:var(--line)">/</span>
@@ -391,24 +357,27 @@
 <section class="hero2">
   <div class="hero2-shape" aria-hidden="true"></div>
   <div class="hero2-inner">
-    <p class="eyebrow2" data-i18n="hero_eyebrow"><span class="eyebrow2-slash">/</span> Digital studio for sport &amp; fitness brands <span class="eyebrow2-slash">/</span></p>
+    <p class="eyebrow2" data-i18n="hero_eyebrow"><span class="eyebrow2-slash">/</span> Web studio for established businesses <span class="eyebrow2-slash">/</span></p>
     <h1 class="hero2-title"><span class="sweep-in-left" style="animation-delay: 0.05s;" data-i18n="hero_h1_1">Custom websites.</span><br><span class="sweep-in-left" style="animation-delay: 0.18s;" data-i18n="hero_h1_2">Built to perform.</span></h1>
     <p class="hero2-tag sweep-in-left" style="animation-delay: 0.32s;" data-i18n="hero_tag">Professionally managed.</p>
-    <p class="hero2-sub" data-i18n="hero_sub">Built to convert visitors into members, and effortless for you to run.</p>
+    <p class="hero2-sub" data-i18n="hero_sub">Website design, development and ongoing support for your business.</p>
+    <div class="hero2-actions">
+    <a class="hero2-secondary" href="#work" data-i18n="hero_work">View our work</a>
     <a class="btn-nav-cta hero2-btn cta-knob" href="#contact">
       <span class="cta-knob-circle" aria-hidden="true">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </span>
-      <span class="cta-knob-label" data-i18n="hero_cta">Request a consultation</span>
+      <span class="cta-knob-label" data-i18n="hero_cta">Discuss a project</span>
     </a>
+    </div>
   </div>
 </section>
 
 <section id="work" class="featured-work">
   <div class="fw-head">
     <div>
-      <p class="eyebrow2 on-dark" data-i18n="fw_eyebrow"><span class="eyebrow2-slash">/</span> Featured work <span class="eyebrow2-slash">/</span></p>
-      <h2 data-i18n="fw_h2">Websites for brands that perform.</h2>
+      <p class="eyebrow2 on-dark" data-i18n="fw_eyebrow"><span class="eyebrow2-slash">/</span> Portfolio <span class="eyebrow2-slash">/</span></p>
+      <h2 data-i18n="fw_h2">Selected work</h2>
     </div>
   </div>
 
@@ -489,7 +458,7 @@
     </div>
     <div class="feature-item reveal">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
-      <div><p class="feature-title" data-i18n="feat_2_t">Built to convert</p><p class="feature-desc" data-i18n="feat_2_d">Websites that turn visitors into members</p></div>
+      <div><p class="feature-title" data-i18n="feat_2_t">Built to convert</p><p class="feature-desc" data-i18n="feat_2_d">Clear routes from visitor to enquiry</p></div>
     </div>
     <div class="feature-item reveal">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -497,7 +466,7 @@
     </div>
     <div class="feature-item reveal">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-      <div><p class="feature-title" data-i18n="feat_4_t">Ongoing support</p><p class="feature-desc" data-i18n="feat_4_d">We&#39;re with you all the way</p></div>
+      <div><p class="feature-title" data-i18n="feat_4_t">Ongoing support</p><p class="feature-desc" data-i18n="feat_4_d">We're with you all the way</p></div>
     </div>
   </div>
   <div class="featured-work-shape" aria-hidden="true"></div>
@@ -507,20 +476,20 @@
 <section id="care">
   <div class="inner">
     <p class="eyebrow2 reveal" data-i18n="care_eyebrow"><span class="eyebrow2-slash">/</span> Easy for you. Professionally managed. <span class="eyebrow2-slash">/</span></p>
-    <h2 class="care-title reveal" data-i18n="care_h2">You run your gym.<br>We run the <span style="color: var(--accent);">tech.</span></h2>
+    <h2 class="care-title reveal" data-i18n="care_h2">You run your business.<br>We run the <span style="color: var(--accent);">tech.</span></h2>
     <p class="care-sub reveal" data-i18n="care_sub">Update your content when you need to. We handle the hosting, maintenance and technical upkeep.</p>
 
     <div class="care-columns reveal-group">
       <div class="care-group reveal">
         <p class="eyebrow2" data-i18n="care_your_eyebrow"><span class="eyebrow2-slash">/</span> Your side <span class="eyebrow2-slash">/</span></p>
         <h3 class="care-group-title" data-i18n="care_your_t">Your content. Your control.</h3>
-        <p class="care-group-body" data-i18n="care_your_d">Change text, images, schedules and prices through a simple content editor.</p>
+        <p class="care-group-body" data-i18n="care_your_d">Change text, images, prices and opening hours through a simple content editor.</p>
       </div>
       <div class="care-divider" aria-hidden="true"></div>
       <div class="care-group reveal">
         <p class="eyebrow2" data-i18n="care_our_eyebrow"><span class="eyebrow2-slash">/</span> Our side <span class="eyebrow2-slash">/</span></p>
         <h3 class="care-group-title" data-i18n="care_our_t">The technical work, handled.</h3>
-        <p class="care-group-body" data-i18n="care_our_d">Custom design with clear routes to enquiries and sign-ups. Hosting, security, backups and maintenance included.</p>
+        <p class="care-group-body" data-i18n="care_our_d">Custom design with clear routes to enquiries and bookings. Hosting, security, backups and maintenance included.</p>
       </div>
     </div>
   </div>
@@ -532,19 +501,19 @@
     <div class="contact-box reveal" id="needPicker">
       <p class="eyebrow2 on-dark" data-i18n="contact_eyebrow"><span class="eyebrow2-slash">/</span> Get in touch <span class="eyebrow2-slash">/</span></p>
       <h2 data-i18n="contact_h2">What do you need <span style="color: var(--accent);">help</span> with?</h2>
-      <p class="need-subtext" data-i18n="contact_sub">Tell us what&#39;s most important right now and we&#39;ll show you how we can help.</p>
+      <p class="need-subtext" data-i18n="contact_sub">Tell us what matters most right now and we'll show you how we can help.</p>
       <div class="need-grid">
         <button class="need-btn" data-need="members">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span data-i18n="need_members">More members</span>
+          <span data-i18n="need_members">More enquiries</span>
         </button>
         <button class="need-btn" data-need="impression">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span data-i18n="need_impression">Better first impression</span>
+          <span data-i18n="need_impression">A stronger first impression</span>
         </button>
         <button class="need-btn" data-need="admin">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span data-i18n="need_admin">Easier administration</span>
+          <span data-i18n="need_admin">Easier content updates</span>
         </button>
         <button class="need-btn" data-need="outdated">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
@@ -552,7 +521,7 @@
         </button>
         <button class="need-btn" data-need="new">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-          <span data-i18n="need_new">New gym opening</span>
+          <span data-i18n="need_new">Launching something new</span>
         </button>
         <button class="need-btn" data-need="other">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
@@ -580,9 +549,9 @@
           <span class="field-label-text" data-i18n="f_features_label">Features / functionality</span>
           <div class="chip-group">
             <button type="button" class="chip" data-i18n="chip_cms">Content management / CMS</button>
-            <button type="button" class="chip" data-i18n="chip_schedule">Class schedule</button>
+            <button type="button" class="chip" data-i18n="chip_schedule">Opening hours / schedules</button>
             <button type="button" class="chip" data-i18n="chip_booking">Booking</button>
-            <button type="button" class="chip" data-i18n="chip_membership">Membership / sign-up</button>
+            <button type="button" class="chip" data-i18n="chip_membership">Customer accounts / sign-up</button>
             <button type="button" class="chip" data-i18n="chip_leadforms">Contact or lead forms</button>
             <button type="button" class="chip" data-i18n="chip_calendar">Calendar integration</button>
             <button type="button" class="chip" data-i18n="chip_ecom">E-commerce / payments</button>
@@ -621,7 +590,7 @@
       </form>
       <div class="form-success" id="formSuccess">
         <h3 data-i18n="f_success_h">Request received.</h3>
-        <p data-i18n="f_success_p">I&#39;ll review your project details and get back to you within one business day. If it looks like a good fit, I&#39;ll send you a link to book a consultation.</p>
+        <p data-i18n="f_success_p">We'll review your project details and get back to you within one business day. If it looks like a good fit, you'll get a link to book a call.</p>
       </div>
     </div>
   </div>
@@ -642,7 +611,7 @@
     <a class="logo" href="index.html">
       <img src="logo.png" alt="Stormie Studios" class="logo-img">
     </a>
-    <p class="footer-tagline" data-i18n="footer_tagline1">Digital studio for sport &amp; fitness brands.</p>
+    <p class="footer-tagline" data-i18n="footer_tagline1">Web studio for established businesses.</p>
     <p class="footer-tagline" data-i18n="footer_tagline2">Websites that perform.<br>Professionally managed.</p>
     <a class="footer-email-btn" href="mailto:hello@stormiestudios.com">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -670,16 +639,16 @@
   <div class="footer-grid">
     <div class="footer-col">
       <p class="footer-col-title" data-i18n="footer_nav_title">Navigation</p>
-      <a href="what-you-get.html" data-i18n="footer_nav_services">Services</a>
+      <a href="what-you-get.html" data-i18n="footer_nav_services">What you get</a>
       <a href="index.html#work" data-i18n="footer_nav_work">Work</a>
       <a href="about.html" data-i18n="footer_nav_about">About</a>
-      <a href="who-i-work-with.html" data-i18n="footer_nav_who">Who I work with</a>
+      <a href="who-i-work-with.html" data-i18n="footer_nav_who">Services</a>
       <a href="index.html#faq" data-i18n="footer_nav_faq">FAQ</a>
       <a href="index.html#contact" data-i18n="footer_nav_contact">Contact</a>
     </div>
     <div class="footer-col">
       <p class="footer-col-title" data-i18n="footer_company_title">Company</p>
-      <p><span data-i18n="footer_company_name">Stormie Studios</span> &middot; <span data-i18n="footer_company_by">By Storm Kolmodin</span></p>
+      <p><span data-i18n="footer_company_name">Stormie Studios</span></p>
       <p data-i18n="footer_company_city">Stockholm, Sweden</p>
       <p data-i18n="footer_company_reg">Registered business in Sweden</p>
     </div>
@@ -701,29 +670,29 @@
   const FAQS_I18N = {
     en: [
       ["How long does a project take?", "Most projects launch within a few weeks of our first call, depending on scope and how quickly content comes together."],
-      ["Do you provide hosting?", "Yes, always. Hosting, security, backups and updates are handled by me for one flat monthly fee, that's how every site stays fast, secure and online."],
-      ["Can you use my existing domain?", "Yes, I connect your existing domain and set up HTTPS as part of the build."],
-      ["Can I update the website myself?", "Yes \u2014 hero video, photos, pricing, staff or coach profiles, class listings, campaign banners, all of it. Nearly every image and text block across the site is yours to update directly, no developer needed."],
-      ["Do you work outside Stockholm?", "Absolutely. Most of my clients are here in Stockholm today, but I work just as easily with clients anywhere else, over video calls and email."],
-      ["Why not just use an AI website builder?", "An AI builder can generate a page in minutes, but it doesn't know how your gym actually runs. I build the schedule, membership paths and content system around your real workflow, not a generic template."],
+      ["Do you provide hosting?", "Yes, always. Hosting, security, backups and updates are handled by us for one flat monthly fee, that's how every site stays fast, secure and online."],
+      ["Can you use my existing domain?", "Yes, we connect your existing domain and set up HTTPS as part of the build."],
+      ["Can I update the website myself?", "Yes. Photos, text, prices, team profiles, services, news and campaign banners. Nearly every image and text block across the site is yours to update directly, no developer needed."],
+      ["Do you work outside Stockholm?", "Absolutely. Most of our clients are in Stockholm today, but we work just as easily with clients anywhere else, over video calls and email."],
+      ["Why not just use an AI website builder?", "An AI builder can generate a page in minutes, but it doesn't know how your business actually works. We build the pages, enquiry paths and content system around your real workflow, not a generic template."],
       ["Who owns the website and the code?", "Your domain, brand, copy, images, videos and business content are always yours. Stormie Studios retains and maintains the underlying source code, development system and production setup."],
     ],
     sv: [
       ["Hur lång tid tar ett projekt?", "De flesta projekt lanseras inom några veckor efter vårt första samtal, beroende på omfattning och hur snabbt innehållet kommer på plats."],
-      ["Ingår hosting?", "Ja, alltid. Hosting, säkerhet, backuper och uppdateringar sköts av mig för en fast månadsavgift \u2014 så håller sidan sig snabb, säker och tillgänglig."],
-      ["Kan ni använda min befintliga domän?", "Ja, jag kopplar din befintliga domän och ordnar HTTPS som en del av bygget."],
-      ["Kan jag uppdatera webbplatsen själv?", "Ja \u2014 hero-video, bilder, priser, personal- eller tränarprofiler, schema, kampanjbanners, allt. Nästan varje bild och textblock på sidan kan du uppdatera direkt, ingen utvecklare behövs."],
-      ["Jobbar ni utanför Stockholm?", "Absolut. De flesta av mina kunder finns i Stockholm idag, men jag jobbar lika enkelt med kunder på andra håll, via videosamtal och mejl."],
-      ["Varför inte bara använda en AI-hemsidebyggare?", "En AI-byggare kan skapa en sida på några minuter, men den vet inte hur ditt gym faktiskt fungerar. Jag bygger schema, medlemsflöden och innehållssystem kring ert riktiga arbetssätt, inte en generisk mall."],
+      ["Ingår hosting?", "Ja, alltid. Hosting, säkerhet, backuper och uppdateringar sköts av oss för en fast månadsavgift, så håller sidan sig snabb, säker och tillgänglig."],
+      ["Kan ni använda min befintliga domän?", "Ja, vi kopplar er befintliga domän och ordnar HTTPS som en del av bygget."],
+      ["Kan jag uppdatera webbplatsen själv?", "Ja. Bilder, texter, priser, personalprofiler, tjänster, nyheter och kampanjbanners. Nästan varje bild och textblock på sidan kan ni uppdatera direkt, ingen utvecklare behövs."],
+      ["Jobbar ni utanför Stockholm?", "Absolut. De flesta av våra kunder finns i Stockholm idag, men vi jobbar lika enkelt med kunder på andra håll, via videosamtal och mejl."],
+      ["Varför inte bara använda en AI-hemsidebyggare?", "En AI-byggare kan skapa en sida på några minuter, men den vet inte hur ert företag faktiskt fungerar. Vi bygger sidor, kontaktvägar och innehållssystem kring ert riktiga arbetssätt, inte en generisk mall."],
       ["Vem äger webbplatsen och koden?", "Din domän, ditt varumärke, texter, bilder, videor och affärsinnehåll är alltid dina. Stormie Studios behåller och underhåller den underliggande källkoden, utvecklingssystemet och produktionsmiljön."],
     ],
     th: [
       ["โปรเจกต์ใช้เวลานานแค่ไหน?", "โปรเจกต์ส่วนใหญ่เปิดตัวภายในไม่กี่สัปดาห์หลังการพูดคุยครั้งแรก ขึ้นอยู่กับขอบเขตงานและความเร็วในการเตรียมเนื้อหา"],
       ["มีบริการโฮสติ้งไหม?", "มีเสมอ การโฮสติ้ง ความปลอดภัย การสำรองข้อมูล และการอัปเดตดูแลโดยเราในค่าธรรมเนียมรายเดือนคงที่ เว็บไซต์จึงเร็ว ปลอดภัย และออนไลน์อยู่เสมอ"],
       ["ใช้โดเมนเดิมของฉันได้ไหม?", "ได้ เราจะเชื่อมต่อโดเมนเดิมของคุณและตั้งค่า HTTPS ให้เป็นส่วนหนึ่งของการสร้างเว็บไซต์"],
-      ["ฉันสามารถอัปเดตเว็บไซต์เองได้ไหม?", "ได้ \u2014 วิดีโอหน้าแรก รูปภาพ ราคา โปรไฟล์พนักงานหรือโค้ช ตารางคลาส แบนเนอร์แคมเปญ ทุกอย่าง เกือบทุกรูปภาพและข้อความบนเว็บไซต์คุณสามารถอัปเดตได้เอง ไม่ต้องใช้นักพัฒนา"],
+      ["ฉันสามารถอัปเดตเว็บไซต์เองได้ไหม?", "ได้ รูปภาพ ข้อความ ราคา โปรไฟล์ทีมงาน บริการ ข่าวสาร และแบนเนอร์แคมเปญ เกือบทุกรูปภาพและข้อความบนเว็บไซต์คุณสามารถอัปเดตได้เอง ไม่ต้องใช้นักพัฒนา"],
       ["ทำงานนอกสตอกโฮล์มไหม?", "แน่นอน ลูกค้าส่วนใหญ่ของเราอยู่ในสตอกโฮล์ม แต่เราทำงานกับลูกค้าที่อื่นได้ง่ายเช่นกัน ผ่านวิดีโอคอลและอีเมล"],
-      ["ทำไมไม่ใช้ตัวสร้างเว็บไซต์ AI ไปเลย?", "ตัวสร้างเว็บไซต์ AI สามารถสร้างหน้าเว็บได้ในไม่กี่นาที แต่มันไม่รู้ว่ายิมของคุณทำงานอย่างไรจริงๆ เราสร้างตารางเวลา เส้นทางสมาชิก และระบบเนื้อหารอบการทำงานจริงของคุณ ไม่ใช่เทมเพลตทั่วไป"],
+      ["ทำไมไม่ใช้ตัวสร้างเว็บไซต์ AI ไปเลย?", "ตัวสร้างเว็บไซต์ AI สามารถสร้างหน้าเว็บได้ในไม่กี่นาที แต่มันไม่รู้ว่าธุรกิจของคุณทำงานอย่างไรจริงๆ เราสร้างหน้าเว็บ เส้นทางการติดต่อ และระบบเนื้อหารอบการทำงานจริงของคุณ ไม่ใช่เทมเพลตทั่วไป"],
       ["ใครเป็นเจ้าของเว็บไซต์และโค้ด?", "โดเมน แบรนด์ เนื้อหา รูปภาพ วิดีโอ และเนื้อหาทางธุรกิจของคุณเป็นของคุณเสมอ Stormie Studios เก็บรักษาและดูแลซอร์สโค้ด ระบบพัฒนา และสภาพแวดล้อมการใช้งานจริง"],
     ],
   };
@@ -785,27 +754,27 @@
 
   const NEEDS_I18N = {
     en: {
-      members: { title: "More members.", text: "The site needs to do one thing well: turn visitors into people who actually show up. Clear paths to trial sessions, a schedule that updates itself, and a first impression that reflects what your gym actually is." },
-      impression: { title: "A first impression that matches your gym.", text: "Most gym sites look like templates. Yours should look like you built it on purpose, because the experience of the site is part of the experience of the gym." },
-      admin: { title: "Less time managing a website.", text: "Update your schedule in a spreadsheet, or manage everything through a clean CMS dashboard depending on what fits your workflow. Either way, you stay in control without needing a developer for every small change." },
+      members: { title: "More enquiries.", text: "Your website should make it easy to get in touch. Clear calls to action, simple forms and pages that answer the questions people ask before they contact you." },
+      impression: { title: "A first impression that matches your business.", text: "Many business websites look like templates. Yours should reflect the quality of what you actually deliver, because the website is often the first thing a customer sees." },
+      admin: { title: "Content you can update yourself.", text: "Change text, images, prices and news in a simple editor, without a developer for every small change. The technical side is handled for you." },
       outdated: { title: "A site that actually represents you now.", text: "If your website was built three years ago and nothing has changed, it's working against you. A new site that's easy to update means it stays current without effort." },
-      new: { title: "A strong start for your new gym.", text: "Launch with a site that looks like you've been around for years. Memberships, schedule, booking and brand, all in place from day one." },
-      other: { title: "Let's figure it out together.", text: "Not every brief fits a checkbox. Tell me what's on your mind and we'll work out what makes sense, whether it's a full site, a single feature, or something you haven't seen done before." },
+      new: { title: "A strong start for something new.", text: "Launching a business, a new location or a new offer? Start with a website that looks established from day one, with everything customers need to find and contact you." },
+      other: { title: "Let's figure it out together.", text: "Not every brief fits a checkbox. Tell us what's on your mind and we'll work out what makes sense, whether it's a full site, a single feature, or something you haven't seen done before." },
     },
     sv: {
-      members: { title: "Fler medlemmar.", text: "Sidan behöver göra en sak bra: förvandla besökare till människor som faktiskt dyker upp. Tydliga vägar till provpass, ett schema som uppdaterar sig själv, och ett första intryck som speglar vad ert gym verkligen är." },
-      impression: { title: "Ett första intryck som matchar ert gym.", text: "De flesta gymsidor ser ut som mallar. Er ska se ut som ni byggt den med flit, för upplevelsen av sidan är en del av upplevelsen av gymmet." },
-      admin: { title: "Mindre tid på att sköta en webbplats.", text: "Uppdatera schemat i ett kalkylark, eller sköt allt via en ren CMS-dashboard beroende på vad som passar ert arbetssätt. Oavsett behåller ni kontrollen utan att behöva en utvecklare för varje liten ändring." },
+      members: { title: "Fler förfrågningar.", text: "Hemsidan ska göra det enkelt att ta kontakt. Tydliga uppmaningar, enkla formulär och sidor som svarar på frågorna folk har innan de hör av sig." },
+      impression: { title: "Ett första intryck som matchar ert företag.", text: "Många företagssidor ser ut som mallar. Er ska spegla kvaliteten i det ni faktiskt levererar, eftersom hemsidan ofta är det första en kund ser." },
+      admin: { title: "Innehåll ni uppdaterar själva.", text: "Ändra texter, bilder, priser och nyheter i en enkel redigerare, utan en utvecklare för varje liten ändring. Det tekniska sköts åt er." },
       outdated: { title: "En sida som faktiskt speglar er idag.", text: "Om er webbplats byggdes för tre år sedan och inget har ändrats jobbar den emot er. En ny sida som är lätt att uppdatera håller sig aktuell utan ansträngning." },
-      new: { title: "En stark start för ert nya gym.", text: "Lansera med en sida som ser ut att ha funnits i åratal. Medlemskap, schema, bokning och varumärke, allt på plats från dag ett." },
-      other: { title: "Vi löser det tillsammans.", text: "Alla behov passar inte i en ruta. Berätta vad ni funderar på så tar vi fram vad som är vettigt \u2014 en hel sida, en enskild funktion, eller något ni inte sett förut." },
+      new: { title: "En stark start för något nytt.", text: "Startar ni ett företag, en ny verksamhet eller ett nytt erbjudande? Börja med en hemsida som känns etablerad från första dagen, med allt kunderna behöver för att hitta och kontakta er." },
+      other: { title: "Vi löser det tillsammans.", text: "Alla behov passar inte i en ruta. Berätta vad ni funderar på så tar vi fram vad som är vettigt: en hel sida, en enskild funktion, eller något ni inte sett förut." },
     },
     th: {
-      members: { title: "สมาชิกเพิ่มขึ้น", text: "เว็บไซต์ต้องทำสิ่งหนึ่งให้ดี คือเปลี่ยนผู้เข้าชมให้เป็นคนที่มาจริง เส้นทางที่ชัดเจนสู่คลาสทดลอง ตารางเวลาที่อัปเดตตัวเอง และความประทับใจแรกที่สะท้อนตัวตนของยิมคุณ" },
-      impression: { title: "ความประทับใจแรกที่เข้ากับยิมของคุณ", text: "เว็บไซต์ยิมส่วนใหญ่ดูเหมือนเทมเพลต ของคุณควรดูเหมือนสร้างมาอย่างตั้งใจ เพราะประสบการณ์บนเว็บไซต์คือส่วนหนึ่งของประสบการณ์ในยิม" },
-      admin: { title: "ใช้เวลาจัดการเว็บไซต์น้อยลง", text: "อัปเดตตารางเวลาในสเปรดชีต หรือจัดการทุกอย่างผ่านแดชบอร์ด CMS ที่ใช้งานง่าย แล้วแต่ว่าเหมาะกับวิธีทำงานของคุณ ไม่ว่าแบบไหนคุณควบคุมได้เองโดยไม่ต้องพึ่งนักพัฒนาทุกครั้งที่ต้องแก้ไขเล็กน้อย" },
+      members: { title: "ได้รับการติดต่อมากขึ้น", text: "เว็บไซต์ควรทำให้การติดต่อเป็นเรื่องง่าย ด้วยปุ่มที่ชัดเจน ฟอร์มที่เรียบง่าย และหน้าที่ตอบคำถามที่ลูกค้ามักสงสัยก่อนติดต่อคุณ" },
+      impression: { title: "ความประทับใจแรกที่สมกับธุรกิจของคุณ", text: "เว็บไซต์ธุรกิจจำนวนมากดูเหมือนเทมเพลต เว็บไซต์ของคุณควรสะท้อนคุณภาพของสิ่งที่คุณส่งมอบจริง เพราะเว็บไซต์มักเป็นสิ่งแรกที่ลูกค้าเห็น" },
+      admin: { title: "เนื้อหาที่คุณอัปเดตได้เอง", text: "แก้ไขข้อความ รูปภาพ ราคา และข่าวสารผ่านระบบที่ใช้งานง่าย โดยไม่ต้องพึ่งนักพัฒนาทุกครั้งที่มีการเปลี่ยนแปลงเล็กน้อย ส่วนงานด้านเทคนิคเราดูแลให้" },
       outdated: { title: "เว็บไซต์ที่สะท้อนตัวตนคุณตอนนี้จริงๆ", text: "ถ้าเว็บไซต์ของคุณสร้างมาสามปีแล้วและไม่เคยเปลี่ยนแปลง มันกำลังเป็นผลเสียต่อคุณ เว็บไซต์ใหม่ที่อัปเดตง่ายจะทันสมัยอยู่เสมอโดยไม่ต้องใช้ความพยายาม" },
-      new: { title: "จุดเริ่มต้นที่แข็งแกร่งสำหรับยิมใหม่ของคุณ", text: "เปิดตัวด้วยเว็บไซต์ที่ดูเหมือนเปิดมานานหลายปี ระบบสมาชิก ตารางเวลา การจอง และแบรนด์ พร้อมทั้งหมดตั้งแต่วันแรก" },
+      new: { title: "จุดเริ่มต้นที่แข็งแกร่งสำหรับสิ่งใหม่", text: "กำลังเปิดธุรกิจ สาขาใหม่ หรือบริการใหม่? เริ่มต้นด้วยเว็บไซต์ที่ดูน่าเชื่อถือตั้งแต่วันแรก พร้อมทุกสิ่งที่ลูกค้าต้องใช้เพื่อค้นหาและติดต่อคุณ" },
       other: { title: "มาคิดหาทางออกด้วยกัน", text: "ไม่ใช่ทุกความต้องการจะเข้ากับตัวเลือกสำเร็จรูป บอกเราว่าคุณกำลังคิดอะไรอยู่ แล้วเราจะช่วยหาสิ่งที่เหมาะสม ไม่ว่าจะเป็นเว็บไซต์เต็มรูปแบบ ฟีเจอร์เดียว หรือสิ่งที่คุณไม่เคยเห็นมาก่อน" },
     },
   };
@@ -841,163 +810,304 @@
 
   // ---------- Page-specific translations (merged with shared nav/footer strings in nav.js) ----------
   window.PAGE_I18N = {
-    en: {
-      hero_eyebrow: '<span class="eyebrow2-slash">/</span> Digital studio for sport &amp; fitness brands <span class="eyebrow2-slash">/</span>',
-      hero_h1_1: 'Custom websites.', hero_h1_2: 'Built to perform.',
-      hero_tag: 'Professionally managed.',
-      hero_sub: 'Built to convert visitors into members, and effortless for you to run.',
-      hero_cta: 'Request a consultation',
-      fw_eyebrow: '<span class="eyebrow2-slash">/</span> Featured work <span class="eyebrow2-slash">/</span>',
-      fw_h2: 'Websites for brands that perform.',
-      fw_cat_website: 'Website', fw_cat_ecom: 'E-commerce',
-      fw_status_dev: 'In development', fw_preview_link: 'View preview', fw_cat_mg: 'Website + self-service content system', fw_case_link: 'See how it works', ft_eyebrow: 'See it in action', ft_h: 'The club runs the site. Not the other way around.', ft_p: 'Masters Gym edits their own website in plain text fields. No code, no developer, no formatting rules. The site handles the design.', ft_l1: 'Campaigns go live in a minute and take themselves down on their end date', ft_l2: 'Visitors book a trial with a text message that is already written', ft_l3: 'Coach bios, prices, news and the schedule, in Swedish and English', ft_link: 'Try the interactive tour',
-      fw_uc_badge: 'Under construction', fw_uc_title: 'Stormie Studios is under construction.', fw_uc_text: 'The portfolio is being rebuilt. New work will be shown here soon.',
-      fw_status_prelaunch: 'Pre-launch', fw_preview_store: 'Preview the store', fw_status_concept: 'Brand concept', fw_cat_ecomdesign: 'E-commerce design', fw_preview_concept: 'View the concept',
-      feat_1_t: 'Custom design', feat_1_d: 'Built around your brand',
-      feat_2_t: 'Built to convert', feat_2_d: 'Websites that turn visitors into members',
-      feat_3_t: 'Easy to manage', feat_3_d: 'Effortless for you to run',
-      feat_4_t: 'Ongoing support', feat_4_d: "We're with you all the way",
-      care_eyebrow: '<span class="eyebrow2-slash">/</span> Easy for you. Professionally managed. <span class="eyebrow2-slash">/</span>',
-      care_h2: 'You run your gym.<br>We run the <span style="color: var(--accent);">tech.</span>',
-      care_sub: 'Update your content when you need to. We handle the hosting, maintenance and technical upkeep.',
-      care_your_eyebrow: '<span class="eyebrow2-slash">/</span> Your side <span class="eyebrow2-slash">/</span>',
-      care_your_t: 'Your content. Your control.',
-      care_your_d: 'Change text, images, schedules and prices through a simple content editor.',
-      care_our_eyebrow: '<span class="eyebrow2-slash">/</span> Our side <span class="eyebrow2-slash">/</span>',
-      care_our_t: 'The technical work, handled.',
-      care_our_d: 'Custom design with clear routes to enquiries and sign-ups. Hosting, security, backups and maintenance included.',
-      contact_eyebrow: '<span class="eyebrow2-slash">/</span> Get in touch <span class="eyebrow2-slash">/</span>',
-      contact_h2: 'What do you need <span style="color: var(--accent);">help</span> with?',
-      contact_sub: "Tell us what's most important right now and we'll show you how we can help.",
-      need_members: 'More members', need_impression: 'Better first impression', need_admin: 'Easier administration',
-      need_outdated: 'Replace an outdated website', need_new: 'New gym opening', need_other: 'Something else',
-      need_back: '&larr; Back',
-      f_name: 'Name', f_email: 'Email', f_company: 'Company / organisation', f_website: 'Existing website',
-      f_no_website: 'No current website', f_goal: 'What are you looking to improve, build or solve?',
-      f_features_label: 'Features / functionality',
-      chip_cms: 'Content management / CMS', chip_schedule: 'Class schedule', chip_booking: 'Booking',
-      chip_membership: 'Membership / sign-up', chip_leadforms: 'Contact or lead forms', chip_calendar: 'Calendar integration',
-      chip_ecom: 'E-commerce / payments', chip_notsure1: 'Not sure yet',
-      f_budget_label: 'Budget',
-      chip_budget1: 'Under 10,000 SEK', chip_budget2: '10,000-20,000 SEK', chip_budget3: '20,000-40,000 SEK',
-      chip_budget4: '40,000+ SEK', chip_notsure2: 'Not sure yet',
-      f_launch_label: 'Desired launch',
-      chip_asap: 'As soon as possible', chip_1month: 'Within 1 month', chip_3months: '1-3 months',
-      chip_6months: '3-6 months', chip_nodeadline: 'No fixed deadline',
-      f_found: 'How did you find Stormie Studios?',
-      opt_referral: 'Referral', opt_instagram: 'Instagram', opt_google: 'Google',
-      opt_sawsite: 'Saw another Stormie Studios website', opt_outreach: 'Direct outreach', opt_other: 'Other',
-      f_send: 'Send &rarr;', f_privacy: 'Privacy policy',
-      f_success_h: 'Request received.',
-      f_success_p: "I'll review your project details and get back to you within one business day. If it looks like a good fit, I'll send you a link to book a consultation.",
-      faq_eyebrow: '<span class="eyebrow2-slash">/</span> Questions <span class="eyebrow2-slash">/</span>',
-      faq_h2: 'Frequently asked questions',
-    },
-    sv: {
-      hero_eyebrow: '<span class="eyebrow2-slash">/</span> Digital studio f\u00f6r sport- &amp; tr\u00e4ningsvarum\u00e4rken <span class="eyebrow2-slash">/</span>',
-      hero_h1_1: 'Skr\u00e4ddarsydda webbplatser.', hero_h1_2: 'Byggda f\u00f6r resultat.',
-      hero_tag: 'Professionellt f\u00f6rvaltade.',
-      hero_sub: 'Byggda f\u00f6r att omvandla bes\u00f6kare till medlemmar, och enkla f\u00f6r er att sk\u00f6ta.',
-      hero_cta: 'Boka konsultation',
-      fw_eyebrow: '<span class="eyebrow2-slash">/</span> Utvalda projekt <span class="eyebrow2-slash">/</span>',
-      fw_h2: 'Webbplatser f\u00f6r varum\u00e4rken som presterar.',
-      fw_cat_website: 'Webbplats', fw_cat_ecom: 'E-handel',
-      fw_status_dev: 'Under utveckling', fw_preview_link: 'Se f\u00f6rhandsvisning', fw_cat_mg: 'Hemsida + innehållssystem de sköter själva', fw_case_link: 'Se hur det funkar', ft_eyebrow: 'Se hur det funkar', ft_h: 'Klubben styr sajten. Inte tvärtom.', ft_p: 'Masters Gym redigerar sin egen hemsida i vanliga textfält. Ingen kod, ingen utvecklare, inga formateringsregler. Sajten sköter designen.', ft_l1: 'Kampanjer går live på en minut och plockar ner sig själva på slutdatumet', ft_l2: 'Besökare bokar provpass med ett sms som redan är skrivet', ft_l3: 'Coachtexter, priser, nyheter och schemat, på svenska och engelska', ft_link: 'Testa den interaktiva genomgången',
-      fw_uc_badge: 'Under uppbyggnad', fw_uc_title: 'Stormie Studios \u00e4r under uppbyggnad.', fw_uc_text: 'Portfolion byggs om. Nya projekt visas h\u00e4r snart.',
-      fw_status_prelaunch: 'F\u00f6re lansering', fw_preview_store: 'Se butiken', fw_status_concept: 'Varum\u00e4rkeskoncept', fw_cat_ecomdesign: 'E-handelsdesign', fw_preview_concept: 'Se konceptet',
-      feat_1_t: 'Skr\u00e4ddarsydd design', feat_1_d: 'Byggd kring ert varum\u00e4rke',
-      feat_2_t: 'Byggd f\u00f6r konvertering', feat_2_d: 'Webbplatser som f\u00f6rvandlar bes\u00f6kare till medlemmar',
-      feat_3_t: 'L\u00e4tt att sk\u00f6ta', feat_3_d: 'Enkelt f\u00f6r er att driva',
-      feat_4_t: 'L\u00f6pande support', feat_4_d: 'Vi finns med hela v\u00e4gen',
-      care_eyebrow: '<span class="eyebrow2-slash">/</span> Enkelt f\u00f6r er. Professionellt f\u00f6rvaltat. <span class="eyebrow2-slash">/</span>',
-      care_h2: 'Ni driver ert gym.<br>Vi sk\u00f6ter <span style="color: var(--accent);">tekniken.</span>',
-      care_sub: 'Uppdatera ert inneh\u00e5ll n\u00e4r ni beh\u00f6ver. Vi sk\u00f6ter hosting, underh\u00e5ll och det tekniska.',
-      care_your_eyebrow: '<span class="eyebrow2-slash">/</span> Er sida <span class="eyebrow2-slash">/</span>',
-      care_your_t: 'Ert inneh\u00e5ll. Er kontroll.',
-      care_your_d: '\u00c4ndra text, bilder, scheman och priser via en enkel inneh\u00e5llsredigerare.',
-      care_our_eyebrow: '<span class="eyebrow2-slash">/</span> V\u00e5r sida <span class="eyebrow2-slash">/</span>',
-      care_our_t: 'Det tekniska arbetet, sk\u00f6tt.',
-      care_our_d: 'Skr\u00e4ddarsydd design med tydliga v\u00e4gar till f\u00f6rfr\u00e5gningar och anm\u00e4lningar. Hosting, s\u00e4kerhet, backuper och underh\u00e5ll ing\u00e5r.',
-      contact_eyebrow: '<span class="eyebrow2-slash">/</span> H\u00f6r av er <span class="eyebrow2-slash">/</span>',
-      contact_h2: 'Vad beh\u00f6ver ni <span style="color: var(--accent);">hj\u00e4lp</span> med?',
-      contact_sub: 'Ber\u00e4tta vad som \u00e4r viktigast just nu s\u00e5 visar vi hur vi kan hj\u00e4lpa till.',
-      need_members: 'Fler medlemmar', need_impression: 'B\u00e4ttre f\u00f6rsta intryck', need_admin: 'Enklare administration',
-      need_outdated: 'Ers\u00e4tta en f\u00f6r\u00e5ldrad webbplats', need_new: 'Nytt gym som \u00f6ppnar', need_other: 'N\u00e5got annat',
-      need_back: '&larr; Tillbaka',
-      f_name: 'Namn', f_email: 'E-post', f_company: 'F\u00f6retag / organisation', f_website: 'Befintlig webbplats',
-      f_no_website: 'Ingen nuvarande webbplats', f_goal: 'Vad vill ni f\u00f6rb\u00e4ttra, bygga eller l\u00f6sa?',
-      f_features_label: 'Funktioner',
-      chip_cms: 'Inneh\u00e5llshantering / CMS', chip_schedule: 'Schema', chip_booking: 'Bokning',
-      chip_membership: 'Medlemskap / registrering', chip_leadforms: 'Kontakt- eller intresseformul\u00e4r', chip_calendar: 'Kalenderintegration',
-      chip_ecom: 'E-handel / betalningar', chip_notsure1: 'Inte s\u00e4ker \u00e4nnu',
-      f_budget_label: 'Budget',
-      chip_budget1: 'Under 10 000 kr', chip_budget2: '10 000\u201320 000 kr', chip_budget3: '20 000\u201340 000 kr',
-      chip_budget4: '40 000+ kr', chip_notsure2: 'Inte s\u00e4ker \u00e4nnu',
-      f_launch_label: '\u00d6nskad lansering',
-      chip_asap: 'S\u00e5 snart som m\u00f6jligt', chip_1month: 'Inom 1 m\u00e5nad', chip_3months: '1\u20133 m\u00e5nader',
-      chip_6months: '3\u20136 m\u00e5nader', chip_nodeadline: 'Ingen best\u00e4md deadline',
-      f_found: 'Hur hittade ni Stormie Studios?',
-      opt_referral: 'Rekommendation', opt_instagram: 'Instagram', opt_google: 'Google',
-      opt_sawsite: 'Sett en annan Stormie Studios-webbplats', opt_outreach: 'Direktkontakt', opt_other: 'Annat',
-      f_send: 'Skicka &rarr;', f_privacy: 'Integritetspolicy',
-      f_success_h: 'F\u00f6rfr\u00e5gan mottagen.',
-      f_success_p: 'Jag g\u00e5r igenom era projektdetaljer och \u00e5terkommer inom en arbetsdag. Om det verkar vara en bra match skickar jag en l\u00e4nk f\u00f6r att boka en konsultation.',
-      faq_eyebrow: '<span class="eyebrow2-slash">/</span> Fr\u00e5gor <span class="eyebrow2-slash">/</span>',
-      faq_h2: 'Vanliga fr\u00e5gor',
-    },
-    th: {
-      hero_eyebrow: '<span class="eyebrow2-slash">/</span> \u0e2a\u0e15\u0e39\u0e14\u0e34\u0e42\u0e2d\u0e14\u0e34\u0e08\u0e34\u0e17\u0e31\u0e25\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e41\u0e1a\u0e23\u0e19\u0e14\u0e4c\u0e01\u0e35\u0e2c\u0e32\u0e41\u0e25\u0e30\u0e1f\u0e34\u0e15\u0e40\u0e19\u0e2a <span class="eyebrow2-slash">/</span>',
-      hero_h1_1: '\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c\u0e17\u0e35\u0e48\u0e2d\u0e2d\u0e01\u0e41\u0e1a\u0e1a\u0e40\u0e09\u0e1e\u0e32\u0e30', hero_h1_2: '\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e21\u0e32\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e2b\u0e49\u0e1c\u0e25\u0e25\u0e31\u0e1e\u0e18\u0e4c',
-      hero_tag: '\u0e14\u0e39\u0e41\u0e25\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e21\u0e37\u0e2d\u0e2d\u0e32\u0e0a\u0e35\u0e1e',
-      hero_sub: '\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e21\u0e32\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e1c\u0e39\u0e49\u0e40\u0e02\u0e49\u0e32\u0e0a\u0e21\u0e43\u0e2b\u0e49\u0e40\u0e1b\u0e47\u0e19\u0e2a\u0e21\u0e32\u0e0a\u0e34\u0e01 \u0e41\u0e25\u0e30\u0e14\u0e39\u0e41\u0e25\u0e07\u0e48\u0e32\u0e22\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e04\u0e38\u0e13',
-      hero_cta: '\u0e02\u0e2d\u0e04\u0e33\u0e1b\u0e23\u0e36\u0e01\u0e29\u0e32',
-      fw_eyebrow: '<span class="eyebrow2-slash">/</span> \u0e1c\u0e25\u0e07\u0e32\u0e19\u0e40\u0e14\u0e48\u0e19 <span class="eyebrow2-slash">/</span>',
-      fw_h2: '\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e41\u0e1a\u0e23\u0e19\u0e14\u0e4c\u0e17\u0e35\u0e48\u0e43\u0e2b\u0e49\u0e1c\u0e25\u0e25\u0e31\u0e1e\u0e18\u0e4c',
-      fw_cat_website: '\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c', fw_cat_ecom: '\u0e2d\u0e35\u0e04\u0e2d\u0e21\u0e40\u0e21\u0e34\u0e23\u0e4c\u0e0b',
-      fw_cat_mg: 'เว็บไซต์ + ระบบจัดการเนื้อหาที่ลูกค้าดูแลเอง', fw_case_link: 'ดูวิธีการทำงาน', ft_eyebrow: 'ดูการทำงานจริง', ft_h: 'ยิมเป็นผู้ดูแลเว็บไซต์เอง ไม่ใช่ในทางกลับกัน', ft_p: 'Masters Gym แก้ไขเว็บไซต์ของตัวเองผ่านช่องข้อความธรรมดา ไม่ต้องเขียนโค้ด ไม่ต้องพึ่งนักพัฒนา เว็บไซต์จัดการเรื่องดีไซน์ให้เอง', ft_l1: 'แคมเปญเผยแพร่ได้ในหนึ่งนาที และปิดตัวเองเมื่อถึงวันสิ้นสุด', ft_l2: 'ผู้เยี่ยมชมจองคลาสทดลองด้วยข้อความ SMS ที่เขียนไว้ให้แล้ว', ft_l3: 'ประวัติโค้ช ราคา ข่าวสาร และตารางเรียน ทั้งภาษาสวีเดนและอังกฤษ', ft_link: 'ลองทัวร์แบบอินเทอร์แอคทีฟ', fw_status_dev: '\u0e01\u0e33\u0e25\u0e31\u0e07\u0e1e\u0e31\u0e12\u0e19\u0e32', fw_preview_link: '\u0e14\u0e39\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07',
-      fw_uc_badge: '\u0e01\u0e33\u0e25\u0e31\u0e07\u0e1b\u0e23\u0e31\u0e1a\u0e1b\u0e23\u0e38\u0e07', fw_uc_title: 'Stormie Studios \u0e01\u0e33\u0e25\u0e31\u0e07\u0e1b\u0e23\u0e31\u0e1a\u0e1b\u0e23\u0e38\u0e07', fw_uc_text: '\u0e1c\u0e25\u0e07\u0e32\u0e19\u0e01\u0e33\u0e25\u0e31\u0e07\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15 \u0e40\u0e23\u0e47\u0e27\u0e46 \u0e19\u0e35\u0e49\u0e08\u0e30\u0e21\u0e35\u0e1c\u0e25\u0e07\u0e32\u0e19\u0e43\u0e2b\u0e21\u0e48',
-      fw_status_prelaunch: '\u0e01\u0e48\u0e2d\u0e19\u0e40\u0e1b\u0e34\u0e14\u0e15\u0e31\u0e27', fw_preview_store: '\u0e14\u0e39\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e23\u0e49\u0e32\u0e19\u0e04\u0e49\u0e32', fw_status_concept: '\u0e41\u0e19\u0e27\u0e04\u0e34\u0e14\u0e41\u0e1a\u0e23\u0e19\u0e14\u0e4c', fw_cat_ecomdesign: '\u0e2d\u0e2d\u0e01\u0e41\u0e1a\u0e1a\u0e2d\u0e35\u0e04\u0e2d\u0e21\u0e40\u0e21\u0e34\u0e23\u0e4c\u0e0b', fw_preview_concept: '\u0e14\u0e39\u0e04\u0e2d\u0e19\u0e40\u0e0b\u0e1b\u0e15\u0e4c',
-      feat_1_t: '\u0e14\u0e35\u0e44\u0e0b\u0e19\u0e4c\u0e40\u0e09\u0e1e\u0e32\u0e30', feat_1_d: '\u0e2d\u0e2d\u0e01\u0e41\u0e1a\u0e1a\u0e15\u0e32\u0e21\u0e41\u0e1a\u0e23\u0e19\u0e14\u0e4c\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13',
-      feat_2_t: '\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e21\u0e32\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e1c\u0e39\u0e49\u0e40\u0e02\u0e49\u0e32\u0e0a\u0e21', feat_2_d: '\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c\u0e17\u0e35\u0e48\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e1c\u0e39\u0e49\u0e40\u0e02\u0e49\u0e32\u0e0a\u0e21\u0e43\u0e2b\u0e49\u0e40\u0e1b\u0e47\u0e19\u0e2a\u0e21\u0e32\u0e0a\u0e34\u0e01',
-      feat_3_t: '\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e07\u0e48\u0e32\u0e22', feat_3_d: '\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e07\u0e48\u0e32\u0e22\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e04\u0e38\u0e13',
-      feat_4_t: '\u0e01\u0e32\u0e23\u0e2a\u0e19\u0e31\u0e1a\u0e2a\u0e19\u0e38\u0e19\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e15\u0e48\u0e2d\u0e40\u0e19\u0e37\u0e48\u0e2d\u0e07', feat_4_d: '\u0e40\u0e23\u0e32\u0e2d\u0e22\u0e39\u0e48\u0e40\u0e04\u0e35\u0e22\u0e07\u0e02\u0e49\u0e32\u0e07\u0e04\u0e38\u0e13\u0e40\u0e2a\u0e21\u0e2d',
-      care_eyebrow: '<span class="eyebrow2-slash">/</span> \u0e07\u0e48\u0e32\u0e22\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e04\u0e38\u0e13 \u0e14\u0e39\u0e41\u0e25\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e21\u0e37\u0e2d\u0e2d\u0e32\u0e0a\u0e35\u0e1e <span class="eyebrow2-slash">/</span>',
-      care_h2: '\u0e04\u0e38\u0e13\u0e14\u0e39\u0e41\u0e25\u0e22\u0e34\u0e21\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13<br>\u0e40\u0e23\u0e32\u0e14\u0e39\u0e41\u0e25 <span style="color: var(--accent);">\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35</span>',
-      care_sub: '\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23 \u0e40\u0e23\u0e32\u0e14\u0e39\u0e41\u0e25\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e42\u0e2e\u0e2a\u0e15\u0e34\u0e49\u0e07 \u0e01\u0e32\u0e23\u0e1a\u0e33\u0e23\u0e38\u0e07\u0e23\u0e31\u0e01\u0e29\u0e32 \u0e41\u0e25\u0e30\u0e07\u0e32\u0e19\u0e14\u0e49\u0e32\u0e19\u0e40\u0e17\u0e04\u0e19\u0e34\u0e04\u0e43\u0e2b\u0e49',
-      care_your_eyebrow: '<span class="eyebrow2-slash">/</span> \u0e1d\u0e48\u0e32\u0e22\u0e04\u0e38\u0e13 <span class="eyebrow2-slash">/</span>',
-      care_your_t: '\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13 \u0e01\u0e32\u0e23\u0e04\u0e27\u0e1a\u0e04\u0e38\u0e21\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13',
-      care_your_d: '\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21 \u0e23\u0e39\u0e1b\u0e20\u0e32\u0e1e \u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32 \u0e41\u0e25\u0e30\u0e23\u0e32\u0e04\u0e32\u0e1c\u0e48\u0e32\u0e19\u0e15\u0e31\u0e27\u0e41\u0e01\u0e49\u0e44\u0e02\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e07\u0e48\u0e32\u0e22',
-      care_our_eyebrow: '<span class="eyebrow2-slash">/</span> \u0e1d\u0e48\u0e32\u0e22\u0e40\u0e23\u0e32 <span class="eyebrow2-slash">/</span>',
-      care_our_t: '\u0e07\u0e32\u0e19\u0e14\u0e49\u0e32\u0e19\u0e40\u0e17\u0e04\u0e19\u0e34\u0e04\u0e17\u0e35\u0e48\u0e14\u0e39\u0e41\u0e25\u0e43\u0e2b\u0e49',
-      care_our_d: '\u0e14\u0e35\u0e44\u0e0b\u0e19\u0e4c\u0e17\u0e35\u0e48\u0e2d\u0e2d\u0e01\u0e41\u0e1a\u0e1a\u0e40\u0e09\u0e1e\u0e32\u0e30 \u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07\u0e17\u0e35\u0e48\u0e0a\u0e31\u0e14\u0e40\u0e08\u0e19\u0e2a\u0e39\u0e48\u0e01\u0e32\u0e23\u0e2a\u0e2d\u0e1a\u0e16\u0e32\u0e21\u0e41\u0e25\u0e30\u0e2a\u0e21\u0e31\u0e04\u0e23 \u0e42\u0e2e\u0e2a\u0e15\u0e34\u0e49\u0e07 \u0e04\u0e27\u0e32\u0e21\u0e1b\u0e25\u0e2d\u0e14\u0e20\u0e31\u0e22 \u0e01\u0e32\u0e23\u0e2a\u0e33\u0e23\u0e2d\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25 \u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e1a\u0e33\u0e23\u0e38\u0e07\u0e23\u0e31\u0e01\u0e29\u0e32\u0e23\u0e27\u0e21\u0e2d\u0e22\u0e39\u0e48\u0e14\u0e49\u0e27\u0e22',
-      contact_eyebrow: '<span class="eyebrow2-slash">/</span> \u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d\u0e40\u0e23\u0e32 <span class="eyebrow2-slash">/</span>',
-      contact_h2: '\u0e04\u0e38\u0e13\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23<span style="color: var(--accent);">\u0e04\u0e27\u0e32\u0e21\u0e0a\u0e48\u0e27\u0e22\u0e40\u0e2b\u0e25\u0e37\u0e2d</span>\u0e14\u0e49\u0e32\u0e19\u0e44\u0e2b\u0e19?',
-      contact_sub: '\u0e1a\u0e2d\u0e01\u0e40\u0e23\u0e32\u0e27\u0e48\u0e32\u0e2d\u0e30\u0e44\u0e23\u0e2a\u0e33\u0e04\u0e31\u0e0d\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49 \u0e41\u0e25\u0e49\u0e27\u0e40\u0e23\u0e32\u0e08\u0e30\u0e41\u0e2a\u0e14\u0e07\u0e43\u0e2b\u0e49\u0e40\u0e2b\u0e47\u0e19\u0e27\u0e48\u0e32\u0e40\u0e23\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e44\u0e14\u0e49\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e44\u0e23',
-      need_members: '\u0e2a\u0e21\u0e32\u0e0a\u0e34\u0e01\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e02\u0e36\u0e49\u0e19', need_impression: '\u0e04\u0e27\u0e32\u0e21\u0e1b\u0e23\u0e30\u0e17\u0e31\u0e1a\u0e43\u0e08\u0e41\u0e23\u0e01\u0e17\u0e35\u0e48\u0e14\u0e35\u0e02\u0e36\u0e49\u0e19', need_admin: '\u0e01\u0e32\u0e23\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e07\u0e48\u0e32\u0e22\u0e02\u0e36\u0e49\u0e19',
-      need_outdated: '\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c\u0e17\u0e35\u0e48\u0e25\u0e49\u0e32\u0e2a\u0e21\u0e31\u0e22', need_new: '\u0e40\u0e1b\u0e34\u0e14\u0e22\u0e34\u0e21\u0e43\u0e2b\u0e21\u0e48', need_other: '\u0e2d\u0e37\u0e48\u0e19\u0e46',
-      need_back: '&larr; \u0e01\u0e25\u0e31\u0e1a',
-      f_name: '\u0e0a\u0e37\u0e48\u0e2d', f_email: '\u0e2d\u0e35\u0e40\u0e21\u0e25', f_company: '\u0e1a\u0e23\u0e34\u0e29\u0e31\u0e17 / \u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e23', f_website: '\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c\u0e17\u0e35\u0e48\u0e21\u0e35\u0e2d\u0e22\u0e39\u0e48',
-      f_no_website: '\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c', f_goal: '\u0e04\u0e38\u0e13\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e31\u0e1a\u0e1b\u0e23\u0e38\u0e07 \u0e2a\u0e23\u0e49\u0e32\u0e07 \u0e2b\u0e23\u0e37\u0e2d\u0e41\u0e01\u0e49\u0e1b\u0e31\u0e0d\u0e2b\u0e32\u0e2d\u0e30\u0e44\u0e23?',
-      f_features_label: '\u0e04\u0e38\u0e13\u0e2a\u0e21\u0e1a\u0e31\u0e15\u0e34 / \u0e1f\u0e35\u0e40\u0e08\u0e2d\u0e23\u0e4c',
-      chip_cms: '\u0e23\u0e30\u0e1a\u0e1a\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32 / CMS', chip_schedule: '\u0e15\u0e32\u0e23\u0e32\u0e07\u0e04\u0e25\u0e32\u0e2a', chip_booking: '\u0e01\u0e32\u0e23\u0e08\u0e2d\u0e07',
-      chip_membership: '\u0e2a\u0e21\u0e32\u0e0a\u0e34\u0e01 / \u0e2a\u0e21\u0e31\u0e04\u0e23', chip_leadforms: '\u0e41\u0e1a\u0e1a\u0e1f\u0e2d\u0e23\u0e4c\u0e21\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d', chip_calendar: '\u0e01\u0e32\u0e23\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e1b\u0e0f\u0e34\u0e17\u0e34\u0e19',
-      chip_ecom: '\u0e2d\u0e35\u0e04\u0e2d\u0e21\u0e40\u0e21\u0e34\u0e23\u0e4c\u0e0b / \u0e01\u0e32\u0e23\u0e0a\u0e33\u0e23\u0e30\u0e40\u0e07\u0e34\u0e19', chip_notsure1: '\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e41\u0e19\u0e48\u0e43\u0e08',
-      f_budget_label: '\u0e07\u0e1a\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13',
-      chip_budget1: '\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32 10,000 SEK', chip_budget2: '10,000\u201320,000 SEK', chip_budget3: '20,000\u201340,000 SEK',
-      chip_budget4: '40,000+ SEK', chip_notsure2: '\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e41\u0e19\u0e48\u0e43\u0e08',
-      f_launch_label: '\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14\u0e15\u0e31\u0e27',
-      chip_asap: '\u0e40\u0e23\u0e47\u0e27\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e40\u0e17\u0e48\u0e32\u0e17\u0e35\u0e48\u0e08\u0e30\u0e17\u0e33\u0e44\u0e14\u0e49', chip_1month: '\u0e20\u0e32\u0e22\u0e43\u0e19 1 \u0e40\u0e14\u0e37\u0e2d\u0e19', chip_3months: '1\u20133 \u0e40\u0e14\u0e37\u0e2d\u0e19',
-      chip_6months: '3\u20136 \u0e40\u0e14\u0e37\u0e2d\u0e19', chip_nodeadline: '\u0e44\u0e21\u0e48\u0e21\u0e35\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e40\u0e27\u0e25\u0e32\u0e15\u0e32\u0e22\u0e15\u0e31\u0e27',
-      f_found: '\u0e04\u0e38\u0e13\u0e23\u0e39\u0e49\u0e08\u0e31\u0e01 Stormie Studios \u0e44\u0e14\u0e49\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e44\u0e23?',
-      opt_referral: '\u0e01\u0e32\u0e23\u0e41\u0e19\u0e30\u0e19\u0e33', opt_instagram: 'Instagram', opt_google: 'Google',
-      opt_sawsite: '\u0e40\u0e2b\u0e47\u0e19\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c Stormie Studios \u0e2d\u0e37\u0e48\u0e19', opt_outreach: '\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d\u0e42\u0e14\u0e22\u0e15\u0e23\u0e07', opt_other: '\u0e2d\u0e37\u0e48\u0e19\u0e46',
-      f_send: '\u0e2a\u0e48\u0e07 &rarr;', f_privacy: '\u0e19\u0e42\u0e22\u0e1a\u0e32\u0e22\u0e04\u0e27\u0e32\u0e21\u0e40\u0e1b\u0e47\u0e19\u0e2a\u0e48\u0e27\u0e19\u0e15\u0e31\u0e27',
-      f_success_h: '\u0e44\u0e14\u0e49\u0e23\u0e31\u0e1a\u0e04\u0e33\u0e02\u0e2d\u0e41\u0e25\u0e49\u0e27',
-      f_success_p: '\u0e40\u0e23\u0e32\u0e08\u0e30\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e23\u0e32\u0e22\u0e25\u0e30\u0e40\u0e2d\u0e35\u0e22\u0e14\u0e42\u0e04\u0e23\u0e07\u0e01\u0e32\u0e23\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e41\u0e25\u0e30\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d\u0e01\u0e25\u0e31\u0e1a\u0e20\u0e32\u0e22\u0e43\u0e19\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e27\u0e31\u0e19\u0e17\u0e33\u0e01\u0e32\u0e23 \u0e2b\u0e32\u0e01\u0e14\u0e39\u0e40\u0e2b\u0e21\u0e32\u0e30\u0e2a\u0e21 \u0e40\u0e23\u0e32\u0e08\u0e30\u0e2a\u0e48\u0e07\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e08\u0e2d\u0e07\u0e04\u0e34\u0e27\u0e43\u0e2b\u0e49\u0e04\u0e38\u0e13',
-      faq_eyebrow: '<span class="eyebrow2-slash">/</span> \u0e04\u0e33\u0e16\u0e32\u0e21 <span class="eyebrow2-slash">/</span>',
-      faq_h2: '\u0e04\u0e33\u0e16\u0e32\u0e21\u0e17\u0e35\u0e48\u0e1e\u0e1a\u0e1a\u0e48\u0e2d\u0e22',
-    },
-  };
+  "en": {
+    "hero_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Web studio for established businesses <span class=\"eyebrow2-slash\">/</span>",
+    "hero_h1_1": "Custom websites.",
+    "hero_h1_2": "Built to perform.",
+    "hero_tag": "Professionally managed.",
+    "hero_sub": "Website design, development and ongoing support for your business.",
+    "hero_cta": "Discuss a project",
+    "fw_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Portfolio <span class=\"eyebrow2-slash\">/</span>",
+    "fw_h2": "Selected work",
+    "fw_cat_website": "Website",
+    "fw_cat_ecom": "E-commerce",
+    "fw_status_dev": "In development",
+    "fw_preview_link": "View preview",
+    "fw_cat_mg": "Website + self-service content system",
+    "fw_case_link": "See how it works",
+    "ft_eyebrow": "See it in action",
+    "ft_h": "The club runs the site. Not the other way around.",
+    "ft_p": "Masters Gym edits their own website in plain text fields. No code, no developer, no formatting rules. The site handles the design.",
+    "ft_l1": "Campaigns go live in a minute and take themselves down on their end date",
+    "ft_l2": "Visitors book a trial with a text message that is already written",
+    "ft_l3": "Coach bios, prices, news and the schedule, in Swedish and English",
+    "ft_link": "Try the interactive tour",
+    "fw_uc_badge": "Under construction",
+    "fw_uc_title": "Stormie Studios is under construction.",
+    "fw_uc_text": "The portfolio is being rebuilt. New work will be shown here soon.",
+    "fw_status_prelaunch": "Pre-launch",
+    "fw_preview_store": "Preview the store",
+    "fw_status_concept": "Brand concept",
+    "fw_cat_ecomdesign": "E-commerce design",
+    "fw_preview_concept": "View the concept",
+    "feat_1_t": "Custom design",
+    "feat_1_d": "Built around your brand",
+    "feat_2_t": "Built to convert",
+    "feat_2_d": "Clear routes from visitor to enquiry",
+    "feat_3_t": "Easy to manage",
+    "feat_3_d": "Effortless for you to run",
+    "feat_4_t": "Ongoing support",
+    "feat_4_d": "We're with you all the way",
+    "care_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Easy for you. Professionally managed. <span class=\"eyebrow2-slash\">/</span>",
+    "care_h2": "You run your business.<br>We run the <span style=\"color: var(--accent);\">tech.</span>",
+    "care_sub": "Update your content when you need to. We handle the hosting, maintenance and technical upkeep.",
+    "care_your_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Your side <span class=\"eyebrow2-slash\">/</span>",
+    "care_your_t": "Your content. Your control.",
+    "care_your_d": "Change text, images, prices and opening hours through a simple content editor.",
+    "care_our_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Our side <span class=\"eyebrow2-slash\">/</span>",
+    "care_our_t": "The technical work, handled.",
+    "care_our_d": "Custom design with clear routes to enquiries and bookings. Hosting, security, backups and maintenance included.",
+    "contact_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Get in touch <span class=\"eyebrow2-slash\">/</span>",
+    "contact_h2": "What do you need <span style=\"color: var(--accent);\">help</span> with?",
+    "contact_sub": "Tell us what matters most right now and we'll show you how we can help.",
+    "need_members": "More enquiries",
+    "need_impression": "A stronger first impression",
+    "need_admin": "Easier content updates",
+    "need_outdated": "Replace an outdated website",
+    "need_new": "Launching something new",
+    "need_other": "Something else",
+    "need_back": "&larr; Back",
+    "f_name": "Name",
+    "f_email": "Email",
+    "f_company": "Company / organisation",
+    "f_website": "Existing website",
+    "f_no_website": "No current website",
+    "f_goal": "What are you looking to improve, build or solve?",
+    "f_features_label": "Features / functionality",
+    "chip_cms": "Content management / CMS",
+    "chip_schedule": "Opening hours / schedules",
+    "chip_booking": "Booking",
+    "chip_membership": "Customer accounts / sign-up",
+    "chip_leadforms": "Contact or lead forms",
+    "chip_calendar": "Calendar integration",
+    "chip_ecom": "E-commerce / payments",
+    "chip_notsure1": "Not sure yet",
+    "f_budget_label": "Budget",
+    "chip_budget1": "Under 10,000 SEK",
+    "chip_budget2": "10,000-20,000 SEK",
+    "chip_budget3": "20,000-40,000 SEK",
+    "chip_budget4": "40,000+ SEK",
+    "chip_notsure2": "Not sure yet",
+    "f_launch_label": "Desired launch",
+    "chip_asap": "As soon as possible",
+    "chip_1month": "Within 1 month",
+    "chip_3months": "1-3 months",
+    "chip_6months": "3-6 months",
+    "chip_nodeadline": "No fixed deadline",
+    "f_found": "How did you find Stormie Studios?",
+    "opt_referral": "Referral",
+    "opt_instagram": "Instagram",
+    "opt_google": "Google",
+    "opt_sawsite": "Saw another Stormie Studios website",
+    "opt_outreach": "Direct outreach",
+    "opt_other": "Other",
+    "f_send": "Send &rarr;",
+    "f_privacy": "Privacy policy",
+    "f_success_h": "Request received.",
+    "f_success_p": "We'll review your project details and get back to you within one business day. If it looks like a good fit, you'll get a link to book a call.",
+    "faq_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Questions <span class=\"eyebrow2-slash\">/</span>",
+    "faq_h2": "Frequently asked questions",
+    "hero_work": "View our work"
+  },
+  "sv": {
+    "hero_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Webbstudio för etablerade företag <span class=\"eyebrow2-slash\">/</span>",
+    "hero_h1_1": "Skräddarsydda webbplatser.",
+    "hero_h1_2": "Byggda för resultat.",
+    "hero_tag": "Professionellt förvaltade.",
+    "hero_sub": "Webbdesign, utveckling och löpande support för ditt företag.",
+    "hero_cta": "Diskutera ett projekt",
+    "fw_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Portfolio <span class=\"eyebrow2-slash\">/</span>",
+    "fw_h2": "Utvalda projekt",
+    "fw_cat_website": "Webbplats",
+    "fw_cat_ecom": "E-handel",
+    "fw_status_dev": "Under utveckling",
+    "fw_preview_link": "Se förhandsvisning",
+    "fw_cat_mg": "Hemsida + innehållssystem de sköter själva",
+    "fw_case_link": "Se hur det funkar",
+    "ft_eyebrow": "Se hur det funkar",
+    "ft_h": "Klubben styr sajten. Inte tvärtom.",
+    "ft_p": "Masters Gym redigerar sin egen hemsida i vanliga textfält. Ingen kod, ingen utvecklare, inga formateringsregler. Sajten sköter designen.",
+    "ft_l1": "Kampanjer går live på en minut och plockar ner sig själva på slutdatumet",
+    "ft_l2": "Besökare bokar provpass med ett sms som redan är skrivet",
+    "ft_l3": "Coachtexter, priser, nyheter och schemat, på svenska och engelska",
+    "ft_link": "Testa den interaktiva genomgången",
+    "fw_uc_badge": "Under uppbyggnad",
+    "fw_uc_title": "Stormie Studios är under uppbyggnad.",
+    "fw_uc_text": "Portfolion byggs om. Nya projekt visas här snart.",
+    "fw_status_prelaunch": "Före lansering",
+    "fw_preview_store": "Se butiken",
+    "fw_status_concept": "Varumärkeskoncept",
+    "fw_cat_ecomdesign": "E-handelsdesign",
+    "fw_preview_concept": "Se konceptet",
+    "feat_1_t": "Skräddarsydd design",
+    "feat_1_d": "Byggd kring ert varumärke",
+    "feat_2_t": "Byggd för konvertering",
+    "feat_2_d": "Tydliga vägar från besökare till förfrågan",
+    "feat_3_t": "Lätt att sköta",
+    "feat_3_d": "Enkelt för er att driva",
+    "feat_4_t": "Löpande support",
+    "feat_4_d": "Vi finns med hela vägen",
+    "care_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Enkelt för er. Professionellt förvaltat. <span class=\"eyebrow2-slash\">/</span>",
+    "care_h2": "Du driver ditt företag.<br>Vi sköter <span style=\"color: var(--accent);\">tekniken.</span>",
+    "care_sub": "Uppdatera ert innehåll när ni behöver. Vi sköter hosting, underhåll och det tekniska.",
+    "care_your_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Er sida <span class=\"eyebrow2-slash\">/</span>",
+    "care_your_t": "Ert innehåll. Er kontroll.",
+    "care_your_d": "Ändra texter, bilder, priser och öppettider i en enkel redigerare.",
+    "care_our_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Vår sida <span class=\"eyebrow2-slash\">/</span>",
+    "care_our_t": "Det tekniska arbetet, skött.",
+    "care_our_d": "Skräddarsydd design med tydliga vägar till förfrågningar och bokningar. Hosting, säkerhet, backuper och underhåll ingår.",
+    "contact_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Hör av er <span class=\"eyebrow2-slash\">/</span>",
+    "contact_h2": "Vad behöver ni <span style=\"color: var(--accent);\">hjälp</span> med?",
+    "contact_sub": "Berätta vad som är viktigast just nu så visar vi hur vi kan hjälpa till.",
+    "need_members": "Fler förfrågningar",
+    "need_impression": "Ett starkare första intryck",
+    "need_admin": "Enklare innehållsuppdateringar",
+    "need_outdated": "Ersätta en föråldrad webbplats",
+    "need_new": "Lansera något nytt",
+    "need_other": "Något annat",
+    "need_back": "&larr; Tillbaka",
+    "f_name": "Namn",
+    "f_email": "E-post",
+    "f_company": "Företag / organisation",
+    "f_website": "Befintlig webbplats",
+    "f_no_website": "Ingen nuvarande webbplats",
+    "f_goal": "Vad vill ni förbättra, bygga eller lösa?",
+    "f_features_label": "Funktioner",
+    "chip_cms": "Innehållshantering / CMS",
+    "chip_schedule": "Öppettider / scheman",
+    "chip_booking": "Bokning",
+    "chip_membership": "Kundkonton / registrering",
+    "chip_leadforms": "Kontakt- eller intresseformulär",
+    "chip_calendar": "Kalenderintegration",
+    "chip_ecom": "E-handel / betalningar",
+    "chip_notsure1": "Inte säker ännu",
+    "f_budget_label": "Budget",
+    "chip_budget1": "Under 10 000 kr",
+    "chip_budget2": "10 000–20 000 kr",
+    "chip_budget3": "20 000–40 000 kr",
+    "chip_budget4": "40 000+ kr",
+    "chip_notsure2": "Inte säker ännu",
+    "f_launch_label": "Önskad lansering",
+    "chip_asap": "Så snart som möjligt",
+    "chip_1month": "Inom 1 månad",
+    "chip_3months": "1–3 månader",
+    "chip_6months": "3–6 månader",
+    "chip_nodeadline": "Ingen bestämd deadline",
+    "f_found": "Hur hittade ni Stormie Studios?",
+    "opt_referral": "Rekommendation",
+    "opt_instagram": "Instagram",
+    "opt_google": "Google",
+    "opt_sawsite": "Sett en annan Stormie Studios-webbplats",
+    "opt_outreach": "Direktkontakt",
+    "opt_other": "Annat",
+    "f_send": "Skicka &rarr;",
+    "f_privacy": "Integritetspolicy",
+    "f_success_h": "Förfrågan mottagen.",
+    "f_success_p": "Vi går igenom era uppgifter och återkommer inom en arbetsdag. Om det verkar passa får ni en länk för att boka ett samtal.",
+    "faq_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Frågor <span class=\"eyebrow2-slash\">/</span>",
+    "faq_h2": "Vanliga frågor",
+    "hero_work": "Se vårt arbete"
+  },
+  "th": {
+    "hero_eyebrow": "<span class=\"eyebrow2-slash\">/</span> เว็บสตูดิโอสำหรับธุรกิจที่ก่อตั้งแล้ว <span class=\"eyebrow2-slash\">/</span>",
+    "hero_h1_1": "เว็บไซต์ที่ออกแบบเฉพาะ",
+    "hero_h1_2": "สร้างมาเพื่อให้ผลลัพธ์",
+    "hero_tag": "ดูแลอย่างมืออาชีพ",
+    "hero_sub": "ออกแบบเว็บไซต์ พัฒนา และดูแลต่อเนื่องสำหรับธุรกิจของคุณ",
+    "hero_cta": "คุยเรื่องโปรเจกต์",
+    "fw_eyebrow": "<span class=\"eyebrow2-slash\">/</span> ผลงาน <span class=\"eyebrow2-slash\">/</span>",
+    "fw_h2": "ผลงานที่คัดสรร",
+    "fw_cat_website": "เว็บไซต์",
+    "fw_cat_ecom": "อีคอมเมิร์ซ",
+    "fw_cat_mg": "เว็บไซต์ + ระบบจัดการเนื้อหาที่ลูกค้าดูแลเอง",
+    "fw_case_link": "ดูวิธีการทำงาน",
+    "ft_eyebrow": "ดูการทำงานจริง",
+    "ft_h": "ยิมเป็นผู้ดูแลเว็บไซต์เอง ไม่ใช่ในทางกลับกัน",
+    "ft_p": "Masters Gym แก้ไขเว็บไซต์ของตัวเองผ่านช่องข้อความธรรมดา ไม่ต้องเขียนโค้ด ไม่ต้องพึ่งนักพัฒนา เว็บไซต์จัดการเรื่องดีไซน์ให้เอง",
+    "ft_l1": "แคมเปญเผยแพร่ได้ในหนึ่งนาที และปิดตัวเองเมื่อถึงวันสิ้นสุด",
+    "ft_l2": "ผู้เยี่ยมชมจองคลาสทดลองด้วยข้อความ SMS ที่เขียนไว้ให้แล้ว",
+    "ft_l3": "ประวัติโค้ช ราคา ข่าวสาร และตารางเรียน ทั้งภาษาสวีเดนและอังกฤษ",
+    "ft_link": "ลองทัวร์แบบอินเทอร์แอคทีฟ",
+    "fw_status_dev": "กำลังพัฒนา",
+    "fw_preview_link": "ดูตัวอย่าง",
+    "fw_uc_badge": "กำลังปรับปรุง",
+    "fw_uc_title": "Stormie Studios กำลังปรับปรุง",
+    "fw_uc_text": "ผลงานกำลังอัปเดต เร็วๆ นี้จะมีผลงานใหม่",
+    "fw_status_prelaunch": "ก่อนเปิดตัว",
+    "fw_preview_store": "ดูตัวอย่างร้านค้า",
+    "fw_status_concept": "แนวคิดแบรนด์",
+    "fw_cat_ecomdesign": "ออกแบบอีคอมเมิร์ซ",
+    "fw_preview_concept": "ดูคอนเซปต์",
+    "feat_1_t": "ดีไซน์เฉพาะ",
+    "feat_1_d": "ออกแบบตามแบรนด์ของคุณ",
+    "feat_2_t": "สร้างมาเพื่อเปลี่ยนผู้เข้าชม",
+    "feat_2_d": "เส้นทางที่ชัดเจนจากผู้เข้าชมสู่การติดต่อ",
+    "feat_3_t": "จัดการง่าย",
+    "feat_3_d": "ใช้งานง่ายสำหรับคุณ",
+    "feat_4_t": "การสนับสนุนอย่างต่อเนื่อง",
+    "feat_4_d": "เราอยู่เคียงข้างคุณเสมอ",
+    "care_eyebrow": "<span class=\"eyebrow2-slash\">/</span> ง่ายสำหรับคุณ ดูแลอย่างมืออาชีพ <span class=\"eyebrow2-slash\">/</span>",
+    "care_h2": "คุณบริหารธุรกิจ<br>เราดูแล<span style=\"color: var(--accent);\">ด้านเทคนิค</span>",
+    "care_sub": "อัปเดตเนื้อหาของคุณเมื่อต้องการ เราดูแลเรื่องโฮสติ้ง การบำรุงรักษา และงานด้านเทคนิคให้",
+    "care_your_eyebrow": "<span class=\"eyebrow2-slash\">/</span> ฝ่ายคุณ <span class=\"eyebrow2-slash\">/</span>",
+    "care_your_t": "เนื้อหาของคุณ การควบคุมของคุณ",
+    "care_your_d": "แก้ไขข้อความ รูปภาพ ราคา และเวลาทำการผ่านระบบจัดการเนื้อหาที่ใช้งานง่าย",
+    "care_our_eyebrow": "<span class=\"eyebrow2-slash\">/</span> ฝ่ายเรา <span class=\"eyebrow2-slash\">/</span>",
+    "care_our_t": "งานด้านเทคนิคที่ดูแลให้",
+    "care_our_d": "งานออกแบบเฉพาะพร้อมเส้นทางที่ชัดเจนสู่การติดต่อและการจอง รวมโฮสติ้ง ความปลอดภัย การสำรองข้อมูล และการดูแลระบบ",
+    "contact_eyebrow": "<span class=\"eyebrow2-slash\">/</span> ติดต่อเรา <span class=\"eyebrow2-slash\">/</span>",
+    "contact_h2": "คุณต้องการ<span style=\"color: var(--accent);\">ความช่วยเหลือ</span>ด้านไหน?",
+    "contact_sub": "บอกเราว่าตอนนี้อะไรสำคัญที่สุด แล้วเราจะแสดงให้เห็นว่าเราช่วยได้อย่างไร",
+    "need_members": "ได้รับการติดต่อมากขึ้น",
+    "need_impression": "ความประทับใจแรกที่ดีขึ้น",
+    "need_admin": "อัปเดตเนื้อหาได้ง่ายขึ้น",
+    "need_outdated": "แทนที่เว็บไซต์ที่ล้าสมัย",
+    "need_new": "เปิดตัวสิ่งใหม่",
+    "need_other": "อื่นๆ",
+    "need_back": "&larr; กลับ",
+    "f_name": "ชื่อ",
+    "f_email": "อีเมล",
+    "f_company": "บริษัท / องค์กร",
+    "f_website": "เว็บไซต์ที่มีอยู่",
+    "f_no_website": "ยังไม่มีเว็บไซต์",
+    "f_goal": "คุณต้องการปรับปรุง สร้าง หรือแก้ปัญหาอะไร?",
+    "f_features_label": "คุณสมบัติ / ฟีเจอร์",
+    "chip_cms": "ระบบจัดการเนื้อหา / CMS",
+    "chip_schedule": "เวลาทำการ / ตารางเวลา",
+    "chip_booking": "การจอง",
+    "chip_membership": "บัญชีลูกค้า / การสมัคร",
+    "chip_leadforms": "แบบฟอร์มติดต่อ",
+    "chip_calendar": "การเชื่อมต่อปฏิทิน",
+    "chip_ecom": "อีคอมเมิร์ซ / การชำระเงิน",
+    "chip_notsure1": "ยังไม่แน่ใจ",
+    "f_budget_label": "งบประมาณ",
+    "chip_budget1": "ต่ำกว่า 10,000 SEK",
+    "chip_budget2": "10,000–20,000 SEK",
+    "chip_budget3": "20,000–40,000 SEK",
+    "chip_budget4": "40,000+ SEK",
+    "chip_notsure2": "ยังไม่แน่ใจ",
+    "f_launch_label": "กำหนดการเปิดตัว",
+    "chip_asap": "เร็วที่สุดเท่าที่จะทำได้",
+    "chip_1month": "ภายใน 1 เดือน",
+    "chip_3months": "1–3 เดือน",
+    "chip_6months": "3–6 เดือน",
+    "chip_nodeadline": "ไม่มีกำหนดเวลาตายตัว",
+    "f_found": "คุณรู้จัก Stormie Studios ได้อย่างไร?",
+    "opt_referral": "การแนะนำ",
+    "opt_instagram": "Instagram",
+    "opt_google": "Google",
+    "opt_sawsite": "เห็นเว็บไซต์ Stormie Studios อื่น",
+    "opt_outreach": "ติดต่อโดยตรง",
+    "opt_other": "อื่นๆ",
+    "f_send": "ส่ง &rarr;",
+    "f_privacy": "นโยบายความเป็นส่วนตัว",
+    "f_success_h": "ได้รับคำขอแล้ว",
+    "f_success_p": "เราจะตรวจสอบรายละเอียดโปรเจกต์และติดต่อกลับภายในหนึ่งวันทำการ หากเหมาะสม คุณจะได้รับลิงก์สำหรับนัดเวลาคุย",
+    "faq_eyebrow": "<span class=\"eyebrow2-slash\">/</span> คำถาม <span class=\"eyebrow2-slash\">/</span>",
+    "faq_h2": "คำถามที่พบบ่อย",
+    "hero_work": "ดูผลงานของเรา"
+  }
+};
 
   window.onLangChange = function (lang) {
     currentLang = lang;

@@ -10,14 +10,14 @@ import json, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://stormiestudios.com/"
 PAGES = {  # file -> (sv title, sv meta description)
-    "index.html": ("Hemsidor för gym, PT och träningsföretag | Stormie Studios",
-        "Skräddarsydda hemsidor för gym, kampsportsklubbar, personliga tränare och träningsvarumärken. Byggda för fler medlemmar och helt förvaltade. Stockholm."),
-    "about.html": ("Om Storm Kolmodin | Stormie Studios",
-        "Storm Kolmodin är licensierad personlig tränare, agil projektledare och webbutvecklare bakom Stormie Studios, som bygger hemsidor för gym och tränare."),
+    "index.html": ("Stormie Studios | Skräddarsydda hemsidor, byggda för att prestera och professionellt förvaltade",
+        "Skräddarsydda hemsidor för etablerade företag. Webbdesign, utveckling och löpande support, professionellt förvaltat. Baserad i Stockholm."),
+    "about.html": ("Om oss | Stormie Studios",
+        "Stormie Studios designar, bygger och förvaltar skräddarsydda hemsidor för etablerade företag, med direktkontakt från första samtalet till lansering och vidare."),
     "what-you-get.html": ("Vad ni får | Stormie Studios",
         "En skräddarsydd hemsida som ni enkelt uppdaterar själva, med hosting, säkerhet, backup och underhåll för en fast månadsavgift. Er domän och ert innehåll är era."),
-    "who-i-work-with.html": ("Hemsidor för gym, kampsportsklubbar och PT | Stormie Studios",
-        "Hemsidor för gym, kampsportsklubbar, personliga tränare, coacher och träningsvarumärken. Byggda kring hur ni tränar, coachar och växer."),
+    "who-i-work-with.html": ("Tjänster | Stormie Studios",
+        "Webbdesign och utveckling, innehållshantering, hosting och löpande support för etablerade företag i alla branscher."),
 }
 
 def en_url(f): return BASE + ("" if f == "index.html" else f)
@@ -112,15 +112,10 @@ def main():
         sv = sv.replace('<meta property="og:type"', '<meta property="og:locale" content="sv_SE">\n<meta property="og:type"', 1)
         sv = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % sv_url(f), sv, 1)
         # structured data: Swedish page entity pointing at the shared studio/person ids
-        page_type = "ProfilePage" if f == "about.html" else "WebPage"
+        page_type = "AboutPage" if f == "about.html" else "WebPage"
         ent = {"@type": page_type, "@id": sv_url(f) + "#page", "url": sv_url(f), "name": title,
                "description": desc, "inLanguage": "sv", "isPartOf": {"@id": BASE + "#website"}}
-        if f == "about.html":
-            # Google needs the full Person object here, not just an @id reference
-            en_ld = json.loads(re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>', s).group(1))
-            ent["mainEntity"] = [x for x in en_ld["@graph"] if x.get("@type") == "ProfilePage"][0]["mainEntity"]
-        else:
-            ent["about"] = {"@id": BASE + "#studio"}
+        ent["about"] = {"@id": BASE + "#studio"}
         ld = json.dumps({"@context": "https://schema.org", "@graph": [ent]}, ensure_ascii=False, indent=1)
         sv = re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>',
                     lambda m: '<script type="application/ld+json">\n' + ld + '\n</script>', sv, 1)

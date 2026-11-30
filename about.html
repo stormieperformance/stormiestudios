@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About Storm Kolmodin | Stormie Studios</title>
-<meta name="description" content="Meet Storm Kolmodin, licensed personal trainer, agile project manager and web developer behind Stormie Studios, building websites for gyms and coaches.">
+<title>About | Stormie Studios</title>
+<meta name="description" content="Stormie Studios designs, builds and manages custom websites for established businesses, with direct contact from first call to launch and beyond.">
 <link rel="alternate" hreflang="en" href="https://stormiestudios.com/about.html">
 <link rel="alternate" hreflang="sv" href="https://stormiestudios.com/sv/about.html">
 <link rel="alternate" hreflang="x-default" href="https://stormiestudios.com/about.html">
 <link rel="canonical" href="https://stormiestudios.com/about.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stormie Studios">
-<meta property="og:title" content="About Storm Kolmodin | Stormie Studios">
-<meta property="og:description" content="Meet Storm Kolmodin, licensed personal trainer, agile project manager and web developer behind Stormie Studios, building websites for gyms and coaches.">
+<meta property="og:title" content="About | Stormie Studios">
+<meta property="og:description" content="Stormie Studios designs, builds and manages custom websites for established businesses, with direct contact from first call to launch and beyond.">
 <meta property="og:url" content="https://stormiestudios.com/about.html">
 <meta property="og:image" content="https://stormiestudios.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,43 +23,17 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "ProfilePage",
+   "@type": "AboutPage",
    "@id": "https://stormiestudios.com/about.html#page",
    "url": "https://stormiestudios.com/about.html",
-   "name": "About Storm Kolmodin | Stormie Studios",
-   "mainEntity": {
-    "@type": "Person",
-    "@id": "https://stormiestudios.com/#storm",
-    "name": "Storm Kolmodin",
-    "url": "https://stormiestudios.com/about.html",
-    "jobTitle": "Web developer and licensed personal trainer",
-    "worksFor": {
-     "@id": "https://stormiestudios.com/#studio"
-    },
-    "homeLocation": {
-     "@type": "Place",
-     "name": "Stockholm, Sweden"
-    },
-    "alumniOf": [
-     {
-      "@type": "CollegeOrUniversity",
-      "name": "Stockholm University"
-     },
-     {
-      "@type": "CollegeOrUniversity",
-      "name": "KTH Royal Institute of Technology"
-     },
-     {
-      "@type": "CollegeOrUniversity",
-      "name": "Luleå University of Technology"
-     }
-    ],
-    "knowsAbout": [
-     "Web development",
-     "Agile project management",
-     "Personal training",
-     "Muay Thai"
-    ]
+   "name": "About | Stormie Studios",
+   "description": "Stormie Studios designs, builds and manages custom websites for established businesses, with direct contact from first call to launch and beyond.",
+   "inLanguage": "en",
+   "about": {
+    "@id": "https://stormiestudios.com/#studio"
+   },
+   "isPartOf": {
+    "@id": "https://stormiestudios.com/#website"
    }
   }
  ]
@@ -124,7 +98,7 @@
 
   @media (min-width: 900px) {
     .about-hero-grid {
-      display: grid;
+      display: block; max-width: 760px;
       grid-template-columns: minmax(0, 560px) minmax(260px, 364px);
       column-gap: 56px;
       align-items: start;
@@ -158,7 +132,7 @@
     <a href="index.html#work" data-i18n="nav_work">Work</a>
     <a href="who-i-work-with.html" data-i18n="nav_services">Services</a>
     <a href="about.html" data-i18n="nav_about">About</a>
-    <a href="what-you-get.html" data-i18n="nav_process">Process</a>
+    <a href="what-you-get.html" data-i18n="nav_process">What you get</a>
   </nav>
   <div class="nav-right">
     <div class="lang-select">
@@ -177,8 +151,8 @@
   <a href="index.html#work" data-i18n="nav_work">Work</a>
   <a href="who-i-work-with.html" data-i18n="nav_services">Services</a>
   <a href="about.html" data-i18n="nav_about">About</a>
-  <a href="what-you-get.html" data-i18n="nav_process">Process</a>
-  <a href="index.html#contact" data-i18n="nav_cta">Request a consultation</a>
+  <a href="what-you-get.html" data-i18n="nav_process">What you get</a>
+  <a href="index.html#contact" data-i18n="nav_cta">Discuss a project</a>
   <div class="mobile-menu-controls">
     <div class="lang-select">
       <button class="active" data-lang="en">EN</button><span style="color:var(--line)">/</span>
@@ -195,15 +169,11 @@
   <div class="inner about-hero-grid">
     <div class="about-hero-inner">
       <p class="eyebrow2" data-i18n="about_eyebrow"><span class="eyebrow2-slash">/</span> About <span class="eyebrow2-slash">/</span></p>
-      <h1 data-i18n="about_h1">Built from <span style="color: var(--accent);">the gym floor.</span></h1>
-    </div>
-    <div class="about-photo">
-      <img src="about-storm-training.jpg" alt="Storm Kolmodin doing pad work in Muay Thai training" loading="lazy">
+      <h1 data-i18n="about_h1">A focused studio for <span style="color: var(--accent);">well-built websites.</span></h1>
     </div>
     <div class="about-hero-text-rest">
-      <p class="about-intro-p" data-i18n="about_p1">I&#39;m Storm Kolmodin. Licensed personal trainer, agile project manager, and developer. I build websites for gyms, clubs, and coaches. Not because I found a niche, but because it&#39;s the world I come from.</p>
-      <p class="about-intro-p" data-i18n="about_p2">Stormie Studios is a small studio with a simple promise: you&#39;ll work directly with the person building your site. No middlemen. No handovers. No surprises.</p>
-      <p class="about-sign">Storm</p>
+      <p class="about-intro-p" data-i18n="about_p1">Stormie Studios designs, builds and manages custom websites for established businesses. Every project is handled from the first call to launch, and looked after once it is live.</p>
+      <p class="about-intro-p" data-i18n="about_p2">You work directly with the person building your site. No middlemen, no handovers and no surprises along the way.</p>
     </div>
   </div>
   <div class="about-hero-shape" aria-hidden="true"></div>
@@ -211,38 +181,26 @@
 
 <section class="about-credentials">
   <div class="inner about-credentials-inner reveal">
-    <p class="eyebrow2 on-dark" data-i18n="about_bg_eyebrow"><span class="eyebrow2-slash">/</span> The background <span class="eyebrow2-slash">/</span></p>
-    <h2 data-i18n="about_bg_h2">Industry experience.<br><span style="color: var(--accent);">Technical expertise.</span></h2>
+    <p class="eyebrow2 on-dark" data-i18n="about_bg_eyebrow"><span class="eyebrow2-slash">/</span> Process <span class="eyebrow2-slash">/</span></p>
+    <h2 data-i18n="about_bg_h2">How a project <span style="color: var(--accent);">runs.</span></h2>
   </div>
   <div class="inner">
     <div class="about-rows reveal-group">
       <div class="about-row reveal">
-        <div>
-          <span class="about-row-title" data-i18n="about_w1_t">Licensed Personal Trainer</span>
-        </div>
-        <div>
-          <p class="about-row-desc" data-i18n="about_w1_d">Certified since 2018 and further educated at the Swedish School of Sport and Health Sciences (GIH). I understand the people behind the memberships, and what makes someone feel ready to book their first session.</p>
-          <a class="about-row-link" href="https://ptlicens.trueoriginal.com/se/licensierad-personlig-tranare-denise-kolmodin-138305lEsdYeph88H4TOJobmhlT9sB91MUZV/" target="_blank" rel="noopener noreferrer" data-i18n="about_w1_link">Verify license here &rarr;</a>
-        </div>
+        <div><span class="about-row-title" data-i18n="about_s1_t">01 · Conversation</span></div>
+        <div><p class="about-row-desc" data-i18n="about_s1_d">A short call about your business, your goals and what the website needs to do. You get a clear proposal with scope, price and timeline.</p></div>
       </div>
       <div class="about-row reveal">
-        <div>
-          <span class="about-row-title" data-i18n="about_w2_t">Agile Project Manager &amp; Developer</span>
-        </div>
-        <div>
-          <p class="about-row-desc" data-i18n="about_w2_d">I combine project management and development to keep your website project organised, clearly communicated and moving towards launch.</p>
-          <span class="about-edu-label" data-i18n="about_edu_label">Education</span>
-          <p class="about-edu-row"><strong data-i18n="about_edu1_a">Futuregames</strong> <span class="about-edu-dot">&middot;</span> <span data-i18n="about_edu1_b">Agile Project Management</span></p>
-          <p class="about-edu-row"><strong data-i18n="about_edu2_a">Stockholm University</strong> <span class="about-edu-dot">&middot;</span> <span data-i18n="about_edu2_b">Computer and Systems Sciences</span></p>
-          <p class="about-edu-row"><strong data-i18n="about_edu3_a">KTH Royal Institute of Technology</strong> <span class="about-edu-dot">&middot;</span> <span data-i18n="about_edu3_b">AI</span></p>
-          <p class="about-edu-row"><strong data-i18n="about_edu4_a">Lule&aring; University of Technology</strong> <span class="about-edu-dot">&middot;</span> <span data-i18n="about_edu4_b">Web Development</span></p>
-        </div>
+        <div><span class="about-row-title" data-i18n="about_s2_t">02 · Design &amp; build</span></div>
+        <div><p class="about-row-desc" data-i18n="about_s2_d">Design and development around your brand and content, with regular check-ins so you always know where the project stands.</p></div>
       </div>
       <div class="about-row reveal">
-        <div>
-          <span class="about-row-title" data-i18n="about_w3_t">Former Gym Manager &amp; Fitness Instructor</span>
-        </div>
-        <p class="about-row-desc" data-i18n="about_w3_d">Working in fitness since 2017, I have managed memberships, planned schedules, coached clients and run day-to-day operations. That experience shapes how I build websites: around the needs of both members and staff.</p>
+        <div><span class="about-row-title" data-i18n="about_s3_t">03 · Launch</span></div>
+        <div><p class="about-row-desc" data-i18n="about_s3_d">Your domain is connected, the site is tested across devices and goes live. You get a walkthrough of how to update your content.</p></div>
+      </div>
+      <div class="about-row reveal">
+        <div><span class="about-row-title" data-i18n="about_s4_t">04 · Ongoing management</span></div>
+        <div><p class="about-row-desc" data-i18n="about_s4_d">Hosting, security, backups and updates are handled for an agreed monthly fee, with direct contact whenever you need changes.</p></div>
       </div>
     </div>
   </div>
@@ -251,11 +209,11 @@
 
 <section class="about-consult">
   <div class="inner about-consult-inner reveal">
-    <p class="eyebrow2" data-i18n="about_consult_eyebrow"><span class="eyebrow2-slash">/</span> Let&#39;s talk <span class="eyebrow2-slash">/</span></p>
-    <h2 data-i18n="about_consult_h2">Let&#39;s build your <span style="color: var(--accent);">next chapter.</span></h2>
-    <p class="about-consult-sub" data-i18n="about_consult_sub">Tell me about your business and what you need from your website.</p>
+    <p class="eyebrow2" data-i18n="about_consult_eyebrow"><span class="eyebrow2-slash">/</span> Let's talk <span class="eyebrow2-slash">/</span></p>
+    <h2 data-i18n="about_consult_h2">Let's build your <span style="color: var(--accent);">next chapter.</span></h2>
+    <p class="about-consult-sub" data-i18n="about_consult_sub">Tell us about your business and what you need from your website.</p>
     <a class="btn-nav-cta about-consult-btn" href="index.html#contact">
-      <span data-i18n="about_consult_cta">Request a consultation</span>
+      <span data-i18n="about_consult_cta">Discuss a project</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
     </a>
   </div>
@@ -264,86 +222,74 @@
 
 <script>
   window.PAGE_I18N = {
-    en: {
-      about_eyebrow: '<span class="eyebrow2-slash">/</span> About <span class="eyebrow2-slash">/</span>',
-      about_h1: 'Built from <span style="color: var(--accent);">the gym floor.</span>',
-      about_p1: "I'm Storm Kolmodin. Licensed personal trainer, agile project manager, and developer. I build websites for gyms, clubs, and coaches. Not because I found a niche, but because it's the world I come from.",
-      about_p2: "Stormie Studios is a small studio with a simple promise: you'll work directly with the person building your site. No middlemen. No handovers. No surprises.",
-      about_bg_eyebrow: '<span class="eyebrow2-slash">/</span> The background <span class="eyebrow2-slash">/</span>',
-      about_bg_h2: 'Industry experience.<br><span style="color: var(--accent);">Technical expertise.</span>',
-      about_w1_t: 'Licensed Personal Trainer',
-      about_w1_d: 'Certified since 2018 and further educated at the Swedish School of Sport and Health Sciences (GIH). I understand the people behind the memberships, and what makes someone feel ready to book their first session.',
-      about_w1_link: 'Verify license here &rarr;',
-      about_w2_t: 'Agile Project Manager &amp; Developer',
-      about_w2_d: 'I combine project management and development to keep your website project organised, clearly communicated and moving towards launch.',
-      about_edu_label: 'Education',
-      about_edu1_a: 'Futuregames', about_edu1_b: 'Agile Project Management',
-      about_edu2_a: 'Stockholm University', about_edu2_b: 'Computer and Systems Sciences',
-      about_edu3_a: 'KTH Royal Institute of Technology', about_edu3_b: 'AI',
-      about_edu4_a: 'Lule\u00e5 University of Technology', about_edu4_b: 'Web Development',
-      about_w3_t: 'Former Gym Manager &amp; Fitness Instructor',
-      about_w3_d: 'Working in fitness since 2017, I have managed memberships, planned schedules, coached clients and run day-to-day operations. That experience shapes how I build websites: around the needs of both members and staff.',
-      about_consult_eyebrow: '<span class="eyebrow2-slash">/</span> Let\'s talk <span class="eyebrow2-slash">/</span>',
-      about_consult_h2: 'Let\'s build your <span style="color: var(--accent);">next chapter.</span>',
-      about_consult_sub: 'Tell me about your business and what you need from your website.',
-      about_consult_cta: 'Request a consultation',
-    },
-    sv: {
-      about_eyebrow: '<span class="eyebrow2-slash">/</span> Om oss <span class="eyebrow2-slash">/</span>',
-      about_h1: 'Byggd fr\u00e5n <span style="color: var(--accent);">gymgolvet.</span>',
-      about_p1: 'Jag heter Storm Kolmodin. Licensierad personlig tr\u00e4nare, agil projektledare och utvecklare. Jag bygger webbplatser f\u00f6r gym, klubbar och tr\u00e4nare. Inte f\u00f6r att jag hittade en nisch, utan f\u00f6r att det \u00e4r v\u00e4rlden jag kommer ifr\u00e5n.',
-      about_p2: 'Stormie Studios \u00e4r en liten studio med ett enkelt l\u00f6fte: ni jobbar direkt med personen som bygger er sida. Inga mellanh\u00e4nder. Inga \u00f6verl\u00e4mningar. Inga \u00f6verraskningar.',
-      about_bg_eyebrow: '<span class="eyebrow2-slash">/</span> Bakgrunden <span class="eyebrow2-slash">/</span>',
-      about_bg_h2: 'Branscherfarenhet.<br><span style="color: var(--accent);">Teknisk kompetens.</span>',
-      about_w1_t: 'Licensierad Personlig Tr\u00e4nare',
-      about_w1_d: 'Certifierad sedan 2018 och vidareutbildad vid Gymnastik- och idrottsh\u00f6gskolan (GIH). Jag f\u00f6rst\u00e5r m\u00e4nniskorna bakom medlemskapen, och vad som f\u00e5r n\u00e5gon att k\u00e4nna sig redo att boka sitt f\u00f6rsta pass.',
-      about_w1_link: 'Verifiera licens h\u00e4r &rarr;',
-      about_w2_t: 'Agil Projektledare &amp; Utvecklare',
-      about_w2_d: 'Jag kombinerar projektledning och utveckling f\u00f6r att h\u00e5lla ert webbprojekt organiserat, tydligt kommunicerat och p\u00e5 v\u00e4g mot lansering.',
-      about_edu_label: 'Utbildning',
-      about_edu1_a: 'Futuregames', about_edu1_b: 'Agil projektledning',
-      about_edu2_a: 'Stockholms universitet', about_edu2_b: 'Data- och systemvetenskap',
-      about_edu3_a: 'KTH Kungliga Tekniska h\u00f6gskolan', about_edu3_b: 'AI',
-      about_edu4_a: 'Lule\u00e5 tekniska universitet', about_edu4_b: 'Webbutveckling',
-      about_w3_t: 'F.d. Gymchef &amp; Tr\u00e4ningsinstrukt\u00f6r',
-      about_w3_d: 'Verksam inom fitness sedan 2017 har jag sk\u00f6tt medlemskap, planerat scheman, coachat kunder och drivit den dagliga verksamheten. Den erfarenheten formar hur jag bygger webbplatser: utifr\u00e5n b\u00e5de medlemmars och personalens behov.',
-      about_consult_eyebrow: '<span class="eyebrow2-slash">/</span> Nu k\u00f6r vi <span class="eyebrow2-slash">/</span>',
-      about_consult_h2: 'Dags att bygga <span style="color: var(--accent);">n\u00e4sta kapitel.</span>',
-      about_consult_sub: 'Ber\u00e4tta om er verksamhet och vad ni beh\u00f6ver fr\u00e5n er webbplats.',
-      about_consult_cta: 'Boka en konsultation',
-    },
-    th: {
-      about_eyebrow: '<span class="eyebrow2-slash">/</span> \u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e01\u0e31\u0e1a\u0e40\u0e23\u0e32 <span class="eyebrow2-slash">/</span>',
-      about_h1: '\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e02\u0e36\u0e49\u0e19\u0e08\u0e32\u0e01<span style="color: var(--accent);">\u0e1e\u0e37\u0e49\u0e19\u0e22\u0e34\u0e21</span>',
-      about_p1: '\u0e1c\u0e21\u0e0a\u0e37\u0e48\u0e2d Storm Kolmodin \u0e40\u0e17\u0e23\u0e19\u0e40\u0e19\u0e2d\u0e23\u0e4c\u0e2a\u0e48\u0e27\u0e19\u0e1a\u0e38\u0e04\u0e04\u0e25\u0e17\u0e35\u0e48\u0e21\u0e35\u0e43\u0e1a\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15 \u0e1c\u0e39\u0e49\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e42\u0e04\u0e23\u0e07\u0e01\u0e32\u0e23\u0e41\u0e1a\u0e1a Agile \u0e41\u0e25\u0e30\u0e19\u0e31\u0e01\u0e1e\u0e31\u0e12\u0e19\u0e32 \u0e1c\u0e21\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c\u0e43\u0e2b\u0e49\u0e22\u0e34\u0e21 \u0e2a\u0e42\u0e21\u0e2a\u0e23 \u0e41\u0e25\u0e30\u0e42\u0e04\u0e49\u0e0a \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e40\u0e1e\u0e23\u0e32\u0e30\u0e1c\u0e21\u0e2b\u0e32\u0e0a\u0e48\u0e2d\u0e07\u0e27\u0e48\u0e32\u0e07\u0e40\u0e08\u0e2d \u0e41\u0e15\u0e48\u0e40\u0e1e\u0e23\u0e32\u0e30\u0e19\u0e35\u0e48\u0e04\u0e37\u0e2d\u0e42\u0e25\u0e01\u0e17\u0e35\u0e48\u0e1c\u0e21\u0e21\u0e32\u0e08\u0e32\u0e01',
-      about_p2: 'Stormie Studios \u0e40\u0e1b\u0e47\u0e19\u0e2a\u0e15\u0e39\u0e14\u0e34\u0e42\u0e2d\u0e02\u0e19\u0e32\u0e14\u0e40\u0e25\u0e47\u0e01\u0e17\u0e35\u0e48\u0e21\u0e35\u0e04\u0e33\u0e21\u0e31\u0e48\u0e19\u0e2a\u0e31\u0e0d\u0e07\u0e48\u0e32\u0e22\u0e46 \u0e04\u0e38\u0e13\u0e08\u0e30\u0e44\u0e14\u0e49\u0e17\u0e33\u0e07\u0e32\u0e19\u0e42\u0e14\u0e22\u0e15\u0e23\u0e07\u0e01\u0e31\u0e1a\u0e04\u0e19\u0e17\u0e35\u0e48\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13 \u0e44\u0e21\u0e48\u0e21\u0e35\u0e04\u0e19\u0e01\u0e25\u0e32\u0e07 \u0e44\u0e21\u0e48\u0e21\u0e35\u0e01\u0e32\u0e23\u0e2a\u0e48\u0e07\u0e21\u0e2d\u0e1a\u0e07\u0e32\u0e19 \u0e44\u0e21\u0e48\u0e21\u0e35\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e40\u0e0b\u0e2d\u0e23\u0e4c\u0e44\u0e1e\u0e23\u0e2a\u0e4c',
-      about_bg_eyebrow: '<span class="eyebrow2-slash">/</span> \u0e40\u0e1a\u0e37\u0e49\u0e2d\u0e07\u0e2b\u0e25\u0e31\u0e07 <span class="eyebrow2-slash">/</span>',
-      about_bg_h2: '\u0e1b\u0e23\u0e30\u0e2a\u0e1a\u0e01\u0e32\u0e23\u0e13\u0e4c\u0e43\u0e19\u0e2d\u0e38\u0e15\u0e2a\u0e32\u0e2b\u0e01\u0e23\u0e23\u0e21<br><span style="color: var(--accent);">\u0e04\u0e27\u0e32\u0e21\u0e40\u0e0a\u0e35\u0e48\u0e22\u0e27\u0e0a\u0e32\u0e0d\u0e14\u0e49\u0e32\u0e19\u0e40\u0e17\u0e04\u0e19\u0e34\u0e04</span>',
-      about_w1_t: '\u0e40\u0e17\u0e23\u0e19\u0e40\u0e19\u0e2d\u0e23\u0e4c\u0e2a\u0e48\u0e27\u0e19\u0e1a\u0e38\u0e04\u0e04\u0e25\u0e17\u0e35\u0e48\u0e21\u0e35\u0e43\u0e1a\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15',
-      about_w1_d: '\u0e44\u0e14\u0e49\u0e23\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e23\u0e31\u0e1a\u0e23\u0e2d\u0e07\u0e15\u0e31\u0e49\u0e07\u0e41\u0e15\u0e48\u0e1b\u0e35 2018 \u0e41\u0e25\u0e30\u0e28\u0e36\u0e01\u0e29\u0e32\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e40\u0e15\u0e34\u0e21\u0e17\u0e35\u0e48\u0e42\u0e23\u0e07\u0e40\u0e23\u0e35\u0e22\u0e19\u0e01\u0e35\u0e2c\u0e32\u0e41\u0e25\u0e30\u0e27\u0e34\u0e17\u0e22\u0e32\u0e28\u0e32\u0e2a\u0e15\u0e23\u0e4c\u0e2a\u0e38\u0e02\u0e20\u0e32\u0e1e\u0e2a\u0e27\u0e35\u0e40\u0e14\u0e19 (GIH) \u0e1c\u0e21\u0e40\u0e02\u0e49\u0e32\u0e43\u0e08\u0e04\u0e19\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e40\u0e1a\u0e37\u0e49\u0e2d\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e2a\u0e21\u0e32\u0e0a\u0e34\u0e01\u0e40\u0e2b\u0e25\u0e48\u0e32\u0e19\u0e35\u0e49 \u0e41\u0e25\u0e30\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e17\u0e33\u0e43\u0e2b\u0e49\u0e43\u0e04\u0e23\u0e2a\u0e31\u0e01\u0e04\u0e19\u0e23\u0e39\u0e49\u0e2a\u0e36\u0e01\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e08\u0e30\u0e08\u0e2d\u0e07\u0e04\u0e25\u0e32\u0e2a\u0e41\u0e23\u0e01',
-      about_w1_link: '\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e43\u0e1a\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15\u0e17\u0e35\u0e48\u0e19\u0e35\u0e48 &rarr;',
-      about_w2_t: '\u0e1c\u0e39\u0e49\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e42\u0e04\u0e23\u0e07\u0e01\u0e32\u0e23 Agile &amp; \u0e19\u0e31\u0e01\u0e1e\u0e31\u0e12\u0e19\u0e32',
-      about_w2_d: '\u0e1c\u0e21\u0e19\u0e33\u0e01\u0e32\u0e23\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e42\u0e04\u0e23\u0e07\u0e01\u0e32\u0e23\u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e21\u0e32\u0e23\u0e27\u0e21\u0e01\u0e31\u0e19 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e2b\u0e49\u0e42\u0e04\u0e23\u0e07\u0e01\u0e32\u0e23\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e40\u0e1b\u0e47\u0e19\u0e23\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e1a \u0e2a\u0e37\u0e48\u0e2d\u0e2a\u0e32\u0e23\u0e0a\u0e31\u0e14\u0e40\u0e08\u0e19 \u0e41\u0e25\u0e30\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e19\u0e49\u0e32\u0e2a\u0e39\u0e48\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14\u0e15\u0e31\u0e27',
-      about_edu_label: '\u0e01\u0e32\u0e23\u0e28\u0e36\u0e01\u0e29\u0e32',
-      about_edu1_a: 'Futuregames', about_edu1_b: 'Agile Project Management',
-      about_edu2_a: 'Stockholm University', about_edu2_b: '\u0e04\u0e2d\u0e21\u0e1e\u0e34\u0e27\u0e40\u0e15\u0e2d\u0e23\u0e4c\u0e41\u0e25\u0e30\u0e23\u0e30\u0e1a\u0e1a',
-      about_edu3_a: 'KTH Royal Institute of Technology', about_edu3_b: 'AI',
-      about_edu4_a: 'Lule\u00e5 University of Technology', about_edu4_b: '\u0e01\u0e32\u0e23\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e40\u0e27\u0e47\u0e1a',
-      about_w3_t: '\u0e2d\u0e14\u0e35\u0e15\u0e1c\u0e39\u0e49\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e22\u0e34\u0e21 &amp; \u0e04\u0e23\u0e39\u0e1f\u0e34\u0e15\u0e40\u0e19\u0e2a',
-      about_w3_d: '\u0e17\u0e33\u0e07\u0e32\u0e19\u0e14\u0e49\u0e32\u0e19\u0e1f\u0e34\u0e15\u0e40\u0e19\u0e2a\u0e15\u0e31\u0e49\u0e07\u0e41\u0e15\u0e48\u0e1b\u0e35 2017 \u0e1c\u0e21\u0e14\u0e39\u0e41\u0e25\u0e2a\u0e21\u0e32\u0e0a\u0e34\u0e01 \u0e27\u0e32\u0e07\u0e41\u0e1c\u0e19\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32 \u0e42\u0e04\u0e49\u0e0a\u0e25\u0e39\u0e01\u0e04\u0e49\u0e32 \u0e41\u0e25\u0e30\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e07\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e27\u0e31\u0e19 \u0e1b\u0e23\u0e30\u0e2a\u0e1a\u0e01\u0e32\u0e23\u0e13\u0e4c\u0e19\u0e35\u0e49\u0e2b\u0e25\u0e48\u0e2d\u0e2b\u0e25\u0e2d\u0e21\u0e27\u0e34\u0e18\u0e35\u0e17\u0e35\u0e48\u0e1c\u0e21\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c: \u0e42\u0e14\u0e22\u0e04\u0e33\u0e19\u0e36\u0e07\u0e16\u0e36\u0e07\u0e04\u0e27\u0e32\u0e21\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e02\u0e2d\u0e07\u0e17\u0e31\u0e49\u0e07\u0e2a\u0e21\u0e32\u0e0a\u0e34\u0e01\u0e41\u0e25\u0e30\u0e17\u0e35\u0e21\u0e07\u0e32\u0e19',
-      about_consult_eyebrow: '<span class="eyebrow2-slash">/</span> \u0e21\u0e32\u0e04\u0e38\u0e22\u0e01\u0e31\u0e19 <span class="eyebrow2-slash">/</span>',
-      about_consult_h2: '\u0e21\u0e32\u0e2a\u0e23\u0e49\u0e32\u0e07<span style="color: var(--accent);">\u0e1a\u0e17\u0e15\u0e2d\u0e19\u0e15\u0e48\u0e2d\u0e44\u0e1b\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13</span>',
-      about_consult_sub: '\u0e40\u0e25\u0e48\u0e32\u0e43\u0e2b\u0e49\u0e1f\u0e31\u0e07\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e01\u0e31\u0e1a\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e41\u0e25\u0e30\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e04\u0e38\u0e13\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e08\u0e32\u0e01\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13',
-      about_consult_cta: '\u0e02\u0e2d\u0e04\u0e33\u0e1b\u0e23\u0e36\u0e01\u0e29\u0e32',
-    },
-  };
+  "en": {
+    "about_eyebrow": "<span class=\"eyebrow2-slash\">/</span> About <span class=\"eyebrow2-slash\">/</span>",
+    "about_h1": "A focused studio for <span style=\"color: var(--accent);\">well-built websites.</span>",
+    "about_p1": "Stormie Studios designs, builds and manages custom websites for established businesses. Every project is handled from the first call to launch, and looked after once it is live.",
+    "about_p2": "You work directly with the person building your site. No middlemen, no handovers and no surprises along the way.",
+    "about_bg_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Process <span class=\"eyebrow2-slash\">/</span>",
+    "about_bg_h2": "How a project <span style=\"color: var(--accent);\">runs.</span>",
+    "about_s1_t": "01 · Conversation",
+    "about_s1_d": "A short call about your business, your goals and what the website needs to do. You get a clear proposal with scope, price and timeline.",
+    "about_s2_t": "02 · Design &amp; build",
+    "about_s2_d": "Design and development around your brand and content, with regular check-ins so you always know where the project stands.",
+    "about_s3_t": "03 · Launch",
+    "about_s3_d": "Your domain is connected, the site is tested across devices and goes live. You get a walkthrough of how to update your content.",
+    "about_s4_t": "04 · Ongoing management",
+    "about_s4_d": "Hosting, security, backups and updates are handled for an agreed monthly fee, with direct contact whenever you need changes.",
+    "about_consult_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Let's talk <span class=\"eyebrow2-slash\">/</span>",
+    "about_consult_h2": "Let's build your <span style=\"color: var(--accent);\">next chapter.</span>",
+    "about_consult_sub": "Tell us about your business and what you need from your website.",
+    "about_consult_cta": "Discuss a project"
+  },
+  "sv": {
+    "about_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Om oss <span class=\"eyebrow2-slash\">/</span>",
+    "about_h1": "En fokuserad studio för <span style=\"color: var(--accent);\">välbyggda hemsidor.</span>",
+    "about_p1": "Stormie Studios designar, bygger och förvaltar skräddarsydda hemsidor för etablerade företag. Varje projekt sköts från första samtalet till lansering, och tas om hand när sidan är live.",
+    "about_p2": "Ni jobbar direkt med personen som bygger er sida. Inga mellanhänder, inga överlämningar och inga överraskningar på vägen.",
+    "about_bg_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Process <span class=\"eyebrow2-slash\">/</span>",
+    "about_bg_h2": "Så går ett <span style=\"color: var(--accent);\">projekt till.</span>",
+    "about_s1_t": "01 · Samtal",
+    "about_s1_d": "Ett kort samtal om ert företag, era mål och vad hemsidan ska göra. Ni får ett tydligt förslag med omfattning, pris och tidsplan.",
+    "about_s2_t": "02 · Design &amp; bygge",
+    "about_s2_d": "Design och utveckling utifrån ert varumärke och innehåll, med regelbundna avstämningar så att ni alltid vet var projektet står.",
+    "about_s3_t": "03 · Lansering",
+    "about_s3_d": "Er domän kopplas, sidan testas på olika enheter och går live. Ni får en genomgång av hur ni uppdaterar ert innehåll.",
+    "about_s4_t": "04 · Löpande förvaltning",
+    "about_s4_d": "Hosting, säkerhet, backuper och uppdateringar sköts för en överenskommen månadsavgift, med direktkontakt när ni behöver ändringar.",
+    "about_consult_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Nu kör vi <span class=\"eyebrow2-slash\">/</span>",
+    "about_consult_h2": "Dags att bygga <span style=\"color: var(--accent);\">nästa kapitel.</span>",
+    "about_consult_sub": "Berätta om ert företag och vad ni behöver från er hemsida.",
+    "about_consult_cta": "Diskutera ett projekt"
+  },
+  "th": {
+    "about_eyebrow": "<span class=\"eyebrow2-slash\">/</span> เกี่ยวกับเรา <span class=\"eyebrow2-slash\">/</span>",
+    "about_h1": "สตูดิโอที่มุ่งมั่นสร้าง<span style=\"color: var(--accent);\">เว็บไซต์คุณภาพ</span>",
+    "about_p1": "Stormie Studios ออกแบบ สร้าง และดูแลเว็บไซต์เฉพาะสำหรับธุรกิจที่ก่อตั้งแล้ว ทุกโปรเจกต์ได้รับการดูแลตั้งแต่การพูดคุยครั้งแรกจนถึงการเปิดตัว และต่อเนื่องหลังจากเว็บไซต์ออนไลน์",
+    "about_p2": "คุณทำงานโดยตรงกับคนที่สร้างเว็บไซต์ของคุณ ไม่มีคนกลาง ไม่มีการส่งต่องาน และไม่มีเรื่องเซอร์ไพรส์ระหว่างทาง",
+    "about_bg_eyebrow": "<span class=\"eyebrow2-slash\">/</span> ขั้นตอน <span class=\"eyebrow2-slash\">/</span>",
+    "about_bg_h2": "ขั้นตอนการ<span style=\"color: var(--accent);\">ทำงาน</span>",
+    "about_s1_t": "01 · พูดคุย",
+    "about_s1_d": "คุยสั้นๆ เกี่ยวกับธุรกิจ เป้าหมาย และสิ่งที่เว็บไซต์ต้องทำ คุณจะได้รับข้อเสนอที่ชัดเจน พร้อมขอบเขตงาน ราคา และระยะเวลา",
+    "about_s2_t": "02 · ออกแบบและพัฒนา",
+    "about_s2_d": "ออกแบบและพัฒนาตามแบรนด์และเนื้อหาของคุณ พร้อมอัปเดตความคืบหน้าอย่างสม่ำเสมอ",
+    "about_s3_t": "03 · เปิดตัว",
+    "about_s3_d": "เชื่อมต่อโดเมน ทดสอบบนทุกอุปกรณ์ และเปิดใช้งานจริง คุณจะได้รับการแนะนำวิธีอัปเดตเนื้อหา",
+    "about_s4_t": "04 · ดูแลต่อเนื่อง",
+    "about_s4_d": "โฮสติ้ง ความปลอดภัย การสำรองข้อมูล และการอัปเดต ในค่าบริการรายเดือนที่ตกลงกันไว้ พร้อมติดต่อได้โดยตรงเมื่อต้องการแก้ไข",
+    "about_consult_eyebrow": "<span class=\"eyebrow2-slash\">/</span> มาคุยกัน <span class=\"eyebrow2-slash\">/</span>",
+    "about_consult_h2": "มาสร้าง<span style=\"color: var(--accent);\">บทต่อไปของคุณ</span>",
+    "about_consult_sub": "เล่าให้เราฟังเกี่ยวกับธุรกิจของคุณและสิ่งที่คุณต้องการจากเว็บไซต์",
+    "about_consult_cta": "คุยเรื่องโปรเจกต์"
+  }
+};
 </script>
 <footer>
   <div class="footer-top">
     <a class="logo" href="index.html">
       <img src="logo.png" alt="Stormie Studios" class="logo-img">
     </a>
-    <p class="footer-tagline" data-i18n="footer_tagline1">Digital studio for sport &amp; fitness brands.</p>
+    <p class="footer-tagline" data-i18n="footer_tagline1">Web studio for established businesses.</p>
     <p class="footer-tagline" data-i18n="footer_tagline2">Websites that perform.<br>Professionally managed.</p>
     <a class="footer-email-btn" href="mailto:hello@stormiestudios.com">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -371,16 +317,16 @@
   <div class="footer-grid">
     <div class="footer-col">
       <p class="footer-col-title" data-i18n="footer_nav_title">Navigation</p>
-      <a href="what-you-get.html" data-i18n="footer_nav_services">Services</a>
+      <a href="what-you-get.html" data-i18n="footer_nav_services">What you get</a>
       <a href="index.html#work" data-i18n="footer_nav_work">Work</a>
       <a href="about.html" data-i18n="footer_nav_about">About</a>
-      <a href="who-i-work-with.html" data-i18n="footer_nav_who">Who I work with</a>
+      <a href="who-i-work-with.html" data-i18n="footer_nav_who">Services</a>
       <a href="index.html#faq" data-i18n="footer_nav_faq">FAQ</a>
       <a href="index.html#contact" data-i18n="footer_nav_contact">Contact</a>
     </div>
     <div class="footer-col">
       <p class="footer-col-title" data-i18n="footer_company_title">Company</p>
-      <p><span data-i18n="footer_company_name">Stormie Studios</span> &middot; <span data-i18n="footer_company_by">By Storm Kolmodin</span></p>
+      <p><span data-i18n="footer_company_name">Stormie Studios</span></p>
       <p data-i18n="footer_company_city">Stockholm, Sweden</p>
       <p data-i18n="footer_company_reg">Registered business in Sweden</p>
     </div>
