@@ -78,6 +78,25 @@
 .ba-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .ba-img.is-old { background: #fff; }
 
+/* Timetable tour: the real screen recording in a phone, the steps beside it. */
+.tt-title em { font-style: normal; color: var(--accent); }
+.tt-intro { font-size: 17px; line-height: 1.7; color: var(--muted); max-width: 640px; margin: 16px 0 32px; }
+.tt { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 64px; align-items: start; margin-top: 48px; }
+.tt-phone { position: sticky; top: 100px; border-radius: 40px; padding: 8px; background: #0b0b0b; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -20px rgba(0,0,0,.6); }
+.tt-phone video { display: block; width: 100%; height: auto; aspect-ratio: 590 / 1206; border-radius: 32px; background: #0a0a0a; }
+.tt-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; counter-reset: tt; }
+.tt-steps li { counter-increment: tt; display: grid; grid-template-columns: 44px 1fr; gap: 4px 16px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.tt-steps li:last-child { border-bottom: 0; padding-bottom: 0; }
+.tt-steps li::before { content: counter(tt, decimal-leading-zero); grid-row: span 2; font-size: 13px; font-weight: 600; color: var(--accent); padding-top: 4px; }
+.tt-steps h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.tt-steps p { font-size: 15.5px; line-height: 1.7; color: var(--muted); max-width: 52ch; }
+.tt-new { display: inline-block; vertical-align: middle; margin-left: 8px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); background: var(--accent); border-radius: 980px; padding: 3px 9px; }
+.tt-note { font-size: 13px; color: var(--muted); margin-top: 14px; text-align: center; }
+@media (max-width: 900px) {
+  .tt { grid-template-columns: 1fr; gap: 40px; }
+  .tt-phone { position: static; max-width: 320px; margin: 0 auto; width: 100%; }
+}
+
 .case-cta { padding: 120px 48px; text-align: center; }
 .case-cta h2 { max-width: none; margin-bottom: 14px; }
 .case-cta p { font-size: 17px; color: var(--muted); max-width: 520px; margin: 0 auto 32px; line-height: 1.6; }
@@ -376,7 +395,34 @@
   </div>
 </section>
 
-<!-- 4. CTA -->
+<!-- 4. TIMETABLE, START TO FINISH (screen recording from the live site) -->
+<section class="case-section" id="schedule">
+  <div class="case-wrap">
+    <p class="eyebrow" data-i18n="tt_label">The timetable, start to finish</p>
+    <h2 class="tt-title" data-i18n="tt_title">One Google Sheet. <em>Everything else follows.</em></h2>
+    <p class="tt-intro" data-i18n="tt_intro">The club types its classes into a Google Sheet, like they always have. The website, members' calendars and a printable schedule are all built from that sheet, checked every 30 minutes. Nobody at the gym exports anything or redoes a poster.</p>
+    <div class="cms-stats">
+      <div class="cms-stat"><span class="cms-stat-num">30<small>min</small></span><span class="cms-stat-label" data-i18n="tt_stat1">from a change in the sheet to the site, calendars and PDF</span></div>
+      <div class="cms-stat"><span class="cms-stat-num">5</span><span class="cms-stat-label" data-i18n="tt_stat2">calendar feeds members can subscribe to, by level</span></div>
+      <div class="cms-stat"><span class="cms-stat-num">0</span><span class="cms-stat-label" data-i18n="tt_stat3">posters, exports or uploads for the staff</span></div>
+    </div>
+    <div class="tt">
+      <div>
+        <div class="tt-phone"><video src="mg-schedule-tour.mp4" poster="mg-schedule-tour.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording: the Masters Gym timetable on a phone" data-i18n-aria="tt_video_alt" id="ttVideo"></video></div>
+        <p class="tt-note" data-i18n="tt_note">Recorded on an iPhone, on the website preview.</p>
+      </div>
+      <ol class="tt-steps">
+        <li><h3 data-i18n="tt1_t">Filter by level</h3><p data-i18n="tt1_d">Beginner, Intermediate, Kids &amp; Junior or Open level. Each class has a colour, and the rest of the week fades back so you only see what's for you.</p></li>
+        <li><h3 data-i18n="tt2_t">The whole week, or one day at a time</h3><p data-i18n="tt2_d">A week overview for planning, and a day-by-day view with swipeable tabs that works better on a phone.</p></li>
+        <li><h3 data-i18n="tt3_t">Subscribe once, never check again</h3><p data-i18n="tt3_d">Members add the schedule to Apple, Google or Outlook Calendar, all of it or just their level. A new time, a new class or a cancelled one shows up in their calendar by itself.</p></li>
+        <li><h3><span data-i18n="tt4_t">A weekly PDF, like they're used to</span><span class="tt-new" data-i18n="tt_new">New</span></h3><p data-i18n="tt4_d">Members at the club were used to a printed weekly schedule, so the site makes one: one A4 page, white with the club's logo, ready to save to a phone or print for the wall. When the schedule changes, a new PDF is built and published on its own.</p></li>
+        <li><h3><span data-i18n="tt5_t">Holidays handled ahead of time</span><span class="tt-new" data-i18n="tt_new">New</span></h3><p data-i18n="tt5_d">When a different schedule is coming up, like Christmas, a second button appears with the coming weeks: one page per week, with dates, special times and closed days marked. Once the period is over, the button goes away.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CTA -->
 <section class="case-cta">
   <div class="case-wrap">
     <h2 data-i18n="cta_title">Want this for your club?</h2>
@@ -479,6 +525,25 @@ window.PAGE_I18N = {
   "alt_campaign": "New site: campaign popup published from Sanity",
   "alt_old_sched": "Old site: timetable as a poster image",
   "alt_new_sched": "New site: live weekly timetable with level filters",
+  "tt_label": "The timetable, start to finish",
+  "tt_title": "One Google Sheet. <em>Everything else follows.</em>",
+  "tt_intro": "The club types its classes into a Google Sheet, like they always have. The website, members' calendars and a printable schedule are all built from that sheet, checked every 30 minutes. Nobody at the gym exports anything or redoes a poster.",
+  "tt_stat1": "from a change in the sheet to the site, calendars and PDF",
+  "tt_stat2": "calendar feeds members can subscribe to, by level",
+  "tt_stat3": "posters, exports or uploads for the staff",
+  "tt_video_alt": "Screen recording: the Masters Gym timetable on a phone",
+  "tt_note": "Recorded on an iPhone, on the website preview.",
+  "tt_new": "New",
+  "tt1_t": "Filter by level",
+  "tt1_d": "Beginner, Intermediate, Kids &amp; Junior or Open level. Each class has a colour, and the rest of the week fades back so you only see what's for you.",
+  "tt2_t": "The whole week, or one day at a time",
+  "tt2_d": "A week overview for planning, and a day-by-day view with swipeable tabs that works better on a phone.",
+  "tt3_t": "Subscribe once, never check again",
+  "tt3_d": "Members add the schedule to Apple, Google or Outlook Calendar, all of it or just their level. A new time, a new class or a cancelled one shows up in their calendar by itself.",
+  "tt4_t": "A weekly PDF, like they're used to",
+  "tt4_d": "Members at the club were used to a printed weekly schedule, so the site makes one: one A4 page, white with the club's logo, ready to save to a phone or print for the wall. When the schedule changes, a new PDF is built and published on its own.",
+  "tt5_t": "Holidays handled ahead of time",
+  "tt5_d": "When a different schedule is coming up, like Christmas, a second button appears with the coming weeks: one page per week, with dates, special times and closed days marked. Once the period is over, the button goes away.",
   "cta_title": "Want this for your club?",
   "cta_desc": "A website your members use and your staff can run, without calling a developer.",
   "cta_btn": "Discuss a project",
@@ -522,6 +587,25 @@ window.PAGE_I18N = {
   "alt_campaign": "Nya sajten: kampanjpopup publicerad från Sanity",
   "alt_old_sched": "Gamla sajten: schemat som affischbild",
   "alt_new_sched": "Nya sajten: levande veckoschema med nivåfilter",
+  "tt_label": "Schemat från början till slut",
+  "tt_title": "Ett Google-ark. <em>Resten sköter sig självt.</em>",
+  "tt_intro": "Klubben skriver in sina pass i ett Google-ark, precis som förut. Hemsidan, medlemmarnas kalendrar och ett utskrivbart schema byggs från det arket, som kollas var 30:e minut. Ingen på gymmet behöver exportera något eller göra om en affisch.",
+  "tt_stat1": "från en ändring i arket till hemsidan, kalendrarna och PDF:en",
+  "tt_stat2": "kalenderflöden som medlemmarna kan prenumerera på, per nivå",
+  "tt_stat3": "affischer, exporter eller uppladdningar för personalen",
+  "tt_video_alt": "Skärminspelning: Masters Gyms schema i mobilen",
+  "tt_note": "Inspelat på en iPhone, i förhandsvisningen av hemsidan.",
+  "tt_new": "Nytt",
+  "tt1_t": "Filtrera på nivå",
+  "tt1_d": "Nybörjare, Fortsättning, Barn &amp; Junior eller Alla nivåer. Varje pass har en färg, och resten av veckan tonas ner så att man bara ser det som gäller en själv.",
+  "tt2_t": "Hela veckan, eller en dag i taget",
+  "tt2_d": "En veckoöversikt för att planera, och en vy dag för dag med flikar man sveper mellan, som passar bättre i mobilen.",
+  "tt3_t": "Prenumerera en gång, kolla aldrig igen",
+  "tt3_d": "Medlemmarna lägger in schemat i Apple-, Google- eller Outlook-kalendern, hela schemat eller bara sin nivå. En ny tid, ett nytt pass eller ett inställt pass dyker upp i kalendern av sig självt.",
+  "tt4_t": "Veckoschema som PDF, som de är vana vid",
+  "tt4_d": "Medlemmarna var vana vid ett utskrivet veckoschema, så sajten gör ett: en A4-sida, vit med klubbens logga, redo att spara i mobilen eller skriva ut till väggen. När schemat ändras byggs och publiceras en ny PDF av sig själv.",
+  "tt5_t": "Helger fixas i förväg",
+  "tt5_d": "När ett annat schema är på väg, som julen, dyker en knapp till upp med de kommande veckorna: en sida per vecka, med datum, ändrade tider och stängda dagar utmärkta. När perioden är slut försvinner knappen.",
   "cta_title": "Vill du ha det här för din klubb?",
   "cta_desc": "En hemsida som medlemmarna använder och personalen kan sköta, utan att ringa en utvecklare.",
   "cta_btn": "Diskutera ett projekt",
@@ -565,6 +649,25 @@ window.PAGE_I18N = {
   "alt_campaign": "New site: campaign popup published from Sanity",
   "alt_old_sched": "Old site: timetable as a poster image",
   "alt_new_sched": "New site: live weekly timetable with level filters",
+  "tt_label": "The timetable, start to finish",
+  "tt_title": "One Google Sheet. <em>Everything else follows.</em>",
+  "tt_intro": "The club types its classes into a Google Sheet, like they always have. The website, members' calendars and a printable schedule are all built from that sheet, checked every 30 minutes. Nobody at the gym exports anything or redoes a poster.",
+  "tt_stat1": "from a change in the sheet to the site, calendars and PDF",
+  "tt_stat2": "calendar feeds members can subscribe to, by level",
+  "tt_stat3": "posters, exports or uploads for the staff",
+  "tt_video_alt": "Screen recording: the Masters Gym timetable on a phone",
+  "tt_note": "Recorded on an iPhone, on the website preview.",
+  "tt_new": "New",
+  "tt1_t": "Filter by level",
+  "tt1_d": "Beginner, Intermediate, Kids &amp; Junior or Open level. Each class has a colour, and the rest of the week fades back so you only see what's for you.",
+  "tt2_t": "The whole week, or one day at a time",
+  "tt2_d": "A week overview for planning, and a day-by-day view with swipeable tabs that works better on a phone.",
+  "tt3_t": "Subscribe once, never check again",
+  "tt3_d": "Members add the schedule to Apple, Google or Outlook Calendar, all of it or just their level. A new time, a new class or a cancelled one shows up in their calendar by itself.",
+  "tt4_t": "A weekly PDF, like they're used to",
+  "tt4_d": "Members at the club were used to a printed weekly schedule, so the site makes one: one A4 page, white with the club's logo, ready to save to a phone or print for the wall. When the schedule changes, a new PDF is built and published on its own.",
+  "tt5_t": "Holidays handled ahead of time",
+  "tt5_d": "When a different schedule is coming up, like Christmas, a second button appears with the coming weeks: one page per week, with dates, special times and closed days marked. Once the period is over, the button goes away.",
   "cta_title": "Want this for your club?",
   "cta_desc": "A website your members use and your staff can run, without calling a developer.",
   "cta_btn": "Discuss a project",
@@ -585,10 +688,24 @@ window.onLangChange = function (lang) {
   document.querySelectorAll('[data-i18n-alt]').forEach(function (img) {
     var v = dict[img.getAttribute('data-i18n-alt')]; if (v) img.alt = v;
   });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+    var v = dict[el.getAttribute('data-i18n-aria')]; if (v) el.setAttribute('aria-label', v);
+  });
   var cta = document.getElementById('ctaLink');
   if (cta) cta.href = lang === 'sv' ? 'sv/#contact' : 'index.html#contact';
   document.title = (dict.page_title || 'Masters Gym case study') + ' | Stormie Studios';
 };
+
+// Timetable recording: plays only while on screen, and not at all for reduced motion.
+(function () {
+  var v = document.getElementById('ttVideo');
+  if (!v) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
+  if (!('IntersectionObserver' in window)) { v.autoplay = true; v.play().catch(function () {}); return; }
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) v.play().catch(function () { v.controls = true; }); else v.pause(); });
+  }, { threshold: 0.35 }).observe(v);
+})();
 
 // Before / after switches.
 document.querySelectorAll('[data-ba]').forEach(function (box) {
