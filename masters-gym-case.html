@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masters Gym case study | Stormie Studios</title>
-<meta name="description" content="Masters Gym Stockholm: a bilingual website where the club itself runs trial bookings, campaigns and the timetable. A Stormie Studios case study.">
+<meta name="description" content="Masters Gym Stockholm: from a brochure site to a website built to turn visitors into trial bookings and members. A Stormie Studios case study.">
 <link rel="canonical" href="https://stormiestudios.com/masters-gym-case.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Stormie Studios">
 <meta property="og:title" content="Masters Gym case study | Stormie Studios">
-<meta property="og:description" content="A bilingual website where the club itself runs trial bookings, campaigns and the timetable.">
+<meta property="og:description" content="From a brochure site to a website built to turn visitors into trial bookings and members.">
 <meta property="og:url" content="https://stormiestudios.com/masters-gym-case.html">
 <meta property="og:image" content="https://stormiestudios.com/mg-case-hero-desktop.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -265,6 +265,38 @@
   .cms-note { order: 3; }
   .cms-editor-fields { gap: 10px; }
 }
+
+/* Business value, funnel, expertise */
+.case-section--alt { background: var(--bg2); }
+.vt { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--card); }
+.vt-row { display: grid; grid-template-columns: 180px 1fr 1fr; border-top: 1px solid var(--line); }
+.vt-row:first-child { border-top: 0; }
+.vt-k { padding: 22px; font-weight: 600; font-size: 15px; }
+.vt-old, .vt-new { padding: 22px; font-size: 15px; line-height: 1.55; }
+.vt-old { color: var(--muted); }
+.vt-new { border-left: 1px solid var(--line); }
+.vt-old p, .vt-new p { margin: 0; }
+.vt-tag { display: block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted2); margin-bottom: 6px; }
+.vt-new .vt-tag { color: var(--accent); }
+.res-note { margin-top: 20px; font-size: 14px; color: var(--muted); max-width: 640px; line-height: 1.6; }
+.fn { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fn li { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+.fn-num { display: block; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+.fn h3, .xp h3 { font-size: 19px; margin: 0 0 8px; letter-spacing: -0.01em; }
+.fn p, .xp p { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0; }
+.xp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; margin-top: 8px; }
+.xp-item { border-top: 1px solid var(--line); padding-top: 18px; }
+@media (max-width: 900px) {
+  .fn, .xp { grid-template-columns: 1fr; }
+  .vt-row { grid-template-columns: 1fr; }
+  .vt-k { padding: 20px 20px 0; }
+  .vt-old { padding: 10px 20px 0; }
+  .vt-new { border-left: 0; padding: 14px 20px 20px; }
+}
+@media (min-width: 901px) { .vt-tag { display: none; } }
+.vt-head > div { padding-top: 16px; padding-bottom: 16px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted2); }
+.vt-head .vt-new { color: var(--accent); }
+@media (max-width: 900px) { .vt-head { display: none; } .vt-row:nth-child(2) { border-top: 0; } }
 </style>
 </head>
 <body data-theme="c">
@@ -302,12 +334,12 @@
       <div>
         <p class="case-eyebrow"><span data-i18n="hero_eyebrow">Case study · Kickboxing &amp; Muay Thai club, Stockholm</span><span class="case-badge"><span class="case-badge-dot" aria-hidden="true"></span><span data-i18n="status">Pre-launch</span></span></p>
         <h1>Masters Gym</h1>
-        <p class="case-hero-desc" data-i18n="hero_desc">A bilingual website for a Stockholm kickboxing club, where the club itself runs trial bookings, campaigns and the timetable.</p>
+        <p class="case-hero-desc" data-i18n="hero_desc">A new website for a Stockholm kickboxing club, built to turn visitors into trial bookings and members, in Swedish and English, and run by the club itself.</p>
         <a class="case-link" id="previewLink" href="https://stormieperformance.com/masters-gym/" target="_blank" rel="noopener"><span data-i18n="hero_link">View website preview</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
       </div>
       <dl class="case-meta">
         <div><dt data-i18n="hero_meta1_k">Client</dt><dd data-i18n="hero_meta1_v">Masters Gym Stockholm</dd></div>
-        <div><dt data-i18n="hero_meta2_k">Built with</dt><dd data-i18n="hero_meta2_v">Hand-coded site, Sanity CMS, Google Sheets</dd></div>
+        <div><dt data-i18n="hero_meta2_k">Our role</dt><dd data-i18n="hero_meta2_v">Strategy, design, copy, build and ongoing care</dd></div>
         <div><dt data-i18n="hero_meta3_k">Languages</dt><dd data-i18n="hero_meta3_v">Swedish and English</dd></div>
       </dl>
     </div>
@@ -321,7 +353,68 @@
   </div>
 </section>
 
-<!-- 2. INTERACTIVE CMS TOUR (homepage links to #cms) -->
+<!-- 2. BUSINESS VALUE: old vs new -->
+<section class="case-section" id="value">
+  <div class="case-wrap">
+    <p class="eyebrow" data-i18n="val_label">Before and after</p>
+    <h2 class="cms-title" data-i18n="val_title">From a brochure <em>to a sales funnel.</em></h2>
+    <p class="cms-intro" data-i18n="val_intro">The old site told people the club existed. To try a class, you had to find the right page and write an email. The new site is built around one goal: getting a curious visitor onto the mat for a first class, and from there to a membership.</p>
+    <div class="cms-stats">
+      <div class="cms-stat"><span class="cms-stat-num">27</span><span class="cms-stat-label" data-i18n="val_stat1">places to book a trial, on 8 pages. Before: one email link on one page.</span></div>
+      <div class="cms-stat"><span class="cms-stat-num">4</span><span class="cms-stat-label" data-i18n="val_stat2">pages built for a specific audience: parents, companies, PT clients and people choosing a coach.</span></div>
+      <div class="cms-stat"><span class="cms-stat-num">24/7</span><span class="cms-stat-label" data-i18n="val_stat3">quick help on schedule, prices and current offers, outside opening hours too.</span></div>
+    </div>
+    <div class="vt" role="table"><div class="vt-row vt-head"><div class="vt-k"></div><div class="vt-old"><span data-i18n="val_h_old">Old site</span></div><div class="vt-new"><span data-i18n="val_h_new">New site</span></div></div><div class="vt-row"><div class="vt-k" data-i18n="v1_k">Booking a trial</div><div class="vt-old"><span class="vt-tag" data-i18n="val_h_old">Old site</span><p data-i18n="v1_o">An email link on the trial page. No price, no times, no form.</p></div><div class="vt-new"><span class="vt-tag" data-i18n="val_h_new">New site</span><p data-i18n="v1_n">Book a trial on every page. A four-field form that says the price, that gloves are on loan and that the club answers within 24 hours. On phones, offers open a ready-written text message.</p></div></div><div class="vt-row"><div class="vt-k" data-i18n="v2_k">Prices</div><div class="vt-old"><span class="vt-tag" data-i18n="val_h_old">Old site</span><p data-i18n="v2_o">No prices on the site. Visitors were sent to an external shop to find out.</p></div><div class="vt-new"><span class="vt-tag" data-i18n="val_h_new">New site</span><p data-i18n="v2_n">Memberships and prices shown openly, with Become a member going straight to the club's sign-up.</p></div></div><div class="vt-row"><div class="vt-k" data-i18n="v3_k">Timetable</div><div class="vt-old"><span class="vt-tag" data-i18n="val_h_old">Old site</span><p data-i18n="v3_o">A photo of a poster.</p></div><div class="vt-new"><span class="vt-tag" data-i18n="val_h_new">New site</span><p data-i18n="v3_n">A live timetable filtered by level, the next classes on the homepage, and calendars members can subscribe to.</p></div></div><div class="vt-row"><div class="vt-k" data-i18n="v4_k">Trust</div><div class="vt-old"><span class="vt-tag" data-i18n="val_h_old">Old site</span><p data-i18n="v4_o">Two unnamed quotes.</p></div><div class="vt-new"><span class="vt-tag" data-i18n="val_h_new">New site</span><p data-i18n="v4_n">The club's 4.9 rating from 83 Google reviews, real reviews, coaches with their merits and recent news.</p></div></div><div class="vt-row"><div class="vt-k" data-i18n="v5_k">Languages</div><div class="vt-old"><span class="vt-tag" data-i18n="val_h_old">Old site</span><p data-i18n="v5_o">Swedish only.</p></div><div class="vt-new"><span class="vt-tag" data-i18n="val_h_new">New site</span><p data-i18n="v5_n">Swedish and English on every page, so Stockholm's international residents and students can sign up too.</p></div></div><div class="vt-row"><div class="vt-k" data-i18n="v6_k">Audiences</div><div class="vt-old"><span class="vt-tag" data-i18n="val_h_old">Old site</span><p data-i18n="v6_o">One general path for everyone.</p></div><div class="vt-new"><span class="vt-tag" data-i18n="val_h_new">New site</span><p data-i18n="v6_n">Own pages for kids and juniors, companies, personal training and the coaches, each with its own booking button and its own chance to show up in local search.</p></div></div><div class="vt-row"><div class="vt-k" data-i18n="v7_k">Campaigns</div><div class="vt-old"><span class="vt-tag" data-i18n="val_h_old">Old site</span><p data-i18n="v7_o">A seasonal banner, changed by hand.</p></div><div class="vt-new"><span class="vt-tag" data-i18n="val_h_new">New site</span><p data-i18n="v7_n">The club publishes offers itself. They appear as a banner and a popup on every page, and each trial request records which offer it came from.</p></div></div></div>
+    <p class="res-note" data-i18n="res_note">The site launches on mastersgym.se shortly. Once it is live, we will track trial requests and sign-ups against the old site and publish the numbers here.</p>
+  </div>
+</section>
+
+<!-- 3. FUNNEL -->
+<section class="case-section case-section--alt" id="funnel">
+  <div class="case-wrap">
+    <p class="eyebrow" data-i18n="fn_label">The visitor's path</p>
+    <h2 class="cms-title" data-i18n="fn_title">From curious <em>to member.</em></h2>
+    <ol class="fn"><li><span class="fn-num">01</span><h3 data-i18n="fn1_t">Find the club</h3><p data-i18n="fn1_d">Pages for each audience and each kind of training, so a parent searching for kids' kickboxing on Kungsholmen lands on a page written for them.</p></li><li><span class="fn-num">02</span><h3 data-i18n="fn2_t">Trust it</h3><p data-i18n="fn2_d">Google rating, real reviews, coaches with names and merits, and a club that looks active: news, events and photos from the gym.</p></li><li><span class="fn-num">03</span><h3 data-i18n="fn3_t">Find the right class</h3><p data-i18n="fn3_d">A class finder by level and goal, the next classes on the homepage and a timetable that hides what isn't for you.</p></li><li><span class="fn-num">04</span><h3 data-i18n="fn4_t">Book a first class</h3><p data-i18n="fn4_d">One button, everywhere. A short form with no surprises, or a text message on the phone. The club gets the lead with the class and the campaign attached.</p></li><li><span class="fn-num">05</span><h3 data-i18n="fn5_t">Become a member</h3><p data-i18n="fn5_d">Prices out in the open and one tap to the club's sign-up, on the page where the visitor already decided.</p></li><li><span class="fn-num">06</span><h3 data-i18n="fn6_t">Keep coming back</h3><p data-i18n="fn6_d">Calendar subscriptions, a weekly PDF and holiday schedules ready in advance, so members always know when to train.</p></li></ol>
+  </div>
+</section>
+
+<!-- 4. THREE EXAMPLES -->
+<section class="case-section" id="examples">
+  <div class="case-wrap">
+    <p class="eyebrow" data-i18n="ex_label">Three everyday jobs</p>
+    <h2 class="ex-title" data-i18n="ex_title">What the site does for the club</h2>
+    <div class="ex-list">
+      <article class="ex">
+        <div class="ex-text"><p class="ex-k" data-i18n="ex1_k">01 · Visitors</p><h3 data-i18n="ex1_t">Booking a trial</h3><p data-i18n="ex1_d">The old site advertised trials as a seasonal banner. Now every page has a Book a trial button that opens a short form, and on phones a campaign offer opens a text message that is already written.</p></div>
+        <div class="ex-media"><div class="ba" data-ba>
+          <div class="ba-switch" role="group" aria-label="Before and after">
+            <button type="button" data-ba-show="before" data-i18n="before">Before</button>
+            <button type="button" data-ba-show="after" class="active" data-i18n="after">After</button>
+          </div>
+          <figure class="shot ba-img" data-ba-pane="before" hidden><img src="old-trial.jpg" width="1600" height="886" loading="lazy" decoding="async" alt="Old site: seasonal trial-week banner" data-i18n-alt="alt_old_trial"></figure>
+          <figure class="shot ba-img" data-ba-pane="after"><img src="mg-case-booking.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="New site: trial booking form" data-i18n-alt="alt_new_trial"></figure>
+        </div></div>
+      </article>
+      <article class="ex">
+        <div class="ex-text"><p class="ex-k" data-i18n="ex2_k">02 · Staff</p><h3 data-i18n="ex2_t">Updating content</h3><p data-i18n="ex2_d">Staff fill in a few plain fields in Sanity and press Publish. The campaign shows up as a rotating banner and a full popup on every page, in Swedish and English, about a minute later.</p></div>
+        <div class="ex-media"><figure class="shot is-tall"><img src="mg-case-campaign.jpg" width="926" height="1144" loading="lazy" decoding="async" alt="New site: campaign popup published from Sanity" data-i18n-alt="alt_campaign"></figure></div>
+      </article>
+      <article class="ex">
+        <div class="ex-text"><p class="ex-k" data-i18n="ex3_k">03 · The club</p><h3 data-i18n="ex3_t">Managing the timetable</h3><p data-i18n="ex3_d">The old timetable was a photo of a poster. Now the club edits one Google Sheet: the website, the level filters and members’ calendar subscriptions follow by themselves, and next term can be entered in advance.</p></div>
+        <div class="ex-media"><div class="ba" data-ba>
+          <div class="ba-switch" role="group" aria-label="Before and after">
+            <button type="button" data-ba-show="before" data-i18n="before">Before</button>
+            <button type="button" data-ba-show="after" class="active" data-i18n="after">After</button>
+          </div>
+          <figure class="shot ba-img" data-ba-pane="before" hidden><img src="old-schedule.jpg" width="1600" height="886" loading="lazy" decoding="async" alt="Old site: timetable as a poster image" data-i18n-alt="alt_old_sched"></figure>
+          <figure class="shot ba-img" data-ba-pane="after"><img src="mg-case-schedule.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="New site: live weekly timetable with level filters" data-i18n-alt="alt_new_sched"></figure>
+        </div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. INTERACTIVE CMS TOUR (homepage links to #cms) -->
 <section class="case-section" id="cms">
   <div class="case-wrap">
     <p class="eyebrow" data-i18n="cms_label">Inside the content system</p>
@@ -359,42 +452,6 @@
   </div>
 </section>
 
-<!-- 3. THREE EXAMPLES -->
-<section class="case-section" id="examples">
-  <div class="case-wrap">
-    <p class="eyebrow" data-i18n="ex_label">Three everyday jobs</p>
-    <h2 class="ex-title" data-i18n="ex_title">What the site does for the club</h2>
-    <div class="ex-list">
-      <article class="ex">
-        <div class="ex-text"><p class="ex-k" data-i18n="ex1_k">01 · Visitors</p><h3 data-i18n="ex1_t">Booking a trial</h3><p data-i18n="ex1_d">The old site advertised trials as a seasonal banner. Now every page has a Book a trial button that opens a short form, and on phones a campaign offer opens a text message that is already written.</p></div>
-        <div class="ex-media"><div class="ba" data-ba>
-          <div class="ba-switch" role="group" aria-label="Before and after">
-            <button type="button" data-ba-show="before" data-i18n="before">Before</button>
-            <button type="button" data-ba-show="after" class="active" data-i18n="after">After</button>
-          </div>
-          <figure class="shot ba-img" data-ba-pane="before" hidden><img src="old-trial.jpg" width="1600" height="886" loading="lazy" decoding="async" alt="Old site: seasonal trial-week banner" data-i18n-alt="alt_old_trial"></figure>
-          <figure class="shot ba-img" data-ba-pane="after"><img src="mg-case-booking.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="New site: trial booking form" data-i18n-alt="alt_new_trial"></figure>
-        </div></div>
-      </article>
-      <article class="ex">
-        <div class="ex-text"><p class="ex-k" data-i18n="ex2_k">02 · Staff</p><h3 data-i18n="ex2_t">Updating content</h3><p data-i18n="ex2_d">Staff fill in a few plain fields in Sanity and press Publish. The campaign shows up as a rotating banner and a full popup on every page, in Swedish and English, about a minute later.</p></div>
-        <div class="ex-media"><figure class="shot is-tall"><img src="mg-case-campaign.jpg" width="926" height="1144" loading="lazy" decoding="async" alt="New site: campaign popup published from Sanity" data-i18n-alt="alt_campaign"></figure></div>
-      </article>
-      <article class="ex">
-        <div class="ex-text"><p class="ex-k" data-i18n="ex3_k">03 · The club</p><h3 data-i18n="ex3_t">Managing the timetable</h3><p data-i18n="ex3_d">The old timetable was a photo of a poster. Now the club edits one Google Sheet: the website, the level filters and members’ calendar subscriptions follow by themselves, and next term can be entered in advance.</p></div>
-        <div class="ex-media"><div class="ba" data-ba>
-          <div class="ba-switch" role="group" aria-label="Before and after">
-            <button type="button" data-ba-show="before" data-i18n="before">Before</button>
-            <button type="button" data-ba-show="after" class="active" data-i18n="after">After</button>
-          </div>
-          <figure class="shot ba-img" data-ba-pane="before" hidden><img src="old-schedule.jpg" width="1600" height="886" loading="lazy" decoding="async" alt="Old site: timetable as a poster image" data-i18n-alt="alt_old_sched"></figure>
-          <figure class="shot ba-img" data-ba-pane="after"><img src="mg-case-schedule.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="New site: live weekly timetable with level filters" data-i18n-alt="alt_new_sched"></figure>
-        </div></div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- 4. TIMETABLE, START TO FINISH (screen recording from the live site) -->
 <section class="case-section" id="schedule">
   <div class="case-wrap">
@@ -422,11 +479,21 @@
   </div>
 </section>
 
+
+<!-- EXPERTISE -->
+<section class="case-section case-section--alt" id="expertise">
+  <div class="case-wrap">
+    <p class="eyebrow" data-i18n="xp_label">What it takes</p>
+    <h2 class="cms-title" data-i18n="xp_title">The expertise <em>behind it.</em></h2>
+    <div class="xp"><div class="xp-item"><h3 data-i18n="xp1_t">Conversion first</h3><p data-i18n="xp1_d">Every page is planned around one next step. We remove the friction between interest and a booked class: fewer clicks, clear prices, no dead ends.</p></div><div class="xp-item"><h3 data-i18n="xp2_t">Local search</h3><p data-i18n="xp2_d">A structure that gives each audience and each kind of training its own page, written the way people in Stockholm actually search.</p></div><div class="xp-item"><h3 data-i18n="xp3_t">Copy in two languages</h3><p data-i18n="xp3_d">Clear, honest Swedish and English written for people who have never stood on a mat, not translated menus.</p></div><div class="xp-item"><h3 data-i18n="xp4_t">Run by the client</h3><p data-i18n="xp4_d">Staff update offers, news, prices and the timetable themselves, in tools they already understand. No developer needed for daily work.</p></div><div class="xp-item"><h3 data-i18n="xp5_t">Members, not just visitors</h3><p data-i18n="xp5_d">The site keeps working after the sign-up: calendars, schedules and holiday plans that save the front desk questions every week.</p></div><div class="xp-item"><h3 data-i18n="xp6_t">Privacy and security</h3><p data-i18n="xp6_d">Privacy notices on every form, a consent banner for analytics and a setup reviewed by the club's own IT contact before launch.</p></div></div>
+  </div>
+</section>
+
 <!-- 5. CTA -->
 <section class="case-cta">
   <div class="case-wrap">
-    <h2 data-i18n="cta_title">Want this for your club?</h2>
-    <p data-i18n="cta_desc">A website your members use and your staff can run, without calling a developer.</p>
+    <h2 data-i18n="cta_title">Want a website that brings in customers?</h2>
+    <p data-i18n="cta_desc">We plan, write, design and run websites that turn visitors into bookings, and that your staff can keep up to date themselves.</p>
     <a class="btn" id="ctaLink" href="index.html#contact"><span data-i18n="cta_btn">Discuss a project</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
   </div>
 </section>
@@ -498,12 +565,12 @@ window.PAGE_I18N = {
   "page_title": "Masters Gym case study",
   "hero_eyebrow": "Case study · Kickboxing &amp; Muay Thai club, Stockholm",
   "status": "Pre-launch",
-  "hero_desc": "A bilingual website for a Stockholm kickboxing club, where the club itself runs trial bookings, campaigns and the timetable.",
+  "hero_desc": "A new website for a Stockholm kickboxing club, built to turn visitors into trial bookings and members, in Swedish and English, and run by the club itself.",
   "hero_link": "View website preview",
   "hero_meta1_k": "Client",
   "hero_meta1_v": "Masters Gym Stockholm",
-  "hero_meta2_k": "Built with",
-  "hero_meta2_v": "Hand-coded site, Sanity CMS, Google Sheets",
+  "hero_meta2_k": "Our role",
+  "hero_meta2_v": "Strategy, design, copy, build and ongoing care",
   "hero_meta3_k": "Languages",
   "hero_meta3_v": "Swedish and English",
   "cms_label": "Inside the content system",
@@ -544,8 +611,8 @@ window.PAGE_I18N = {
   "tt4_d": "Members at the club were used to a printed weekly schedule, so the site makes one: one A4 page, white with the club's logo, ready to save to a phone or print for the wall. When the schedule changes, a new PDF is built and published on its own.",
   "tt5_t": "Holidays handled ahead of time",
   "tt5_d": "When a different schedule is coming up, like Christmas, a second button appears with the coming weeks: one page per week, with dates, special times and closed days marked. Once the period is over, the button goes away.",
-  "cta_title": "Want this for your club?",
-  "cta_desc": "A website your members use and your staff can run, without calling a developer.",
+  "cta_title": "Want a website that brings in customers?",
+  "cta_desc": "We plan, write, design and run websites that turn visitors into bookings, and that your staff can keep up to date themselves.",
   "cta_btn": "Discuss a project",
   "cms_title": "The club runs the site. <em>Not the other way around.</em>",
   "cms_intro": "Almost everything a visitor sees is edited by the gym itself in Sanity Studio: plain text fields, no code, no formatting rules to remember. The site does the design work: it turns what they type into paragraphs, merit lists, rotating banners and ready-to-send text messages.",
@@ -554,22 +621,81 @@ window.PAGE_I18N = {
   "cms_stat3": "from Publish to live on the site",
   "cms_tour_label": "Watch it work",
   "cms_note": "An illustration of the real editing flow, built from the club's actual content. Every behaviour shown is live on the site today.",
-  "alt_phone": "The Masters Gym homepage on a phone"
+  "alt_phone": "The Masters Gym homepage on a phone",
+  "val_label": "Before and after",
+  "val_title": "From a brochure <em>to a sales funnel.</em>",
+  "val_intro": "The old site told people the club existed. To try a class, you had to find the right page and write an email. The new site is built around one goal: getting a curious visitor onto the mat for a first class, and from there to a membership.",
+  "val_stat1": "places to book a trial, on 8 pages. Before: one email link on one page.",
+  "val_stat2": "pages built for a specific audience: parents, companies, PT clients and people choosing a coach.",
+  "val_stat3": "quick help on schedule, prices and current offers, outside opening hours too.",
+  "val_h_area": "",
+  "val_h_old": "Old site",
+  "val_h_new": "New site",
+  "v1_k": "Booking a trial",
+  "v1_o": "An email link on the trial page. No price, no times, no form.",
+  "v1_n": "Book a trial on every page. A four-field form that says the price, that gloves are on loan and that the club answers within 24 hours. On phones, offers open a ready-written text message.",
+  "v2_k": "Prices",
+  "v2_o": "No prices on the site. Visitors were sent to an external shop to find out.",
+  "v2_n": "Memberships and prices shown openly, with Become a member going straight to the club's sign-up.",
+  "v3_k": "Timetable",
+  "v3_o": "A photo of a poster.",
+  "v3_n": "A live timetable filtered by level, the next classes on the homepage, and calendars members can subscribe to.",
+  "v4_k": "Trust",
+  "v4_o": "Two unnamed quotes.",
+  "v4_n": "The club's 4.9 rating from 83 Google reviews, real reviews, coaches with their merits and recent news.",
+  "v5_k": "Languages",
+  "v5_o": "Swedish only.",
+  "v5_n": "Swedish and English on every page, so Stockholm's international residents and students can sign up too.",
+  "v6_k": "Audiences",
+  "v6_o": "One general path for everyone.",
+  "v6_n": "Own pages for kids and juniors, companies, personal training and the coaches, each with its own booking button and its own chance to show up in local search.",
+  "v7_k": "Campaigns",
+  "v7_o": "A seasonal banner, changed by hand.",
+  "v7_n": "The club publishes offers itself. They appear as a banner and a popup on every page, and each trial request records which offer it came from.",
+  "fn_label": "The visitor's path",
+  "fn_title": "From curious <em>to member.</em>",
+  "fn1_t": "Find the club",
+  "fn1_d": "Pages for each audience and each kind of training, so a parent searching for kids' kickboxing on Kungsholmen lands on a page written for them.",
+  "fn2_t": "Trust it",
+  "fn2_d": "Google rating, real reviews, coaches with names and merits, and a club that looks active: news, events and photos from the gym.",
+  "fn3_t": "Find the right class",
+  "fn3_d": "A class finder by level and goal, the next classes on the homepage and a timetable that hides what isn't for you.",
+  "fn4_t": "Book a first class",
+  "fn4_d": "One button, everywhere. A short form with no surprises, or a text message on the phone. The club gets the lead with the class and the campaign attached.",
+  "fn5_t": "Become a member",
+  "fn5_d": "Prices out in the open and one tap to the club's sign-up, on the page where the visitor already decided.",
+  "fn6_t": "Keep coming back",
+  "fn6_d": "Calendar subscriptions, a weekly PDF and holiday schedules ready in advance, so members always know when to train.",
+  "xp_label": "What it takes",
+  "xp_title": "The expertise <em>behind it.</em>",
+  "xp1_t": "Conversion first",
+  "xp1_d": "Every page is planned around one next step. We remove the friction between interest and a booked class: fewer clicks, clear prices, no dead ends.",
+  "xp2_t": "Local search",
+  "xp2_d": "A structure that gives each audience and each kind of training its own page, written the way people in Stockholm actually search.",
+  "xp3_t": "Copy in two languages",
+  "xp3_d": "Clear, honest Swedish and English written for people who have never stood on a mat, not translated menus.",
+  "xp4_t": "Run by the client",
+  "xp4_d": "Staff update offers, news, prices and the timetable themselves, in tools they already understand. No developer needed for daily work.",
+  "xp5_t": "Members, not just visitors",
+  "xp5_d": "The site keeps working after the sign-up: calendars, schedules and holiday plans that save the front desk questions every week.",
+  "xp6_t": "Privacy and security",
+  "xp6_d": "Privacy notices on every form, a consent banner for analytics and a setup reviewed by the club's own IT contact before launch.",
+  "res_note": "The site launches on mastersgym.se shortly. Once it is live, we will track trial requests and sign-ups against the old site and publish the numbers here."
  },
  "sv": {
   "page_title": "Kundcase Masters Gym",
   "hero_eyebrow": "Kundcase · Kick- och thaiboxningsklubb, Stockholm",
   "status": "Före lansering",
-  "hero_desc": "En tvåspråkig hemsida för en kickboxningsklubb i Stockholm, där klubben själv sköter provpassbokningar, kampanjer och schema.",
+  "hero_desc": "En ny hemsida för en kickboxningsklubb i Stockholm, byggd för att göra besökare till provpass och medlemmar, på svenska och engelska, och skött av klubben själv.",
   "hero_link": "Se förhandsvisningen",
   "hero_meta1_k": "Kund",
   "hero_meta1_v": "Masters Gym Stockholm",
-  "hero_meta2_k": "Byggd med",
-  "hero_meta2_v": "Handkodad sajt, Sanity CMS, Google Sheets",
+  "hero_meta2_k": "Vår roll",
+  "hero_meta2_v": "Strategi, design, text, bygge och löpande drift",
   "hero_meta3_k": "Språk",
   "hero_meta3_v": "Svenska och engelska",
   "cms_label": "Inuti innehållssystemet",
-  "ex_label": "Tre vardagssysslor",
+  "ex_label": "Tre vardagliga jobb",
   "ex_title": "Vad sajten gör för klubben",
   "ex1_k": "01 · Besökare",
   "ex1_t": "Boka ett provpass",
@@ -606,8 +732,8 @@ window.PAGE_I18N = {
   "tt4_d": "Medlemmarna var vana vid ett utskrivet veckoschema, så sajten gör ett: en A4-sida, vit med klubbens logga, redo att spara i mobilen eller skriva ut till väggen. När schemat ändras byggs och publiceras en ny PDF av sig själv.",
   "tt5_t": "Helger fixas i förväg",
   "tt5_d": "När ett annat schema är på väg, som julen, dyker en knapp till upp med de kommande veckorna: en sida per vecka, med datum, ändrade tider och stängda dagar utmärkta. När perioden är slut försvinner knappen.",
-  "cta_title": "Vill du ha det här för din klubb?",
-  "cta_desc": "En hemsida som medlemmarna använder och personalen kan sköta, utan att ringa en utvecklare.",
+  "cta_title": "Vill du ha en hemsida som tar in kunder?",
+  "cta_desc": "Vi planerar, skriver, designar och sköter hemsidor som gör besökare till bokningar, och som din personal kan hålla uppdaterade själva.",
   "cta_btn": "Diskutera ett projekt",
   "cms_title": "Klubben styr sajten. <em>Inte tvärtom.</em>",
   "cms_intro": "Nästan allt en besökare ser redigerar gymmet själva i Sanity Studio: vanliga textfält, ingen kod, inga formateringsregler att komma ihåg. Sajten sköter designen: den gör om det de skriver till stycken, meritlistor, roterande banners och färdigskrivna sms.",
@@ -616,18 +742,77 @@ window.PAGE_I18N = {
   "cms_stat3": "från Publicera till live på sajten",
   "cms_tour_label": "Se hur det funkar",
   "cms_note": "En illustration av det riktiga redigeringsflödet, byggd på klubbens faktiska innehåll. Allt som visas fungerar på sajten i dag.",
-  "alt_phone": "Masters Gyms startsida i mobilen"
+  "alt_phone": "Masters Gyms startsida i mobilen",
+  "val_label": "Före och efter",
+  "val_title": "Från broschyr <em>till säljtratt.</em>",
+  "val_intro": "Den gamla sajten berättade att klubben fanns. För att prova ett pass fick man leta upp rätt sida och skicka ett mejl. Den nya sajten är byggd kring ett mål: att få en nyfiken besökare till ett första pass, och därifrån till ett medlemskap.",
+  "val_stat1": "ställen att boka provpass, på 8 sidor. Förut: en mejllänk på en sida.",
+  "val_stat2": "sidor byggda för en viss målgrupp: föräldrar, företag, PT-kunder och den som väljer tränare.",
+  "val_stat3": "snabbhjälp om schema, priser och aktuella erbjudanden, även utanför öppettiderna.",
+  "val_h_area": "",
+  "val_h_old": "Gamla sajten",
+  "val_h_new": "Nya sajten",
+  "v1_k": "Boka provpass",
+  "v1_o": "En mejllänk på provpassidan. Inget pris, inga tider, inget formulär.",
+  "v1_n": "Boka provpass på varje sida. Ett formulär med fyra fält som berättar priset, att handskar finns att låna och att klubben svarar inom 24 timmar. I mobilen öppnar erbjudanden ett färdigskrivet sms.",
+  "v2_k": "Priser",
+  "v2_o": "Inga priser på sajten. Besökaren skickades till en extern butik för att ta reda på dem.",
+  "v2_n": "Medlemskap och priser visas öppet, och Bli medlem går direkt till klubbens anmälan.",
+  "v3_k": "Schema",
+  "v3_o": "Ett foto av en affisch.",
+  "v3_n": "Ett levande schema som går att filtrera på nivå, nästa pass på startsidan och kalendrar som medlemmarna kan prenumerera på.",
+  "v4_k": "Förtroende",
+  "v4_o": "Två citat utan namn.",
+  "v4_n": "Klubbens betyg 4,9 från 83 recensioner på Google, riktiga recensioner, tränare med sina meriter och aktuella nyheter.",
+  "v5_k": "Språk",
+  "v5_o": "Bara svenska.",
+  "v5_n": "Svenska och engelska på varje sida, så att Stockholms internationella invånare och studenter också kan anmäla sig.",
+  "v6_k": "Målgrupper",
+  "v6_o": "En och samma väg för alla.",
+  "v6_n": "Egna sidor för barn och juniorer, företag, personlig träning och tränarna, var och en med egen bokningsknapp och egen chans att synas i lokala sökningar.",
+  "v7_k": "Kampanjer",
+  "v7_o": "En säsongsbanner som byttes för hand.",
+  "v7_n": "Klubben publicerar erbjudanden själv. De syns som banner och popup på varje sida, och varje provpassförfrågan visar vilket erbjudande den kom från.",
+  "fn_label": "Besökarens väg",
+  "fn_title": "Från nyfiken <em>till medlem.</em>",
+  "fn1_t": "Hitta klubben",
+  "fn1_d": "Sidor för varje målgrupp och träningsform, så att en förälder som söker kickboxning för barn på Kungsholmen hamnar på en sida skriven för just dem.",
+  "fn2_t": "Lita på den",
+  "fn2_d": "Googlebetyg, riktiga recensioner, tränare med namn och meriter, och en klubb som syns vara aktiv: nyheter, event och bilder från gymmet.",
+  "fn3_t": "Hitta rätt pass",
+  "fn3_d": "En passfinnare efter nivå och mål, nästa pass på startsidan och ett schema som tonar ner det som inte gäller en själv.",
+  "fn4_t": "Boka ett första pass",
+  "fn4_d": "En knapp, överallt. Ett kort formulär utan överraskningar, eller ett sms i mobilen. Klubben får förfrågan med pass och kampanj bifogade.",
+  "fn5_t": "Bli medlem",
+  "fn5_d": "Priserna synliga och ett klick till klubbens anmälan, på sidan där besökaren redan har bestämt sig.",
+  "fn6_t": "Fortsätta komma tillbaka",
+  "fn6_d": "Kalenderprenumerationer, veckoschema som PDF och helgscheman klara i förväg, så att medlemmarna alltid vet när de kan träna.",
+  "xp_label": "Vad som krävs",
+  "xp_title": "Kunskapen <em>bakom.</em>",
+  "xp1_t": "Konvertering först",
+  "xp1_d": "Varje sida planeras kring ett nästa steg. Vi tar bort hindren mellan intresse och bokat pass: färre klick, tydliga priser, inga återvändsgränder.",
+  "xp2_t": "Lokal sökning",
+  "xp2_d": "En struktur som ger varje målgrupp och träningsform en egen sida, skriven så som folk i Stockholm faktiskt söker.",
+  "xp3_t": "Text på två språk",
+  "xp3_d": "Tydlig och ärlig svenska och engelska, skriven för den som aldrig har stått på en matta, inte översatta menyer.",
+  "xp4_t": "Kunden sköter den",
+  "xp4_d": "Personalen uppdaterar erbjudanden, nyheter, priser och schema själva, i verktyg de redan förstår. Ingen utvecklare behövs i vardagen.",
+  "xp5_t": "Medlemmar, inte bara besökare",
+  "xp5_d": "Sajten fortsätter jobba efter anmälan: kalendrar, scheman och helgplaner som sparar receptionen frågor varje vecka.",
+  "xp6_t": "Integritet och säkerhet",
+  "xp6_d": "Integritetsinformation vid varje formulär, en samtyckesruta för statistik och en uppsättning som klubbens egen IT-kontakt har granskat före lansering.",
+  "res_note": "Sajten lanseras på mastersgym.se inom kort. När den är live mäter vi provpassförfrågningar och anmälningar mot den gamla sajten och publicerar siffrorna här."
  },
  "th": {
   "page_title": "Masters Gym case study",
   "hero_eyebrow": "Case study · Kickboxing &amp; Muay Thai club, Stockholm",
   "status": "Pre-launch",
-  "hero_desc": "A bilingual website for a Stockholm kickboxing club, where the club itself runs trial bookings, campaigns and the timetable.",
+  "hero_desc": "A new website for a Stockholm kickboxing club, built to turn visitors into trial bookings and members, in Swedish and English, and run by the club itself.",
   "hero_link": "View website preview",
   "hero_meta1_k": "Client",
   "hero_meta1_v": "Masters Gym Stockholm",
-  "hero_meta2_k": "Built with",
-  "hero_meta2_v": "Hand-coded site, Sanity CMS, Google Sheets",
+  "hero_meta2_k": "Our role",
+  "hero_meta2_v": "Strategy, design, copy, build and ongoing care",
   "hero_meta3_k": "Languages",
   "hero_meta3_v": "Swedish and English",
   "cms_label": "Inside the content system",
@@ -668,8 +853,8 @@ window.PAGE_I18N = {
   "tt4_d": "Members at the club were used to a printed weekly schedule, so the site makes one: one A4 page, white with the club's logo, ready to save to a phone or print for the wall. When the schedule changes, a new PDF is built and published on its own.",
   "tt5_t": "Holidays handled ahead of time",
   "tt5_d": "When a different schedule is coming up, like Christmas, a second button appears with the coming weeks: one page per week, with dates, special times and closed days marked. Once the period is over, the button goes away.",
-  "cta_title": "Want this for your club?",
-  "cta_desc": "A website your members use and your staff can run, without calling a developer.",
+  "cta_title": "Want a website that brings in customers?",
+  "cta_desc": "We plan, write, design and run websites that turn visitors into bookings, and that your staff can keep up to date themselves.",
   "cta_btn": "Discuss a project",
   "cms_title": "The club runs the site. <em>Not the other way around.</em>",
   "cms_intro": "Almost everything a visitor sees is edited by the gym itself in Sanity Studio: plain text fields, no code, no formatting rules to remember. The site does the design work: it turns what they type into paragraphs, merit lists, rotating banners and ready-to-send text messages.",
@@ -678,7 +863,66 @@ window.PAGE_I18N = {
   "cms_stat3": "from Publish to live on the site",
   "cms_tour_label": "Watch it work",
   "cms_note": "An illustration of the real editing flow, built from the club's actual content. Every behaviour shown is live on the site today.",
-  "alt_phone": "The Masters Gym homepage on a phone"
+  "alt_phone": "The Masters Gym homepage on a phone",
+  "val_label": "Before and after",
+  "val_title": "From a brochure <em>to a sales funnel.</em>",
+  "val_intro": "The old site told people the club existed. To try a class, you had to find the right page and write an email. The new site is built around one goal: getting a curious visitor onto the mat for a first class, and from there to a membership.",
+  "val_stat1": "places to book a trial, on 8 pages. Before: one email link on one page.",
+  "val_stat2": "pages built for a specific audience: parents, companies, PT clients and people choosing a coach.",
+  "val_stat3": "quick help on schedule, prices and current offers, outside opening hours too.",
+  "val_h_area": "",
+  "val_h_old": "Old site",
+  "val_h_new": "New site",
+  "v1_k": "Booking a trial",
+  "v1_o": "An email link on the trial page. No price, no times, no form.",
+  "v1_n": "Book a trial on every page. A four-field form that says the price, that gloves are on loan and that the club answers within 24 hours. On phones, offers open a ready-written text message.",
+  "v2_k": "Prices",
+  "v2_o": "No prices on the site. Visitors were sent to an external shop to find out.",
+  "v2_n": "Memberships and prices shown openly, with Become a member going straight to the club's sign-up.",
+  "v3_k": "Timetable",
+  "v3_o": "A photo of a poster.",
+  "v3_n": "A live timetable filtered by level, the next classes on the homepage, and calendars members can subscribe to.",
+  "v4_k": "Trust",
+  "v4_o": "Two unnamed quotes.",
+  "v4_n": "The club's 4.9 rating from 83 Google reviews, real reviews, coaches with their merits and recent news.",
+  "v5_k": "Languages",
+  "v5_o": "Swedish only.",
+  "v5_n": "Swedish and English on every page, so Stockholm's international residents and students can sign up too.",
+  "v6_k": "Audiences",
+  "v6_o": "One general path for everyone.",
+  "v6_n": "Own pages for kids and juniors, companies, personal training and the coaches, each with its own booking button and its own chance to show up in local search.",
+  "v7_k": "Campaigns",
+  "v7_o": "A seasonal banner, changed by hand.",
+  "v7_n": "The club publishes offers itself. They appear as a banner and a popup on every page, and each trial request records which offer it came from.",
+  "fn_label": "The visitor's path",
+  "fn_title": "From curious <em>to member.</em>",
+  "fn1_t": "Find the club",
+  "fn1_d": "Pages for each audience and each kind of training, so a parent searching for kids' kickboxing on Kungsholmen lands on a page written for them.",
+  "fn2_t": "Trust it",
+  "fn2_d": "Google rating, real reviews, coaches with names and merits, and a club that looks active: news, events and photos from the gym.",
+  "fn3_t": "Find the right class",
+  "fn3_d": "A class finder by level and goal, the next classes on the homepage and a timetable that hides what isn't for you.",
+  "fn4_t": "Book a first class",
+  "fn4_d": "One button, everywhere. A short form with no surprises, or a text message on the phone. The club gets the lead with the class and the campaign attached.",
+  "fn5_t": "Become a member",
+  "fn5_d": "Prices out in the open and one tap to the club's sign-up, on the page where the visitor already decided.",
+  "fn6_t": "Keep coming back",
+  "fn6_d": "Calendar subscriptions, a weekly PDF and holiday schedules ready in advance, so members always know when to train.",
+  "xp_label": "What it takes",
+  "xp_title": "The expertise <em>behind it.</em>",
+  "xp1_t": "Conversion first",
+  "xp1_d": "Every page is planned around one next step. We remove the friction between interest and a booked class: fewer clicks, clear prices, no dead ends.",
+  "xp2_t": "Local search",
+  "xp2_d": "A structure that gives each audience and each kind of training its own page, written the way people in Stockholm actually search.",
+  "xp3_t": "Copy in two languages",
+  "xp3_d": "Clear, honest Swedish and English written for people who have never stood on a mat, not translated menus.",
+  "xp4_t": "Run by the client",
+  "xp4_d": "Staff update offers, news, prices and the timetable themselves, in tools they already understand. No developer needed for daily work.",
+  "xp5_t": "Members, not just visitors",
+  "xp5_d": "The site keeps working after the sign-up: calendars, schedules and holiday plans that save the front desk questions every week.",
+  "xp6_t": "Privacy and security",
+  "xp6_d": "Privacy notices on every form, a consent banner for analytics and a setup reviewed by the club's own IT contact before launch.",
+  "res_note": "The site launches on mastersgym.se shortly. Once it is live, we will track trial requests and sign-ups against the old site and publish the numbers here."
  }
 };
 
