@@ -247,6 +247,28 @@
 
   .fw-grid.fw-grid-single { grid-template-columns: minmax(0, 400px); justify-content: center; }
   @media (max-width: 900px) { .fw-grid.fw-grid-single { grid-auto-flow: row; grid-template-columns: minmax(0, 340px); overflow: visible; } }
+  /* Work section: one live project plus unnamed upcoming ones (swap a .fw-tba card for a normal .fw-card when it goes public) */
+  .fw-grid.fw-grid-tba { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1180px; }
+  .fw-tba { cursor: default; }
+  .fw-tba .fw-shot { position: relative; background: #0f1012; }
+  .fw-tba-ghost { position: absolute; inset: 0; padding: 12% 10%; display: grid; grid-template-rows: 5% 34% 1fr; gap: 7%; filter: blur(11px); opacity: 0.5; }
+  .fw-tba-ghost i { display: block; border-radius: 8px; background: rgba(255,255,255,0.22); }
+  .fw-tba-ghost i:nth-child(2) { background: linear-gradient(120deg, var(--accent), rgba(255,77,28,0.15)); }
+  .fw-tba-ghost i:nth-child(3) { background: linear-gradient(90deg, rgba(255,255,255,0.2) 46%, transparent 46% 54%, rgba(255,255,255,0.12) 54%); }
+  .fw-tba-2 .fw-tba-ghost { grid-template-rows: 5% 1fr 20%; opacity: 0.32; }
+  .fw-tba-2 .fw-tba-ghost i:nth-child(2) { background: linear-gradient(200deg, rgba(255,255,255,0.4), rgba(255,255,255,0.06) 70%); }
+  .fw-tba-2 .fw-tba-ghost i:nth-child(3) { background: linear-gradient(90deg, var(--accent) 30%, transparent 30%); }
+  .fw-tba .fw-shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,0.16) 50%, transparent 62%); transform: translateX(-100%); }
+  .fw-tba-word { position: relative; z-index: 1; font-size: clamp(30px, 5vw, 60px); font-weight: 700; letter-spacing: 0.14em; margin-right: -0.14em; color: #fff; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fw-tba.is-visible .fw-shot::after { animation: fwTbaSweep 2.2s ease-in-out 0.6s 1 both; }
+    .fw-tba-2.is-visible .fw-shot::after { animation-delay: 1.3s; }
+  }
+  @keyframes fwTbaSweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  @media (max-width: 900px) {
+    .fw-grid.fw-grid-tba { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 340px; gap: 32px 16px; overflow: visible; }
+    .fw-grid-tba > .fw-card:first-child { grid-column: 1 / -1; }
+  }
   .fw-tour { display: grid; grid-template-columns: 1fr 340px; gap: 72px; align-items: center; max-width: 980px; margin: 110px auto 0; }
   .fw-tour h3 { color: #fff; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; margin: 14px 0 18px; }
   .fw-tour-text > p { color: rgba(255,255,255,0.62); font-size: 16px; line-height: 1.7; margin: 0; }
@@ -426,7 +448,7 @@
     </div>
   </div>
 
-  <div class="fw-grid fw-grid-single">
+  <div class="fw-grid fw-grid-tba">
     <div class="fw-card fw-float">
       <a class="fw-shot-link" href="masters-gym-case.html">
         <div class="fw-shot fw-shot-1">
@@ -448,6 +470,30 @@
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
             </a>
           </div>
+        </div>
+      </div>
+    </div>
+    <div class="fw-card fw-tba fw-tba-1 reveal">
+      <div class="fw-shot" aria-hidden="true">
+        <div class="fw-tba-ghost"><i></i><i></i><i></i></div>
+        <span class="fw-tba-word">TBA</span>
+      </div>
+      <div class="fw-meta">
+        <div>
+          <p class="fw-name" data-i18n="fw_tba1_name">Next project</p>
+          <p class="fw-cat" data-i18n="fw_tba1_text">To be announced. We’re not saying who yet.</p>
+        </div>
+      </div>
+    </div>
+    <div class="fw-card fw-tba fw-tba-2 reveal">
+      <div class="fw-shot" aria-hidden="true">
+        <div class="fw-tba-ghost"><i></i><i></i><i></i></div>
+        <span class="fw-tba-word">TBA</span>
+      </div>
+      <div class="fw-meta">
+        <div>
+          <p class="fw-name" data-i18n="fw_tba2_name">The one after that</p>
+          <p class="fw-cat" data-i18n="fw_tba2_text">To be announced. Worth the wait.</p>
         </div>
       </div>
     </div>
@@ -870,6 +916,10 @@
     "fw_preview_link": "Visit mastersgym.se",
     "fw_cat_mg": "Website built to turn visitors into members",
     "fw_case_link": "See the before and after",
+    "fw_tba1_name": "Next project",
+    "fw_tba1_text": "To be announced. We’re not saying who yet.",
+    "fw_tba2_name": "The one after that",
+    "fw_tba2_text": "To be announced. Worth the wait.",
     "ft_eyebrow": "See it in action",
     "ft_h": "The club runs the site. Not the other way around.",
     "ft_p": "Masters Gym edits their own website in plain text fields. No code, no developer, no formatting rules. The site handles the design.",
@@ -969,6 +1019,10 @@
     "fw_preview_link": "Besök mastersgym.se",
     "fw_cat_mg": "Hemsida byggd för att göra besökare till medlemmar",
     "fw_case_link": "Se före och efter",
+    "fw_tba1_name": "Nästa projekt",
+    "fw_tba1_text": "Presenteras snart. Vi säger inte vem än.",
+    "fw_tba2_name": "Och det därefter",
+    "fw_tba2_text": "Presenteras senare. Värt att vänta på.",
     "ft_eyebrow": "Se hur det funkar",
     "ft_h": "Klubben styr sajten. Inte tvärtom.",
     "ft_p": "Masters Gym redigerar sin egen hemsida i vanliga textfält. Ingen kod, ingen utvecklare, inga formateringsregler. Sajten sköter designen.",
@@ -1066,6 +1120,10 @@
     "fw_cat_ecom": "อีคอมเมิร์ซ",
     "fw_cat_mg": "เว็บไซต์ + ระบบจัดการเนื้อหาที่ลูกค้าดูแลเอง",
     "fw_case_link": "ดูวิธีการทำงาน",
+    "fw_tba1_name": "โปรเจกต์ถัดไป",
+    "fw_tba1_text": "เร็วๆ นี้ ยังไม่บอกว่าใคร",
+    "fw_tba2_name": "และโปรเจกต์ต่อจากนั้น",
+    "fw_tba2_text": "รอประกาศ คุ้มค่าที่จะรอ",
     "ft_eyebrow": "ดูการทำงานจริง",
     "ft_h": "ยิมเป็นผู้ดูแลเว็บไซต์เอง ไม่ใช่ในทางกลับกัน",
     "ft_p": "Masters Gym แก้ไขเว็บไซต์ของตัวเองผ่านช่องข้อความธรรมดา ไม่ต้องเขียนโค้ด ไม่ต้องพึ่งนักพัฒนา เว็บไซต์จัดการเรื่องดีไซน์ให้เอง",
