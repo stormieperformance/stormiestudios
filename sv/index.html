@@ -223,27 +223,23 @@
 
   .fw-grid.fw-grid-single { grid-template-columns: minmax(0, 400px); justify-content: center; }
   @media (max-width: 900px) { .fw-grid.fw-grid-single { grid-auto-flow: row; grid-template-columns: minmax(0, 340px); overflow: visible; } }
-  /* Work section: one live project plus unnamed upcoming ones (swap a .fw-tba card for a normal .fw-card when it goes public) */
-  .fw-grid.fw-grid-tba { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1180px; }
-  .fw-tba { cursor: default; }
-  .fw-tba .fw-shot { position: relative; background: #0f1012; }
-  .fw-tba-ghost { position: absolute; inset: 0; padding: 12% 10%; display: grid; grid-template-rows: 5% 34% 1fr; gap: 7%; filter: blur(11px); opacity: 0.5; }
-  .fw-tba-ghost i { display: block; border-radius: 8px; background: rgba(255,255,255,0.22); }
-  .fw-tba-ghost i:nth-child(2) { background: linear-gradient(120deg, var(--accent), rgba(255,77,28,0.15)); }
-  .fw-tba-ghost i:nth-child(3) { background: linear-gradient(90deg, rgba(255,255,255,0.2) 46%, transparent 46% 54%, rgba(255,255,255,0.12) 54%); }
-  .fw-tba-2 .fw-tba-ghost { grid-template-rows: 5% 1fr 20%; opacity: 0.32; }
-  .fw-tba-2 .fw-tba-ghost i:nth-child(2) { background: linear-gradient(200deg, rgba(255,255,255,0.4), rgba(255,255,255,0.06) 70%); }
-  .fw-tba-2 .fw-tba-ghost i:nth-child(3) { background: linear-gradient(90deg, var(--accent) 30%, transparent 30%); }
-  .fw-tba .fw-shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,0.16) 50%, transparent 62%); transform: translateX(-100%); }
-  .fw-tba-word { position: relative; z-index: 1; font-size: clamp(30px, 5vw, 60px); font-weight: 700; letter-spacing: 0.14em; margin-right: -0.14em; color: #fff; }
-  @media (prefers-reduced-motion: no-preference) {
-    .fw-tba.is-visible .fw-shot::after { animation: fwTbaSweep 2.2s ease-in-out 0.6s 1 both; }
-    .fw-tba-2.is-visible .fw-shot::after { animation-delay: 1.3s; }
-  }
-  @keyframes fwTbaSweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  /* Work section: featured project with a typographic index; unnamed upcoming projects fade into the dark (li.fw-next) */
+  .fw-feature { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 80px; align-items: center; max-width: 1180px; margin: 0 auto; perspective: 1400px; }
+  .fw-feature .fw-shot-link:hover .fw-shot img { transform: scale(1.04); }
+  .fw-shot-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
+  .fw-index { list-style: none; margin: 0; padding: 0; }
+  .fw-index li { padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.14); }
+  .fw-index li:first-child { border-top: 0; padding-top: 0; }
+  .fw-index .fw-name { font-size: clamp(38px, 5.4vw, 72px); font-weight: 600; line-height: 1.02; letter-spacing: -0.035em; }
+  .fw-index .fw-cat { font-size: 16px; color: rgba(255,255,255,0.62); margin-top: 14px; }
+  .fw-index .fw-status-row { margin-top: 20px; }
+  .fw-index .fw-next { border-top-color: rgba(255,255,255,0.1); }
+  .fw-index .fw-next .fw-name { color: rgba(255,255,255,0.36); }
+  .fw-index .fw-next + .fw-next { border-top-color: rgba(255,255,255,0.06); padding-bottom: 0; }
+  .fw-index .fw-next + .fw-next .fw-name { color: rgba(255,255,255,0.15); }
   @media (max-width: 900px) {
-    .fw-grid.fw-grid-tba { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 340px; gap: 32px 16px; overflow: visible; }
-    .fw-grid-tba > .fw-card:first-child { grid-column: 1 / -1; }
+    .fw-feature { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 440px; }
+    .fw-index li { padding: 22px 0; }
   }
   .fw-tour { display: grid; grid-template-columns: 1fr 340px; gap: 72px; align-items: center; max-width: 980px; margin: 110px auto 0; }
   .fw-tour h3 { color: #fff; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; margin: 14px 0 18px; }
@@ -424,45 +420,32 @@
     </div>
   </div>
 
-  <div class="fw-grid fw-grid-tba">
-    <div class="fw-card fw-float">
-      <a class="fw-shot-link" href="/masters-gym-case.html">
-        <div class="fw-shot fw-shot-1">
-          <img src="/shot-masters-gym.jpg?v=20261127b" alt="Masters Gym website" loading="lazy">
+  <div class="fw-feature">
+    <a class="fw-shot-link fw-float" href="/masters-gym-case.html">
+      <div class="fw-shot fw-shot-1">
+        <img src="/shot-masters-gym.jpg?v=20261127b" alt="Masters Gym website" loading="lazy">
+      </div>
+    </a>
+    <ul class="fw-index">
+      <li>
+        <p class="fw-name">Masters Gym</p>
+        <p class="fw-cat" data-i18n="fw_cat_mg">Hemsida byggd för att göra besökare till medlemmar</p>
+        <div class="fw-status-row">
+          <span class="fw-badge"><span class="fw-badge-dot" aria-hidden="true"></span><span data-i18n="fw_status_prelaunch">Live</span></span>
+          <a class="fw-preview-link" href="/masters-gym-case.html#value">
+            <span data-i18n="fw_case_link">Se före och efter</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a class="fw-preview-link" href="https://mastersgym.se/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="fw_preview_link">Besök mastersgym.se</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
         </div>
-      </a>
-      <div class="fw-meta">
-        <div>
-          <p class="fw-name">Masters Gym</p>
-          <p class="fw-cat" data-i18n="fw_cat_mg">Hemsida byggd för att göra besökare till medlemmar</p>
-          <div class="fw-status-row">
-            <span class="fw-badge"><span class="fw-badge-dot" aria-hidden="true"></span><span data-i18n="fw_status_prelaunch">Live</span></span>
-            <a class="fw-preview-link" href="/masters-gym-case.html#value">
-              <span data-i18n="fw_case_link">Se före och efter</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-            <a class="fw-preview-link" href="https://mastersgym.se/" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="fw_preview_link">Besök mastersgym.se</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="fw-card fw-tba fw-tba-1 reveal">
-      <div class="fw-shot">
-        <div class="fw-tba-ghost" aria-hidden="true"><i></i><i></i><i></i></div>
-        <span class="fw-tba-word">TBA</span>
-      </div>
-    </div>
-    <div class="fw-card fw-tba fw-tba-2 reveal">
-      <div class="fw-shot">
-        <div class="fw-tba-ghost" aria-hidden="true"><i></i><i></i><i></i></div>
-        <span class="fw-tba-word">TBA</span>
-      </div>
-    </div>
+      </li>
+      <li class="fw-next"><p class="fw-name">TBA</p></li>
+      <li class="fw-next"><p class="fw-name">TBA</p></li>
+    </ul>
   </div>
-
 
   <div class="fw-tour reveal">
     <div class="fw-tour-text">
