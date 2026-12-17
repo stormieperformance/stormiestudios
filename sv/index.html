@@ -237,6 +237,11 @@
   .fw-index .fw-next .fw-name { color: rgba(255,255,255,0.36); }
   .fw-index .fw-next + .fw-next { border-top-color: rgba(255,255,255,0.06); padding-bottom: 0; }
   .fw-index .fw-next + .fw-next .fw-name { color: rgba(255,255,255,0.15); }
+  .fw-next .fw-name { white-space: nowrap; overflow: hidden; transition: color 0.5s ease; }
+  .fw-index .fw-next.is-teasing .fw-name { color: var(--accent); transition-duration: 0.1s; }
+  .fw-feature .fw-shot img { transition: transform 0.4s ease, filter 0.7s ease; }
+  .fw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (hover: hover) { .fw-feature:has(.fw-next:hover) .fw-shot img { filter: brightness(0.14) grayscale(1); } }
   @media (max-width: 900px) {
     .fw-feature { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 440px; }
     .fw-index li { padding: 22px 0; }
@@ -442,10 +447,38 @@
           </a>
         </div>
       </li>
-      <li class="fw-next"><p class="fw-name">TBA</p></li>
-      <li class="fw-next"><p class="fw-name">TBA</p></li>
+      <li class="fw-next"><p class="fw-name"><span class="fw-sr">TBA</span><span aria-hidden="true">TBA</span></p></li>
+      <li class="fw-next"><p class="fw-name"><span class="fw-sr">TBA</span><span aria-hidden="true">TBA</span></p></li>
     </ul>
   </div>
+
+  <script>
+  // Teaser: letters race as if a name is about to appear, then lock on "TBA". Random consonants only, so nothing leaks.
+  (function () {
+    var rows = document.querySelectorAll('.fw-next');
+    if (!rows.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var G = 'BCDFGHKLMNPRSTVXZ', END = 'TBA';
+    function run(li) {
+      if (li.classList.contains('is-teasing')) return;
+      var el = li.querySelector('[aria-hidden]'), t = 0, n = 8 + Math.floor(Math.random() * 4);
+      li.classList.add('is-teasing');
+      var id = setInterval(function () {
+        t++;
+        var len = t < 18 ? Math.min(n, 2 + t) : Math.max(3, n - (t - 18)), lock = Math.max(0, Math.floor((t - 28) / 4)), s = '';
+        for (var i = 0; i < len; i++) s += i < lock ? END[i] : G[Math.floor(Math.random() * G.length)];
+        if (lock >= 3) { s = END; clearInterval(id); li.classList.remove('is-teasing'); }
+        el.textContent = s;
+      }, 60);
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) setTimeout(run, e.target === rows[0] ? 350 : 1500, e.target); });
+    }, { threshold: 1 });
+    rows.forEach(function (li) {
+      io.observe(li);
+      li.addEventListener('pointerenter', function () { run(li); });
+    });
+  })();
+  </script>
 
   <div class="fw-tour reveal">
     <div class="fw-tour-text">
