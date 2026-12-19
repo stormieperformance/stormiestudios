@@ -11,9 +11,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://stormiestudios.com/"
 PAGES = {  # file -> (sv title, sv meta description)
     "index.html": ("Stormie Studios | Skräddarsydda hemsidor, byggda för att prestera och professionellt förvaltade",
-        "Skräddarsydda hemsidor för etablerade företag. Webbdesign, utveckling och löpande support, professionellt förvaltat. Baserad i Stockholm."),
+        "Stormie Studios är en webbyrå i Stockholm grundad av webbutvecklaren Storm Kolmodin. Skräddarsydda hemsidor för etablerade företag: webbdesign, utveckling och löpande support."),
     "about.html": ("Om oss | Stormie Studios",
-        "Stormie Studios designar, bygger och förvaltar skräddarsydda hemsidor för etablerade företag, med direktkontakt från första samtalet till lansering och vidare."),
+        "Stormie Studios grundades av Storm Kolmodin, webbutvecklare i Stockholm. Skräddarsydda hemsidor för etablerade företag, med direktkontakt från första samtalet till lansering och vidare."),
     "what-you-get.html": ("Vad ni får | Stormie Studios",
         "En skräddarsydd hemsida som ni enkelt uppdaterar själva, med hosting, säkerhet, backup och underhåll för en fast månadsavgift. Er domän och ert innehåll är era."),
     "who-i-work-with.html": ("Tjänster | Stormie Studios",
@@ -116,7 +116,16 @@ def main():
         ent = {"@type": page_type, "@id": sv_url(f) + "#page", "url": sv_url(f), "name": title,
                "description": desc, "inLanguage": "sv", "isPartOf": {"@id": BASE + "#website"}}
         ent["about"] = {"@id": BASE + "#studio"}
-        ld = json.dumps({"@context": "https://schema.org", "@graph": [ent]}, ensure_ascii=False, indent=1)
+        graph = [ent]
+        # keep the Person record (Storm Kolmodin) from the English page, so Google ties the name to the studio
+        m_ld = re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>', s)
+        if m_ld:
+            en_graph = json.loads(m_ld.group(1)).get("@graph", [])
+            person = [x for x in en_graph if x.get("@type") == "Person"]
+            if person:
+                ent["author"] = {"@id": person[0]["@id"]}
+                graph += person
+        ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
         sv = re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>',
                     lambda m: '<script type="application/ld+json">\n' + ld + '\n</script>', sv, 1)
         sv = fix_paths(sv)
