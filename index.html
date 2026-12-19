@@ -264,6 +264,10 @@
   .fw-next .fw-name { white-space: nowrap; overflow: hidden; transition: color 0.5s ease; }
   .fw-index .fw-next.is-teasing .fw-name { color: var(--accent); transition-duration: 0.1s; }
   .fw-feature .fw-shot img { transition: transform 0.4s ease, filter 0.7s ease; }
+  .fw-yours a { display: block; text-decoration: none; color: inherit; }
+  .fw-index .fw-yours .fw-name { color: rgba(255,255,255,0.4); }
+  .fw-yours a:hover .fw-name, .fw-yours a:focus-visible .fw-name { color: #fff; }
+  .fw-yours a:hover .fw-cat { color: var(--accent); }
   .fw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   @media (hover: hover) { .fw-feature:has(.fw-next:hover) .fw-shot img { filter: brightness(0.14) grayscale(1); } }
   @media (max-width: 900px) {
@@ -497,38 +501,10 @@
           </a>
         </div>
       </li>
-      <li class="fw-next"><p class="fw-name"><span class="fw-sr">TBA</span><span aria-hidden="true">TBA</span></p></li>
-      <li class="fw-next"><p class="fw-name"><span class="fw-sr">TBA</span><span aria-hidden="true">TBA</span></p></li>
+      <li class="fw-next fw-yours"><a href="#draft"><p class="fw-name" data-i18n="fw_yours">Your business?</p><p class="fw-cat"><span data-i18n="fw_yours_cta">Get a free first draft of your new homepage</span> &rarr;</p></a></li>
     </ul>
   </div>
 
-  <script>
-  // Teaser: letters race as if a name is about to appear, then lock on "TBA". Random consonants only, so nothing leaks.
-  (function () {
-    var rows = document.querySelectorAll('.fw-next');
-    if (!rows.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var G = 'BCDFGHKLMNPRSTVXZ', END = 'TBA';
-    function run(li) {
-      if (li.classList.contains('is-teasing')) return;
-      var el = li.querySelector('[aria-hidden]'), t = 0, n = 8 + Math.floor(Math.random() * 4);
-      li.classList.add('is-teasing');
-      var id = setInterval(function () {
-        t++;
-        var len = t < 18 ? Math.min(n, 2 + t) : Math.max(3, n - (t - 18)), lock = Math.max(0, Math.floor((t - 28) / 4)), s = '';
-        for (var i = 0; i < len; i++) s += i < lock ? END[i] : G[Math.floor(Math.random() * G.length)];
-        if (lock >= 3) { s = END; clearInterval(id); li.classList.remove('is-teasing'); }
-        el.textContent = s;
-      }, 60);
-    }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) setTimeout(run, e.target === rows[0] ? 350 : 1500, e.target); });
-    }, { threshold: 1 });
-    rows.forEach(function (li) {
-      io.observe(li);
-      li.addEventListener('pointerenter', function () { run(li); });
-    });
-  })();
-  </script>
 
   <div class="fw-tour reveal">
     <div class="fw-tour-text">
@@ -622,7 +598,7 @@
     <div class="draft-copy reveal">
       <p class="eyebrow2 on-dark" data-i18n="fd_eyebrow"><span class="eyebrow2-slash">/</span> Free first draft <span class="eyebrow2-slash">/</span></p>
       <h2 data-i18n="fd_h2">See your new website before you decide.</h2>
-      <p class="draft-lead" data-i18n="fd_p">Tell us about your business and we design a first draft of your new homepage, with your name, your content and your colours. You get it as a private link. No cost and no commitment.</p>
+      <p class="draft-lead" data-i18n="fd_p">Tell us about your business and we design a first draft of your new homepage, with your name, your content and your colours. You get it as a private link. No cost and no commitment. Offered to selected businesses after a short review.</p>
       <ul class="draft-steps">
         <li><span class="draft-num">1</span><span data-i18n="fd_s1">Send a short request</span></li>
         <li><span class="draft-num">2</span><span data-i18n="fd_s2">Get a private link to your draft</span></li>
@@ -646,7 +622,7 @@
       </form>
       <div class="form-success" id="draftSuccess">
         <h3 data-i18n="fd_success_h">Request received.</h3>
-        <p data-i18n="fd_success_p">We reply within one business day to confirm, then get started on your draft.</p>
+        <p data-i18n="fd_success_p">We review your request and reply within one business day.</p>
       </div>
     </div>
   </div>
@@ -717,10 +693,10 @@
         <div class="field-block">
           <span class="field-label-text" data-i18n="f_budget_label">Budget</span>
           <div class="chip-group">
-            <button type="button" class="chip" data-i18n="chip_budget1">Under 10,000 SEK</button>
-            <button type="button" class="chip" data-i18n="chip_budget2">10,000-20,000 SEK</button>
-            <button type="button" class="chip" data-i18n="chip_budget3">20,000-40,000 SEK</button>
-            <button type="button" class="chip" data-i18n="chip_budget4">40,000+ SEK</button>
+            <button type="button" class="chip" data-i18n="chip_budget1">Under 20,000 SEK</button>
+            <button type="button" class="chip" data-i18n="chip_budget2">20,000-40,000 SEK</button>
+            <button type="button" class="chip" data-i18n="chip_budget3">40,000-80,000 SEK</button>
+            <button type="button" class="chip" data-i18n="chip_budget4">80,000+ SEK</button>
             <button type="button" class="chip" data-i18n="chip_notsure2">Not sure yet</button>
           </div>
         </div>
@@ -1031,6 +1007,8 @@
     "fw_preview_link": "Visit mastersgym.se",
     "fw_cat_mg": "Website built to turn visitors into members",
     "fw_case_link": "See the before and after",
+    "fw_yours": "Your business?",
+    "fw_yours_cta": "Get a free first draft of your new homepage",
     "ft_eyebrow": "See it in action",
     "ft_h": "The club runs the site. Not the other way around.",
     "ft_p": "Masters Gym edits their own website in plain text fields. No code, no developer, no formatting rules. The site handles the design.",
@@ -1089,10 +1067,10 @@
     "chip_ecom": "E-commerce / payments",
     "chip_notsure1": "Not sure yet",
     "f_budget_label": "Budget",
-    "chip_budget1": "Under 10,000 SEK",
-    "chip_budget2": "10,000-20,000 SEK",
-    "chip_budget3": "20,000-40,000 SEK",
-    "chip_budget4": "40,000+ SEK",
+    "chip_budget1": "Under 20,000 SEK",
+    "chip_budget2": "20,000-40,000 SEK",
+    "chip_budget3": "40,000-80,000 SEK",
+    "chip_budget4": "80,000+ SEK",
     "chip_notsure2": "Not sure yet",
     "f_launch_label": "Desired launch",
     "chip_asap": "As soon as possible",
@@ -1117,7 +1095,7 @@
     "hero_draft": "Or get a free first draft of your new homepage",
     "fd_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Free first draft <span class=\"eyebrow2-slash\">/</span>",
     "fd_h2": "See your new website before you decide.",
-    "fd_p": "Tell us about your business and we design a first draft of your new homepage, with your name, your content and your colours. You get it as a private link. No cost and no commitment.",
+    "fd_p": "Tell us about your business and we design a first draft of your new homepage, with your name, your content and your colours. You get it as a private link. No cost and no commitment. Offered to selected businesses after a short review.",
     "fd_s1": "Send a short request",
     "fd_s2": "Get a private link to your draft",
     "fd_s3": "Book a call if you like what you see",
@@ -1126,7 +1104,7 @@
     "fd_goal": "What should your new website do for you?",
     "fd_send": "Request my draft &rarr;",
     "fd_success_h": "Request received.",
-    "fd_success_p": "We reply within one business day to confirm, then get started on your draft.",
+    "fd_success_p": "We review your request and reply within one business day.",
     "f_error": "Something went wrong. Please email us at hello@stormiestudios.com."
   },
   "sv": {
@@ -1144,6 +1122,8 @@
     "fw_preview_link": "Besök mastersgym.se",
     "fw_cat_mg": "Hemsida byggd för att göra besökare till medlemmar",
     "fw_case_link": "Se före och efter",
+    "fw_yours": "Ert företag?",
+    "fw_yours_cta": "Få ett gratis första utkast av er nya startsida",
     "ft_eyebrow": "Se hur det funkar",
     "ft_h": "Klubben styr sajten. Inte tvärtom.",
     "ft_p": "Masters Gym redigerar sin egen hemsida i vanliga textfält. Ingen kod, ingen utvecklare, inga formateringsregler. Sajten sköter designen.",
@@ -1202,10 +1182,10 @@
     "chip_ecom": "E-handel / betalningar",
     "chip_notsure1": "Inte säker ännu",
     "f_budget_label": "Budget",
-    "chip_budget1": "Under 10 000 kr",
-    "chip_budget2": "10 000–20 000 kr",
-    "chip_budget3": "20 000–40 000 kr",
-    "chip_budget4": "40 000+ kr",
+    "chip_budget1": "Under 20 000 kr",
+    "chip_budget2": "20 000–40 000 kr",
+    "chip_budget3": "40 000–80 000 kr",
+    "chip_budget4": "80 000+ kr",
     "chip_notsure2": "Inte säker ännu",
     "f_launch_label": "Önskad lansering",
     "chip_asap": "Så snart som möjligt",
@@ -1230,7 +1210,7 @@
     "hero_draft": "Eller få ett gratis första utkast av er nya startsida",
     "fd_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Gratis första utkast <span class=\"eyebrow2-slash\">/</span>",
     "fd_h2": "Se er nya hemsida innan ni bestämmer er.",
-    "fd_p": "Berätta om ert företag så designar vi ett första utkast av er nya startsida, med ert namn, ert innehåll och era färger. Ni får det som en privat länk. Det kostar ingenting och ni binder er inte till något.",
+    "fd_p": "Berätta om ert företag så designar vi ett första utkast av er nya startsida, med ert namn, ert innehåll och era färger. Ni får det som en privat länk. Det kostar ingenting och ni binder er inte till något. Erbjuds utvalda företag efter en kort genomgång.",
     "fd_s1": "Skicka en kort förfrågan",
     "fd_s2": "Få en privat länk till ert utkast",
     "fd_s3": "Boka ett samtal om ni gillar det ni ser",
@@ -1239,7 +1219,7 @@
     "fd_goal": "Vad ska er nya hemsida göra för er?",
     "fd_send": "Beställ mitt utkast &rarr;",
     "fd_success_h": "Förfrågan mottagen.",
-    "fd_success_p": "Vi svarar inom en arbetsdag och sätter sedan igång med ert utkast.",
+    "fd_success_p": "Vi går igenom er förfrågan och svarar inom en arbetsdag.",
     "f_error": "Något gick fel. Mejla oss gärna på hello@stormiestudios.com."
   },
   "th": {
@@ -1255,6 +1235,8 @@
     "fw_cat_ecom": "อีคอมเมิร์ซ",
     "fw_cat_mg": "เว็บไซต์ + ระบบจัดการเนื้อหาที่ลูกค้าดูแลเอง",
     "fw_case_link": "ดูวิธีการทำงาน",
+    "fw_yours": "ธุรกิจของคุณ?",
+    "fw_yours_cta": "รับแบบร่างหน้าแรกเว็บไซต์ใหม่ของคุณฟรี",
     "ft_eyebrow": "ดูการทำงานจริง",
     "ft_h": "ยิมเป็นผู้ดูแลเว็บไซต์เอง ไม่ใช่ในทางกลับกัน",
     "ft_p": "Masters Gym แก้ไขเว็บไซต์ของตัวเองผ่านช่องข้อความธรรมดา ไม่ต้องเขียนโค้ด ไม่ต้องพึ่งนักพัฒนา เว็บไซต์จัดการเรื่องดีไซน์ให้เอง",
@@ -1315,10 +1297,10 @@
     "chip_ecom": "อีคอมเมิร์ซ / การชำระเงิน",
     "chip_notsure1": "ยังไม่แน่ใจ",
     "f_budget_label": "งบประมาณ",
-    "chip_budget1": "ต่ำกว่า 10,000 SEK",
-    "chip_budget2": "10,000–20,000 SEK",
-    "chip_budget3": "20,000–40,000 SEK",
-    "chip_budget4": "40,000+ SEK",
+    "chip_budget1": "ต่ำกว่า 20,000 SEK",
+    "chip_budget2": "20,000-40,000 SEK",
+    "chip_budget3": "40,000-80,000 SEK",
+    "chip_budget4": "80,000+ SEK",
     "chip_notsure2": "ยังไม่แน่ใจ",
     "f_launch_label": "กำหนดการเปิดตัว",
     "chip_asap": "เร็วที่สุดเท่าที่จะทำได้",
@@ -1343,7 +1325,7 @@
     "hero_draft": "หรือรับแบบร่างหน้าแรกเว็บไซต์ใหม่ของคุณฟรี",
     "fd_eyebrow": "<span class=\"eyebrow2-slash\">/</span> แบบร่างแรกฟรี <span class=\"eyebrow2-slash\">/</span>",
     "fd_h2": "ดูเว็บไซต์ใหม่ของคุณก่อนตัดสินใจ",
-    "fd_p": "เล่าเกี่ยวกับธุรกิจของคุณ แล้วเราจะออกแบบแบบร่างแรกของหน้าแรกเว็บไซต์ใหม่ พร้อมชื่อ เนื้อหา และสีของคุณ คุณจะได้รับเป็นลิงก์ส่วนตัว ไม่มีค่าใช้จ่ายและไม่มีข้อผูกมัด",
+    "fd_p": "เล่าเกี่ยวกับธุรกิจของคุณ แล้วเราจะออกแบบแบบร่างแรกของหน้าแรกเว็บไซต์ใหม่ พร้อมชื่อ เนื้อหา และสีของคุณ คุณจะได้รับเป็นลิงก์ส่วนตัว ไม่มีค่าใช้จ่ายและไม่มีข้อผูกมัด สำหรับธุรกิจที่ได้รับการคัดเลือกหลังการพิจารณาเบื้องต้น",
     "fd_s1": "ส่งคำขอสั้นๆ",
     "fd_s2": "รับลิงก์ส่วนตัวไปยังแบบร่างของคุณ",
     "fd_s3": "นัดคุยหากคุณชอบสิ่งที่เห็น",
@@ -1352,7 +1334,7 @@
     "fd_goal": "คุณอยากให้เว็บไซต์ใหม่ช่วยอะไรคุณ?",
     "fd_send": "ขอแบบร่างของฉัน &rarr;",
     "fd_success_h": "ได้รับคำขอแล้ว",
-    "fd_success_p": "เราจะตอบกลับภายในหนึ่งวันทำการเพื่อยืนยัน แล้วเริ่มทำแบบร่างของคุณ",
+    "fd_success_p": "เราจะพิจารณาคำขอของคุณและตอบกลับภายในหนึ่งวันทำการ",
     "f_error": "เกิดข้อผิดพลาด กรุณาอีเมลถึงเราที่ hello@stormiestudios.com"
   }
 };
