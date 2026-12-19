@@ -637,6 +637,7 @@
         </div>
         <div class="field"><label for="fdCompany" data-i18n="f_company">Company / organisation</label><input id="fdCompany" name="company" type="text" autocomplete="organization" required /></div>
         <div class="field"><label for="fdSite" data-i18n="fd_site">Current website (if you have one)</label><input id="fdSite" name="website" type="text" inputmode="url" placeholder="https://" /></div>
+        <div class="field"><label for="fdSocial" data-i18n="fd_social">Social media (if you use it)</label><input id="fdSocial" name="social" type="text" placeholder="Instagram, Facebook, TikTok..." /></div>
         <div class="field"><label for="fdGoal" data-i18n="fd_goal">What should your new website do for you?</label><textarea id="fdGoal" name="goal" required></textarea></div>
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn draft-send" type="submit" data-i18n="fd_send">Request my draft &rarr;</button>
@@ -988,7 +989,7 @@
     e.preventDefault();
     const v = id => (document.getElementById(id).value || '').trim();
     sendLead(draftForm, 'Draft request: ' + v('fdCompany'), {
-      name: v('fdName'), email: v('fdEmail'), replyto: v('fdEmail'), company: v('fdCompany'), website: v('fdSite') || '-', goal: v('fdGoal'),
+      name: v('fdName'), email: v('fdEmail'), replyto: v('fdEmail'), company: v('fdCompany'), website: v('fdSite') || '-', social: v('fdSocial') || '-', goal: v('fdGoal'),
       language: document.documentElement.lang || 'en'
     }, () => { draftForm.style.display = 'none'; document.getElementById('draftSuccess').style.display = 'block'; });
   });
@@ -1121,6 +1122,7 @@
     "fd_s2": "Get a private link to your draft",
     "fd_s3": "Book a call if you like what you see",
     "fd_site": "Current website (if you have one)",
+    "fd_social": "Social media (if you use it)",
     "fd_goal": "What should your new website do for you?",
     "fd_send": "Request my draft &rarr;",
     "fd_success_h": "Request received.",
@@ -1233,6 +1235,7 @@
     "fd_s2": "Få en privat länk till ert utkast",
     "fd_s3": "Boka ett samtal om ni gillar det ni ser",
     "fd_site": "Nuvarande hemsida (om ni har en)",
+    "fd_social": "Sociala medier (om ni använder det)",
     "fd_goal": "Vad ska er nya hemsida göra för er?",
     "fd_send": "Beställ mitt utkast &rarr;",
     "fd_success_h": "Förfrågan mottagen.",
@@ -1345,6 +1348,7 @@
     "fd_s2": "รับลิงก์ส่วนตัวไปยังแบบร่างของคุณ",
     "fd_s3": "นัดคุยหากคุณชอบสิ่งที่เห็น",
     "fd_site": "เว็บไซต์ปัจจุบัน (ถ้ามี)",
+    "fd_social": "โซเชียลมีเดีย (ถ้ามี)",
     "fd_goal": "คุณอยากให้เว็บไซต์ใหม่ช่วยอะไรคุณ?",
     "fd_send": "ขอแบบร่างของฉัน &rarr;",
     "fd_success_h": "ได้รับคำขอแล้ว",
