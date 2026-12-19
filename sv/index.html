@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Storm Kolmodin">
 <title>Stormie Studios | Skräddarsydda hemsidor, byggda för att prestera och professionellt förvaltade</title>
-<meta name="description" content="Stormie Studios är en webbyrå i Stockholm grundad av webbutvecklaren Storm Kolmodin. Skräddarsydda hemsidor för etablerade företag: webbdesign, utveckling och löpande support.">
+<meta name="description" content="Skräddarsydda hemsidor för etablerade företag. Webbdesign, utveckling och löpande support, professionellt förvaltat. Baserad i Stockholm.">
 <link rel="alternate" hreflang="en" href="https://stormiestudios.com/">
 <link rel="alternate" hreflang="sv" href="https://stormiestudios.com/sv/">
 <link rel="alternate" hreflang="x-default" href="https://stormiestudios.com/">
@@ -37,51 +37,7 @@
    },
    "about": {
     "@id": "https://stormiestudios.com/#studio"
-   },
-   "author": {
-    "@id": "https://stormiestudios.com/#storm-kolmodin"
    }
-  },
-  {
-   "@type": "Person",
-   "@id": "https://stormiestudios.com/#storm-kolmodin",
-   "name": "Storm Kolmodin",
-   "givenName": "Storm",
-   "familyName": "Kolmodin",
-   "jobTitle": "Founder, owner and web developer",
-   "description": "Storm Kolmodin is the founder, owner and web developer of Stormie Studios, a web studio in Stockholm, and the founder and game developer behind Stormie Games.",
-   "url": "https://stormiestudios.com/",
-   "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Stockholm",
-    "addressCountry": "SE"
-   },
-   "worksFor": [
-    {
-     "@id": "https://stormiestudios.com/#studio"
-    },
-    {
-     "@type": "Organization",
-     "@id": "https://stormie.app/#org",
-     "name": "Stormie Games",
-     "url": "https://stormie.app/"
-    }
-   ],
-   "hasOccupation": [
-    {
-     "@type": "Occupation",
-     "name": "Web developer"
-    },
-    {
-     "@type": "Occupation",
-     "name": "Game developer"
-    }
-   ],
-   "knowsAbout": [
-    "Web development",
-    "Web design",
-    "Game development"
-   ]
   }
  ]
 }
@@ -351,6 +307,31 @@
   .form-success h3 { font-size: 22px; margin-bottom: 10px; }
   .form-success p { font-size: 14px; color: var(--muted); max-width: 420px; margin: 0 auto; line-height: 1.6; }
 
+  /* ---- Free first draft ---- */
+  .hero2-draft { display: inline-block; margin-top: 18px; font-size: 13.5px; font-weight: 600; color: var(--muted); text-decoration: none; }
+  .hero2-draft:hover { color: var(--text); }
+  .draft { background: #0b0b0b; color: #fff; padding-top: 40px; padding-bottom: 110px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .draft-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .draft h2 { color: #fff; margin-bottom: 18px; }
+  .draft-lead { font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.68); max-width: 30em; margin-bottom: 28px; }
+  .draft-steps { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 14px; }
+  .draft-steps li { display: flex; align-items: center; gap: 14px; font-size: 15px; color: #fff; }
+  .draft-num { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+  .draft-limit { font-size: 13px; color: rgba(255,255,255,0.45); }
+  .draft-box { background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 28px; }
+  .draft-box form { display: flex; flex-direction: column; gap: 18px; }
+  .draft .field label { color: rgba(255,255,255,0.6); }
+  .draft .field input, .draft .field textarea { background: #0b0b0b; border-color: rgba(255,255,255,0.14); color: #fff; }
+  .draft .field input:focus, .draft .field textarea:focus { outline: none; border-color: var(--accent); }
+  .draft-send { align-self: flex-start; }
+  .draft .form-success h3 { color: #fff; }
+  .draft .form-success p { color: rgba(255,255,255,0.6); }
+  .form-error { display: none; font-size: 13px; color: #ff8a70; }
+  .form-error.show { display: block; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  button[aria-busy="true"] { opacity: .6; pointer-events: none; }
+  @media (max-width: 860px) { .draft-inner { grid-template-columns: 1fr; gap: 36px; } .draft { padding-bottom: 80px; } .draft-box { padding: 20px; } }
+
   @media (max-width: 768px) {
     .need-grid, .row2 { grid-template-columns: 1fr; }
   }
@@ -414,6 +395,7 @@
       <span class="cta-knob-label" data-i18n="hero_cta">Diskutera ett projekt</span>
     </a>
     </div>
+    <a class="hero2-draft" href="#draft"><span data-i18n="hero_draft">Eller få ett gratis första utkast av er nya startsida</span> &rarr;</a>
   </div>
 </section>
 
@@ -567,6 +549,41 @@
   <div class="care-shape" aria-hidden="true"></div>
 </section>
 
+<section id="draft" class="draft">
+  <div class="inner draft-inner">
+    <div class="draft-copy reveal">
+      <p class="eyebrow2 on-dark" data-i18n="fd_eyebrow"><span class="eyebrow2-slash">/</span> Gratis första utkast <span class="eyebrow2-slash">/</span></p>
+      <h2 data-i18n="fd_h2">Se er nya hemsida innan ni bestämmer er.</h2>
+      <p class="draft-lead" data-i18n="fd_p">Berätta om ert företag så designar vi ett första utkast av er nya startsida, med ert namn, ert innehåll och era färger. Ni får det som en privat länk. Det kostar ingenting och ni binder er inte till något.</p>
+      <ul class="draft-steps">
+        <li><span class="draft-num">1</span><span data-i18n="fd_s1">Skicka en kort förfrågan</span></li>
+        <li><span class="draft-num">2</span><span data-i18n="fd_s2">Få en privat länk till ert utkast</span></li>
+        <li><span class="draft-num">3</span><span data-i18n="fd_s3">Boka 15 minuter om ni gillar det ni ser</span></li>
+      </ul>
+      <p class="draft-limit" data-i18n="fd_limit">Vi gör fyra utkast i månaden.</p>
+    </div>
+    <div class="draft-box reveal">
+      <form id="draftForm" novalidate>
+        <div class="row2">
+          <div class="field"><label for="fdName" data-i18n="f_name">Namn</label><input id="fdName" name="name" type="text" autocomplete="name" required /></div>
+          <div class="field"><label for="fdEmail" data-i18n="f_email">E-post</label><input id="fdEmail" name="email" type="email" autocomplete="email" required /></div>
+        </div>
+        <div class="field"><label for="fdCompany" data-i18n="f_company">Företag / organisation</label><input id="fdCompany" name="company" type="text" autocomplete="organization" required /></div>
+        <div class="field"><label for="fdSite" data-i18n="fd_site">Nuvarande hemsida (om ni har en)</label><input id="fdSite" name="website" type="text" inputmode="url" placeholder="https://" /></div>
+        <div class="field"><label for="fdGoal" data-i18n="fd_goal">Vad ska er nya hemsida göra för er?</label><textarea id="fdGoal" name="goal" required></textarea></div>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn draft-send" type="submit" data-i18n="fd_send">Beställ mitt utkast &rarr;</button>
+        <p class="form-error" role="alert" data-i18n="f_error">Något gick fel. Mejla oss gärna på hello@stormiestudios.com.</p>
+        <p class="form-privacy-note"><a href="/privacy.html" data-i18n="f_privacy">Integritetspolicy</a></p>
+      </form>
+      <div class="form-success" id="draftSuccess">
+        <h3 data-i18n="fd_success_h">Förfrågan mottagen.</h3>
+        <p data-i18n="fd_success_p">Vi svarar inom en arbetsdag och sätter sedan igång med ert utkast.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <div class="inner">
     <div class="contact-box reveal" id="needPicker">
@@ -604,7 +621,7 @@
     <div class="need-response" id="needResponse" style="display:none">
       <button class="need-back" id="needBack" data-i18n="need_back">&larr; Tillbaka</button>
       <div class="need-answer" id="needAnswer"></div>
-      <form id="contactForm" onsubmit="event.preventDefault(); document.getElementById('needResponse').querySelector('form').style.display='none'; document.getElementById('formSuccess').style.display='block';">
+      <form id="contactForm" novalidate>
         <div class="row2">
           <div class="field"><label data-i18n="f_name">Namn</label><input type="text" required /></div>
           <div class="field"><label data-i18n="f_email">E-post</label><input type="email" required /></div>
@@ -656,7 +673,9 @@
             <option data-i18n="opt_sawsite">Sett en annan Stormie Studios-webbplats</option><option data-i18n="opt_outreach">Direktkontakt</option><option data-i18n="opt_other">Annat</option>
           </select>
         </div>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit" style="align-self: flex-start;" data-i18n="f_send">Skicka &rarr;</button>
+        <p class="form-error" role="alert" data-i18n="f_error">Något gick fel. Mejla oss gärna på hello@stormiestudios.com.</p>
         <p class="form-privacy-note"><a href="/privacy.html" data-i18n="f_privacy">Integritetspolicy</a></p>
       </form>
       <div class="form-success" id="formSuccess">
@@ -879,6 +898,54 @@
     });
   });
 
+  // ---------- Forms: send to hello@stormiestudios.com via Web3Forms ----------
+  const FORM_KEY = '6144f505-a281-4ca7-bde7-ec6ee1feaf7a'; /* Web3Forms public form key */
+  async function sendLead(form, subject, data, onDone) {
+    const btn = form.querySelector('button[type="submit"]'), err = form.querySelector('.form-error');
+    err && err.classList.remove('show');
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (form.querySelector('.hp') && form.querySelector('.hp').checked) return;
+    btn.setAttribute('aria-busy', 'true');
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.assign({ access_key: FORM_KEY, subject, from_name: 'stormiestudios.com', page: location.href }, data)) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.success === false) throw new Error(j.message || r.status);
+      onDone();
+    } catch (e) {
+      err && err.classList.add('show');
+    } finally { btn.removeAttribute('aria-busy'); }
+  }
+  const draftForm = document.getElementById('draftForm');
+  if (draftForm) draftForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => (document.getElementById(id).value || '').trim();
+    sendLead(draftForm, 'Draft request: ' + v('fdCompany'), {
+      name: v('fdName'), email: v('fdEmail'), replyto: v('fdEmail'), company: v('fdCompany'), website: v('fdSite') || '-', goal: v('fdGoal'),
+      language: document.documentElement.lang || 'en'
+    }, () => { draftForm.style.display = 'none'; document.getElementById('draftSuccess').style.display = 'block'; });
+  });
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) contactForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = {};
+    contactForm.querySelectorAll('.field').forEach(f => {
+      const lab = f.querySelector('label'), inp = f.querySelector('input:not([type=checkbox]), textarea, select');
+      if (lab && inp) data[lab.textContent.trim()] = (inp.value || '').trim() || '-';
+    });
+    const nw = contactForm.querySelector('.no-website-toggle input'); if (nw && nw.checked) data['No current website'] = 'yes';
+    contactForm.querySelectorAll('.field-block').forEach(b => {
+      const t = b.querySelector('.field-label-text').textContent.trim();
+      const picked = [...b.querySelectorAll('.chip[aria-pressed="true"]')].map(c => c.textContent.trim());
+      data[t] = picked.join(', ') || '-';
+    });
+    const need = document.querySelector('.need-btn.is-selected'); if (need) data['Need'] = need.textContent.trim();
+    const em = contactForm.querySelector('input[type=email]'); if (em) { data.email = em.value.trim(); data.replyto = em.value.trim(); }
+    const nm = contactForm.querySelector('.field input[type=text]'); if (nm) data.name = nm.value.trim();
+    sendLead(contactForm, 'Project enquiry: ' + (contactForm.querySelectorAll('.field input[type=text]')[1]?.value || ''), data,
+      () => { contactForm.style.display = 'none'; document.getElementById('formSuccess').style.display = 'block'; });
+  });
+
   // ---------- Page-specific translations (merged with shared nav/footer strings in nav.js) ----------
   window.PAGE_I18N = {
   "en": {
@@ -978,7 +1045,21 @@
     "f_success_p": "We'll review your project details and get back to you within one business day. If it looks like a good fit, you'll get a link to book a call.",
     "faq_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Questions <span class=\"eyebrow2-slash\">/</span>",
     "faq_h2": "Frequently asked questions",
-    "hero_work": "View our work"
+    "hero_work": "View our work",
+    "hero_draft": "Or get a free first draft of your new homepage",
+    "fd_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Free first draft <span class=\"eyebrow2-slash\">/</span>",
+    "fd_h2": "See your new website before you decide.",
+    "fd_p": "Tell us about your business and we design a first draft of your new homepage, with your name, your content and your colours. You get it as a private link. No cost and no commitment.",
+    "fd_s1": "Send a short request",
+    "fd_s2": "Get a private link to your draft",
+    "fd_s3": "Book 15 minutes if you like what you see",
+    "fd_limit": "We make four drafts a month.",
+    "fd_site": "Current website (if you have one)",
+    "fd_goal": "What should your new website do for you?",
+    "fd_send": "Request my draft &rarr;",
+    "fd_success_h": "Request received.",
+    "fd_success_p": "We reply within one business day to confirm, then get started on your draft.",
+    "f_error": "Something went wrong. Please email us at hello@stormiestudios.com."
   },
   "sv": {
     "hero_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Webbstudio för etablerade företag <span class=\"eyebrow2-slash\">/</span>",
@@ -1077,7 +1158,21 @@
     "f_success_p": "Vi går igenom era uppgifter och återkommer inom en arbetsdag. Om det verkar passa får ni en länk för att boka ett samtal.",
     "faq_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Frågor <span class=\"eyebrow2-slash\">/</span>",
     "faq_h2": "Vanliga frågor",
-    "hero_work": "Se vårt arbete"
+    "hero_work": "Se vårt arbete",
+    "hero_draft": "Eller få ett gratis första utkast av er nya startsida",
+    "fd_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Gratis första utkast <span class=\"eyebrow2-slash\">/</span>",
+    "fd_h2": "Se er nya hemsida innan ni bestämmer er.",
+    "fd_p": "Berätta om ert företag så designar vi ett första utkast av er nya startsida, med ert namn, ert innehåll och era färger. Ni får det som en privat länk. Det kostar ingenting och ni binder er inte till något.",
+    "fd_s1": "Skicka en kort förfrågan",
+    "fd_s2": "Få en privat länk till ert utkast",
+    "fd_s3": "Boka 15 minuter om ni gillar det ni ser",
+    "fd_limit": "Vi gör fyra utkast i månaden.",
+    "fd_site": "Nuvarande hemsida (om ni har en)",
+    "fd_goal": "Vad ska er nya hemsida göra för er?",
+    "fd_send": "Beställ mitt utkast &rarr;",
+    "fd_success_h": "Förfrågan mottagen.",
+    "fd_success_p": "Vi svarar inom en arbetsdag och sätter sedan igång med ert utkast.",
+    "f_error": "Något gick fel. Mejla oss gärna på hello@stormiestudios.com."
   },
   "th": {
     "hero_eyebrow": "<span class=\"eyebrow2-slash\">/</span> เว็บสตูดิโอสำหรับธุรกิจที่ก่อตั้งแล้ว <span class=\"eyebrow2-slash\">/</span>",
@@ -1176,7 +1271,21 @@
     "f_success_p": "เราจะตรวจสอบรายละเอียดโปรเจกต์และติดต่อกลับภายในหนึ่งวันทำการ หากเหมาะสม คุณจะได้รับลิงก์สำหรับนัดเวลาคุย",
     "faq_eyebrow": "<span class=\"eyebrow2-slash\">/</span> คำถาม <span class=\"eyebrow2-slash\">/</span>",
     "faq_h2": "คำถามที่พบบ่อย",
-    "hero_work": "ดูผลงานของเรา"
+    "hero_work": "ดูผลงานของเรา",
+    "hero_draft": "หรือรับแบบร่างหน้าแรกเว็บไซต์ใหม่ของคุณฟรี",
+    "fd_eyebrow": "<span class=\"eyebrow2-slash\">/</span> แบบร่างแรกฟรี <span class=\"eyebrow2-slash\">/</span>",
+    "fd_h2": "ดูเว็บไซต์ใหม่ของคุณก่อนตัดสินใจ",
+    "fd_p": "เล่าเกี่ยวกับธุรกิจของคุณ แล้วเราจะออกแบบแบบร่างแรกของหน้าแรกเว็บไซต์ใหม่ พร้อมชื่อ เนื้อหา และสีของคุณ คุณจะได้รับเป็นลิงก์ส่วนตัว ไม่มีค่าใช้จ่ายและไม่มีข้อผูกมัด",
+    "fd_s1": "ส่งคำขอสั้นๆ",
+    "fd_s2": "รับลิงก์ส่วนตัวไปยังแบบร่างของคุณ",
+    "fd_s3": "นัดคุย 15 นาทีหากคุณชอบสิ่งที่เห็น",
+    "fd_limit": "เราทำแบบร่างเดือนละสี่ชิ้น",
+    "fd_site": "เว็บไซต์ปัจจุบัน (ถ้ามี)",
+    "fd_goal": "คุณอยากให้เว็บไซต์ใหม่ช่วยอะไรคุณ?",
+    "fd_send": "ขอแบบร่างของฉัน &rarr;",
+    "fd_success_h": "ได้รับคำขอแล้ว",
+    "fd_success_p": "เราจะตอบกลับภายในหนึ่งวันทำการเพื่อยืนยัน แล้วเริ่มทำแบบร่างของคุณ",
+    "f_error": "เกิดข้อผิดพลาด กรุณาอีเมลถึงเราที่ hello@stormiestudios.com"
   }
 };
 
