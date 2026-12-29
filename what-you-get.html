@@ -40,65 +40,63 @@
 }
 </script>
 <link rel="stylesheet" href="styles.css?v=20261229c">
+<link rel="stylesheet" href="pages.css?v=4">
 <style>
-  .eyebrow2 { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
-  .eyebrow2.on-dark { color: rgba(255,255,255,0.55); }
-  .eyebrow2-slash { color: var(--accent); }
+  .tut { background: #0b0b0b; color: #fff; clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); padding-top: calc(var(--slant) + 20px) !important; padding-bottom: calc(var(--slant) + clamp(28px, 4vw, 60px)) !important; }
+  .tut-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .tut-tabs button { position: relative; padding: 20px 0 0; border: 0; background: none; color: rgba(255,255,255,0.6); font: inherit; font-size: clamp(17px, 2.2vw, 32px); line-height: 1.15; font-weight: 700; font-stretch: 112%; letter-spacing: -0.025em; text-align: left; cursor: pointer; transition: color 0.2s; }
+  .tut-tabs button::before, .tut-tabs i { content: ''; position: absolute; left: 0; top: 0; height: 5px; width: 100%; border-radius: 9px; background: #3a3a3e; } .tut-tabs i { background: var(--accent); transform: scaleX(0); transform-origin: 0 0; }
+  .tut-tabs button:hover, .tut-tabs button[aria-pressed="true"] { color: #fff; } .tut-tabs button[aria-pressed="true"] i { transform: scaleX(var(--p, 1)); }
+  .tut-stage { position: relative; display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .ed { padding: clamp(22px, 2.6vw, 38px); border-radius: 18px; background: #fff; color: #111; }
+  .ed-h { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.12; font-weight: 720; letter-spacing: -0.025em; margin-bottom: 24px !important; }
+  .ed-f { display: none; min-height: 118px; } .ed[data-l="price"] [data-for="price"], .ed[data-l="photo"] [data-for="photo"], .ed[data-l="news"] [data-for="news"] { display: block; }
+  .ed-f label, .ed-f > p { display: block; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .ed input { width: 100%; height: 60px; padding: 0 18px; border: 2px solid #111; border-radius: 10px; background: #fff; color: #111; font: inherit; font-size: 22px; font-weight: 600; } .ed input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .ed-in { position: relative; } .ed-in span { position: absolute; right: 18px; top: 17px; font-size: 20px; color: #57575c; }
+  .ed-ph { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .ed-ph button { padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #000; cursor: pointer; transition: box-shadow 0.2s, scale 0.2s; } .ed-ph img { display: block; width: 100%; height: auto; } .ed-ph button[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--accent); } .ed-ph button:active { scale: 0.96; }
+  .ed-pub { display: flex; align-items: center; gap: 14px; margin-top: 20px; padding: 16px 28px 16px 22px; border: 0; border-radius: 99px; background: var(--accent); color: #0b0b0b; font: inherit; font-size: 18px; font-weight: 720; cursor: pointer; transition: scale 0.25s cubic-bezier(0.3, 1.45, 0.4, 1), background 0.2s; } .ed-pub svg { width: 11px; height: 25px; fill: #0b0b0b; } .ed-pub:hover { background: #ff6a40; } .ed-pub:active, .ed-pub.hit { scale: 0.92; } .pg .ed-pub:focus-visible { border-radius: 99px; }
+  .cafe { container-type: inline-size; background: #fbf6ee; color: #1b120c; aspect-ratio: 1.36; overflow: hidden; display: flex; flex-direction: column; }
+  .cafe p, .cafe li { margin: 0; }
+  .cafe-news { flex: none; display: grid; grid-template-rows: 0fr; background: #ffb224; font-size: 2.7cqw; font-weight: 700; } .cafe-news > div { overflow: hidden; } .cafe-news p { padding: 2.1cqw 4cqw; } .cafe-news.on { grid-template-rows: 1fr; }
+  .cafe-hero { position: relative; flex: none; height: 47cqw; overflow: hidden; --x: 130; --bw: 20cqw; --l: calc(var(--x) * 1cqw - var(--bw) / 2); }
+  .cafe-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .cafe-hero .p2 { clip-path: polygon(-20% 0, calc(var(--l) + var(--bw)) 0, calc(var(--l) + var(--bw) * 0.36) 52.8%, calc(var(--l) + var(--bw) * 0.5) 53.5%, var(--l) 100%, -20% 100%); }
+  .cafe-hero::after { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(12,8,6,0.78)); } .cafe-hero b { z-index: 1; }
+  .cafe-hero.is1 { --x: -30; }
+  .cafe-hero b { position: absolute; left: 4cqw; bottom: 2.6cqw; font-size: 7.6cqw; line-height: 0.95; font-weight: 800; font-stretch: 66%; letter-spacing: -0.01em; word-spacing: 0.12em; text-transform: uppercase; color: #fff; text-shadow: 0 0.2cqw 2.4cqw rgba(0,0,0,0.6); }
+  .cafe-menu { list-style: none; padding: 2cqw 4cqw; } .cafe-menu li { display: flex; justify-content: space-between; padding: 1.55cqw 0; border-bottom: 1px solid rgba(27,18,12,0.2); font-size: 3.1cqw; line-height: 1.25; font-weight: 600; } .cafe-menu li:last-child { border: 0; }
+  .cafe-menu em { font-style: normal; padding: 0 1.4cqw; border-radius: 1cqw; }
+  .cur { position: absolute; left: 0; top: 0; z-index: 5; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(255,77,28,0.28); box-shadow: 0 0 0 3px var(--accent); opacity: 0; pointer-events: none; transition: transform 0.75s cubic-bezier(0.5, 0, 0.15, 1), opacity 0.3s; }
+  .tut-note { margin-top: 20px !important; font-size: 15px; color: rgba(255,255,255,0.7); }
 
-  /* ---- Hero (white, ends in diagonal into black) ---- */
-  .wyg-hero { position: relative; overflow: hidden; padding: 100px 48px 130px; border-bottom: none; }
-  .wyg-hero-inner { position: relative; z-index: 1; max-width: 620px; }
-  .wyg-hero h1 { margin-bottom: 18px; }
-  .wyg-hero-sub { font-size: 17px; color: var(--muted); line-height: 1.6; max-width: 480px; margin-bottom: 0; }
-  .wyg-hero-shape { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; z-index: 0; background: #0b0b0b; clip-path: polygon(0% 100%, 100% 30%, 100% 100%); }
+  .rest { padding-top: clamp(32px, 4vw, 56px) !important; }
+  .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+  .tile { display: flex; flex-direction: column; min-height: clamp(380px, 34vw, 500px); padding: clamp(22px, 2.4vw, 36px); border-radius: 18px; overflow: hidden; } .tile .art { position: relative; flex: 1; }
+  .tile h3 { font-size: clamp(24px, 2.7vw, 40px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 720; font-stretch: 112%; } .tile h3 + p { margin-top: 10px; font-size: 17px; line-height: 1.45; }
+  .t-find { grid-column: span 7; background: #f1f1f3; color: #111; } .t-fast { grid-column: span 5; background: #0b0b0b; color: #fff; } .t-safe { grid-column: span 5; background: #ff4d1c; color: #0b0b0b; } .t-talk { grid-column: span 7; background: #0b0b0b; color: #fff; } .pg .tile h3 { color: inherit; }
+  .sr { display: flex; align-items: center; height: 60px; padding: 0 26px; border-radius: 99px; background: #fff; box-shadow: 0 8px 24px -10px rgba(0,0,0,0.25); font-size: 20px; } .sr::before { content: ''; flex: none; width: 22px; height: 22px; margin-right: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15.5 15.5 6 6'/%3E%3C/svg%3E"); } .sr span::after { content: ''; display: inline-block; width: 2px; height: 1.1em; margin-left: 3px; vertical-align: -0.2em; background: var(--accent); }
+  .sr-card { display: flex; gap: 20px; align-items: center; margin: 18px 0 24px; padding: 18px; border-radius: 16px; background: #fff; box-shadow: 0 20px 40px -24px rgba(0,0,0,0.35); max-width: 560px; } .sr-card img { width: 34%; height: auto; border-radius: 10px; } .sr-card b { font-size: clamp(18px, 1.7vw, 24px); font-weight: 720; letter-spacing: -0.02em; } .sr-card p { margin-top: 6px; font-size: 16px; line-height: 1.4; color: #57575c; }
+  .mob { position: absolute; left: 50%; top: 0; width: 210px; height: 400px; margin-left: -105px; padding: 0 14px; border-radius: 34px 34px 0 0; border: 8px solid #333338; border-bottom: 0; background: #fbf6ee; overflow: hidden; } .mob img { display: block; width: calc(100% + 28px); max-width: none; height: 170px; margin: 0 -14px 16px; object-fit: cover; } .mob i { display: block; height: 14px; margin-bottom: 12px; border-radius: 4px; background: #1b120c; opacity: 0.85; } .mob i:nth-of-type(2) { width: 70%; opacity: 0.4; } .mob i:nth-of-type(3) { width: 82%; opacity: 0.4; }
+  .t-fast h3, .t-fast h3 + p { position: relative; z-index: 2; } .t-fast { position: relative; } .t-fast::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: linear-gradient(transparent, #0b0b0b 42%); border-radius: 0 0 18px 18px; } .zip { position: absolute; left: 50%; top: -10%; height: 120%; fill: var(--accent); opacity: 0; }
+  .lock { position: absolute; left: 0; top: 0; height: min(100%, 300px); max-height: calc(100% - 24px); overflow: visible; }
+  .t-talk .art { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-bottom: 24px; } .t-talk .art p { max-width: 78%; padding: 18px 24px; font-size: clamp(18px, 1.8vw, 25px); line-height: 1.3; font-weight: 600; border-radius: 24px; } .b1 { align-self: flex-start; background: #2a2a2e; color: #fff; border-bottom-left-radius: 5px !important; } .b2 { align-self: flex-end; background: #ff4d1c; color: #0b0b0b; border-bottom-right-radius: 5px !important; }
 
-  /* ---- Fully managed (black section) ---- */
-  .wyg-managed { position: relative; background: #0b0b0b; color: #fff; padding: 90px 48px 260px; overflow: hidden; border-bottom: none; }
-  .wyg-managed-inner { position: relative; z-index: 1; max-width: 620px; }
-  .wyg-managed h2 { color: #fff; margin-bottom: 18px; }
-  .wyg-managed-sub { font-size: 16px; color: rgba(255,255,255,0.6); line-height: 1.6; max-width: 480px; margin-bottom: 48px; }
-  .wyg-managed-shape { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; z-index: 0; background: var(--bg); clip-path: polygon(0% 100%, 100% 30%, 100% 100%); }
-
-  .fm-rows { position: relative; z-index: 1; max-width: 980px; }
-  .fm-row { padding: 28px 0; }
-  .fm-row + .fm-row { border-top: 1px solid rgba(255,255,255,0.12); }
-  .fm-row-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
-  .fm-dash { width: 20px; height: 2px; margin-top: 11px; background: var(--accent); flex-shrink: 0; }
-  .fm-row-title { font-size: 18px; font-weight: 700; color: #fff; line-height: 1.35; }
-  .fm-row-desc { font-size: 14.5px; color: rgba(255,255,255,0.55); line-height: 1.6; }
-
-  @media (min-width: 900px) {
-    .fm-row { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: start; }
-    .fm-row-head { margin-bottom: 0; }
-    .fm-row-desc { max-width: 480px; }
+  .fee { background: #ff4d1c; color: #0b0b0b; clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); padding-top: calc(var(--slant) + clamp(28px, 4vw, 60px)) !important; padding-bottom: calc(var(--slant) + clamp(28px, 4vw, 60px)) !important; }
+  .pg .fee h2 { color: #0b0b0b; font-size: clamp(46px, 10.6vw, 170px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 790; font-stretch: 118%; }
+  .fee ul { list-style: none; display: flex; flex-wrap: wrap; gap: 16px 48px; margin-top: clamp(28px, 3.4vw, 52px); } .fee li { display: flex; align-items: center; gap: 14px; font-size: clamp(18px, 1.7vw, 24px); font-weight: 680; } .fee li svg { width: 13px; height: 30px; fill: #0b0b0b; }
+  .pg .last { margin-top: calc(var(--slant) * -1 + clamp(30px, 4vw, 60px)); }
+  .lang-th .pg :is(h1, h2, h3), .lang-th .ed-h, .lang-th .tut-tabs button { line-height: 1.3 !important; letter-spacing: 0 !important; } .lang-th .pg .top h1 { font-size: clamp(40px, 9vw, 130px); } .lang-th .cafe-hero b { line-height: 1.3; font-stretch: 100%; font-size: 5.4cqw; }
+  @media (max-width: 900px) {
+    .tut-stage { grid-template-columns: minmax(0, 1fr); gap: 16px; } .tut-stage .win { order: -1; } .tile { grid-column: 1 / -1; min-height: 340px; } .t-fast { min-height: 400px; } .ed-f { min-height: 100px; } .tut-tabs { gap: 10px; }
   }
-
-  /* ---- Yours, always (white section) ---- */
-  .wyg-yours { position: relative; overflow: hidden; padding: 90px 48px 260px; border-bottom: none; }
-  .wyg-yours-inner { position: relative; z-index: 1; max-width: 620px; }
-  .wyg-yours-sub { font-size: 16px; color: var(--muted); line-height: 1.6; max-width: 480px; margin-bottom: 44px; }
-  .wyg-yours-shape { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; z-index: 0; background: #0b0b0b; clip-path: polygon(0% 100%, 100% 30%, 100% 100%); }
-
-  .wyg-benefits { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 32px; max-width: 620px; margin: 0 auto; }
-  .wyg-benefit { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: var(--text); font-weight: 500; }
-  .wyg-benefit svg { color: var(--accent); width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; }
-
-  /* ---- Final CTA (black, centered) ---- */
-  .wyg-cta { position: relative; text-align: center; background: #0b0b0b; color: #fff; padding: 110px 48px 130px; border-bottom: none; }
-  .wyg-cta .eyebrow2 { display: block; text-align: center; }
-  .wyg-cta h2 { color: #fff; max-width: 640px; margin: 0 auto 32px; }
-
-  @media (min-width: 1400px) {
-    .wyg-hero-inner, .wyg-managed-inner, .wyg-yours-inner, .wyg-benefits { max-width: 760px; }
-  }
-
-  @media (max-width: 768px) {
-    .wyg-hero { padding: 70px 20px 90px; }
-    .wyg-managed { padding: 60px 20px 170px; }
-    .wyg-yours { padding: 60px 20px 170px; }
-    .wyg-hero-shape, .wyg-managed-shape, .wyg-yours-shape { height: 130px; clip-path: polygon(0% 100%, 100% 45%, 100% 100%); }
-    .wyg-benefits { grid-template-columns: 1fr; }
-    .wyg-cta { padding: 70px 20px 90px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cafe-news { transition: grid-template-rows 0.55s cubic-bezier(0.3, 1.3, 0.4, 1); }
+    .cafe-hero { transition: --x 1.1s cubic-bezier(0.6, 0, 0.2, 1); }
+    .cafe-menu em.hot { animation: hot 1.6s ease-out; } @keyframes hot { 0% { background: #ff4d1c; color: #fff; transform: scale(1.5); } 60% { background: #ff4d1c; color: #fff; transform: scale(1.5); } 100% { background: transparent; } }
+    .tile:not(.go-on) .sr-card { opacity: 0; transform: translateY(40px) scale(0.94); } .sr-card { transition: opacity 0.4s 1.5s, transform 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 1.5s; }
+    .tile:not(.go-on) .mob > * { opacity: 0; transform: translateY(24px); } .mob > * { transition: transform 0.35s cubic-bezier(0.2, 1, 0.3, 1) 0.5s, opacity 0.15s 0.5s; } .mob i:nth-of-type(1) { transition-delay: 0.58s; } .mob i:nth-of-type(2) { transition-delay: 0.64s; } .mob i:nth-of-type(3) { transition-delay: 0.7s; } .go-on .zip { animation: zip 0.65s cubic-bezier(0.7, 0, 0.3, 1) 0.15s; } @keyframes zip { 0% { opacity: 1; transform: translate(300px, -60px); } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(-420px, 60px); } }
+    .shackle { transition: transform 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) 0.6s; } .tile:not(.go-on) .shackle { transform: translateY(-34px); } .go-on .lock { animation: thud 0.4s ease-out 0.85s; } @keyframes thud { 30% { transform: translateY(9px) scale(1.03, 0.97); } }
+    .t-talk .art p { transition: opacity 0.25s, transform 0.55s cubic-bezier(0.2, 1.5, 0.4, 1); } .b1 { transform-origin: 0 100%; transition-delay: 0.3s !important; } .b2 { transform-origin: 100% 100%; transition-delay: 1.5s !important; } .t-talk:not(.go-on) .art p { opacity: 0; transform: scale(0.5); }
   }
 </style>
 </head>
@@ -142,167 +140,39 @@
   </div>
 </div>
 
-<section class="wyg-hero">
-  <div class="inner wyg-hero-inner">
-    <p class="eyebrow2" data-i18n="wyg_eyebrow"><span class="eyebrow2-slash">/</span> What you get <span class="eyebrow2-slash">/</span></p>
-    <h1 data-i18n="wyg_h1">Easy for you.<br><span style="color: var(--accent);">Professionally managed.</span></h1>
-    <p class="wyg-hero-sub" data-i18n="wyg_sub">A custom website you can update yourself, with the technical side handled for you.</p>
-  </div>
-  <div class="wyg-hero-shape" aria-hidden="true"></div>
-</section>
-
-<section class="wyg-managed">
-  <div class="inner wyg-managed-inner reveal">
-    <p class="eyebrow2 on-dark" data-i18n="wyg_managed_eyebrow"><span class="eyebrow2-slash">/</span> Fully managed <span class="eyebrow2-slash">/</span></p>
-    <h2 data-i18n="wyg_managed_h2">You run your business.<br>We run the <span style="color: var(--accent);">tech.</span></h2>
-    <p class="wyg-managed-sub" data-i18n="wyg_managed_sub">Everything required to keep your website useful, secure and effortless to operate.</p>
-  </div>
-  <div class="inner">
-    <div class="fm-rows reveal-group">
-      <div class="fm-row reveal">
-        <div class="fm-row-head">
-          <span class="fm-dash" aria-hidden="true"></span>
-          <span class="fm-row-title" data-i18n="wyg_card1_t">Simple content management</span>
-        </div>
-        <p class="fm-row-desc" data-i18n="wyg_card1_d">Update text, images, schedules and prices without touching code.</p>
-      </div>
-      <div class="fm-row reveal">
-        <div class="fm-row-head">
-          <span class="fm-dash" aria-hidden="true"></span>
-          <span class="fm-row-title" data-i18n="wyg_card4_t">Built to be found</span>
-        </div>
-        <p class="fm-row-desc" data-i18n="wyg_card4_d">SEO from the start: a site Google understands, with pages for what your customers search for.</p>
-      </div>
-      <div class="fm-row reveal">
-        <div class="fm-row-head">
-          <span class="fm-dash" aria-hidden="true"></span>
-          <span class="fm-row-title" data-i18n="wyg_card2_t">Hosting and maintenance</span>
-        </div>
-        <p class="fm-row-desc" data-i18n="wyg_card2_d">Security, backups and updates are handled behind the scenes.</p>
-      </div>
-      <div class="fm-row reveal">
-        <div class="fm-row-head">
-          <span class="fm-dash" aria-hidden="true"></span>
-          <span class="fm-row-title" data-i18n="wyg_card3_t">One flat monthly fee</span>
-        </div>
-        <p class="fm-row-desc" data-i18n="wyg_card3_d">One agreed monthly fee for ongoing hosting, maintenance and support.</p>
+<main class="pg">
+<section class="top"><div class="wrap"><h1 data-i18n="w_h1">Easy for you.</h1><div class="top-row"><p data-i18n="wyg_sub">You change your website yourself, in seconds. We take care of the rest.</p></div></div></section>
+<section class="tut" id="tut"><div class="wrap">
+  <div class="tut-tabs" role="group" aria-label="Tutorials"><button type="button" data-l="price" aria-pressed="true"><i></i><span data-i18n="w_t1">Change a price</span></button><button type="button" data-l="photo" aria-pressed="false"><i></i><span data-i18n="w_t2">Swap a photo</span></button><button type="button" data-l="news" aria-pressed="false"><i></i><span data-i18n="w_t3">Post news</span></button></div>
+  <div class="tut-stage" id="tutStage">
+    <form class="ed" id="ed" data-l="price">
+      <p class="ed-h" id="edH"></p>
+      <div class="ed-f" data-for="price"><label for="edPrice" id="edPriceL"></label><div class="ed-in"><input id="edPrice" type="text" inputmode="numeric" maxlength="5" autocomplete="off"><span>kr</span></div></div>
+      <div class="ed-f" data-for="photo"><p id="edPhotoL"></p><div class="ed-ph" role="group"><button type="button" data-ph="1" aria-pressed="true" aria-label="Photo 1"><img src="draft-cafe-1-s.jpg" width="200" height="125" alt=""></button><button type="button" data-ph="2" aria-pressed="false" aria-label="Photo 2"><img src="draft-cafe-2-s.jpg" width="200" height="125" alt=""></button></div></div>
+      <div class="ed-f" data-for="news"><label for="edNews" id="edNewsL"></label><input id="edNews" type="text" maxlength="40" autocomplete="off"></div>
+      <button class="ed-pub" type="submit"><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="w_pub">Publish</span></button>
+    </form>
+    <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span id="cafeN"></span></div>
+      <div class="cafe" id="cafe" aria-hidden="true">
+        <div class="cafe-news"><div><p></p></div></div>
+        <div class="cafe-hero"><img class="p1" src="draft-cafe.jpg" width="1294" height="809" alt=""><img class="p2" src="draft-cafe-2.jpg" width="1120" height="700" alt=""><svg class="cmp-bolt" viewBox="0 0 92 212" preserveAspectRatio="none"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><b id="cafeH"></b></div>
+        <ul class="cafe-menu"><li><span></span><em></em></li><li><span></span><em></em></li><li><span></span><em></em></li></ul>
       </div>
     </div>
+    <span class="cur" id="cur" aria-hidden="true"></span>
   </div>
-  <div class="wyg-managed-shape" aria-hidden="true"></div>
-</section>
-
-<section class="wyg-yours">
-  <div class="inner wyg-yours-inner reveal">
-    <p class="eyebrow2" data-i18n="wyg_yours_eyebrow"><span class="eyebrow2-slash">/</span> Yours, always <span class="eyebrow2-slash">/</span></p>
-    <h2 data-i18n="wyg_yours_h2">Your website stays yours.</h2>
-    <p class="wyg-yours-sub" data-i18n="wyg_yours_sub">Built around your business, not around a platform designed to lock you in.</p>
-  </div>
-  <div class="inner">
-    <div class="wyg-benefits reveal-group">
-      <div class="wyg-benefit reveal">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        <span data-i18n="wyg_yours_1">Your domain stays yours</span>
-      </div>
-      <div class="wyg-benefit reveal">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        <span data-i18n="wyg_yours_2">Your content and brand stay yours</span>
-      </div>
-      <div class="wyg-benefit reveal">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        <span data-i18n="wyg_yours_3">Direct contact with your developer</span>
-      </div>
-      <div class="wyg-benefit reveal">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        <span data-i18n="wyg_yours_4">Available worldwide</span>
-      </div>
-    </div>
-  </div>
-  <div class="wyg-yours-shape" aria-hidden="true"></div>
-</section>
-
-<section class="wyg-cta">
-  <div class="inner reveal">
-    <p class="eyebrow2 on-dark" data-i18n="wyg_cta_eyebrow"><span class="eyebrow2-slash">/</span> Ready when you are <span class="eyebrow2-slash">/</span></p>
-    <h2 data-i18n="wyg_cta_h2">Let&#39;s build something<br><span style="color: var(--accent);">that performs.</span></h2>
-    <a class="go" href="index.html#contact"><span class="go-fill" aria-hidden="true"></span><span class="go-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="go-label" data-i18n="nav_cta">Discuss a project</span></a>
-  </div>
-</section>
-
-<script>
-  window.PAGE_I18N = {
-    en: {
-      wyg_eyebrow: '<span class="eyebrow2-slash">/</span> What you get <span class="eyebrow2-slash">/</span>',
-      wyg_h1: 'Easy for you.<br><span style="color: var(--accent);">Professionally managed.</span>',
-      wyg_sub: 'A custom website you can update yourself, with the technical side handled for you.',
-      wyg_managed_eyebrow: '<span class="eyebrow2-slash">/</span> Fully managed <span class="eyebrow2-slash">/</span>',
-      wyg_managed_h2: 'You run your business.<br>We run the <span style="color: var(--accent);">tech.</span>',
-      wyg_managed_sub: 'Everything required to keep your website useful, secure and effortless to operate.',
-      wyg_card1_t: 'Simple content management',
-      wyg_card1_d: 'Update text, images, schedules and prices without touching code.',
-      "wyg_card4_t": "Built to be found",
-      "wyg_card4_d": "SEO from the start: a site Google understands, with pages for what your customers search for.",
-      wyg_card2_t: 'Hosting and maintenance',
-      wyg_card2_d: 'Security, backups and updates are handled behind the scenes.',
-      wyg_card3_t: 'One flat monthly fee',
-      wyg_card3_d: 'One agreed monthly fee for ongoing hosting, maintenance and support.',
-      wyg_yours_eyebrow: '<span class="eyebrow2-slash">/</span> Yours, always <span class="eyebrow2-slash">/</span>',
-      wyg_yours_h2: 'Your website stays yours.',
-      wyg_yours_sub: 'Built around your business, not around a platform designed to lock you in.',
-      wyg_yours_1: 'Your domain stays yours', wyg_yours_2: 'Your content and brand stay yours',
-      wyg_yours_3: 'Direct contact with your developer', wyg_yours_4: 'Available worldwide',
-      wyg_cta_eyebrow: '<span class="eyebrow2-slash">/</span> Ready when you are <span class="eyebrow2-slash">/</span>',
-      wyg_cta_h2: 'Let&#39;s build something<br><span style="color: var(--accent);">that performs.</span>',
-    },
-    sv: {
-      wyg_eyebrow: '<span class="eyebrow2-slash">/</span> Vad ni f\u00e5r <span class="eyebrow2-slash">/</span>',
-      wyg_h1: 'Enkelt f\u00f6r er.<br><span style="color: var(--accent);">Professionellt f\u00f6rvaltat.</span>',
-      wyg_sub: 'En skr\u00e4ddarsydd webbplats ni kan uppdatera sj\u00e4lva, med det tekniska sk\u00f6tt \u00e5t er.',
-      wyg_managed_eyebrow: '<span class="eyebrow2-slash">/</span> Helt f\u00f6rvaltat <span class="eyebrow2-slash">/</span>',
-      wyg_managed_h2: 'Ni driver er verksamhet.<br>Vi sk\u00f6ter <span style="color: var(--accent);">tekniken.</span>',
-      wyg_managed_sub: 'Allt som beh\u00f6vs f\u00f6r att h\u00e5lla er webbplats anv\u00e4ndbar, s\u00e4ker och enkel att driva.',
-      wyg_card1_t: 'Enkel inneh\u00e5llshantering',
-      wyg_card1_d: 'Uppdatera text, bilder, scheman och priser utan att r\u00f6ra kod.',
-      "wyg_card4_t": "Byggd för att hittas",
-      "wyg_card4_d": "SEO från början: en sajt som Google förstår, med sidor för det era kunder söker efter.",
-      wyg_card2_t: 'Hosting och underh\u00e5ll',
-      wyg_card2_d: 'S\u00e4kerhet, backuper och uppdateringar sk\u00f6ts bakom kulisserna.',
-      wyg_card3_t: 'Fast m\u00e5nadsavgift',
-      wyg_card3_d: 'En \u00f6verenskommen m\u00e5nadsavgift f\u00f6r l\u00f6pande hosting, underh\u00e5ll och support.',
-      wyg_yours_eyebrow: '<span class="eyebrow2-slash">/</span> Alltid ert <span class="eyebrow2-slash">/</span>',
-      wyg_yours_h2: 'Er webbplats f\u00f6rblir er.',
-      wyg_yours_sub: 'Byggd kring er verksamhet, inte kring en plattform gjord f\u00f6r att l\u00e5sa in er.',
-      wyg_yours_1: 'Er dom\u00e4n f\u00f6rblir er', wyg_yours_2: 'Ert inneh\u00e5ll och varum\u00e4rke f\u00f6rblir ert',
-      wyg_yours_3: 'Direktkontakt med er utvecklare', wyg_yours_4: 'Tillg\u00e4nglig v\u00e4rlden \u00f6ver',
-      wyg_cta_eyebrow: '<span class="eyebrow2-slash">/</span> Redo n\u00e4r ni \u00e4r <span class="eyebrow2-slash">/</span>',
-      wyg_cta_h2: 'L\u00e5t oss bygga n\u00e5got<br><span style="color: var(--accent);">som presterar.</span>',
-    },
-    th: {
-      wyg_eyebrow: '<span class="eyebrow2-slash">/</span> \u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e04\u0e38\u0e13\u0e08\u0e30\u0e44\u0e14\u0e49\u0e23\u0e31\u0e1a <span class="eyebrow2-slash">/</span>',
-      wyg_h1: '\u0e07\u0e48\u0e32\u0e22\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e04\u0e38\u0e13<br><span style="color: var(--accent);">\u0e14\u0e39\u0e41\u0e25\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e21\u0e37\u0e2d\u0e2d\u0e32\u0e0a\u0e35\u0e1e</span>',
-      wyg_sub: '\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c\u0e40\u0e09\u0e1e\u0e32\u0e30\u0e17\u0e35\u0e48\u0e04\u0e38\u0e13\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e40\u0e2d\u0e07\u0e44\u0e14\u0e49 \u2014 \u0e42\u0e14\u0e22\u0e21\u0e35\u0e40\u0e23\u0e32\u0e14\u0e39\u0e41\u0e25\u0e14\u0e49\u0e32\u0e19\u0e40\u0e17\u0e04\u0e19\u0e34\u0e04\u0e43\u0e2b\u0e49',
-      wyg_managed_eyebrow: '<span class="eyebrow2-slash">/</span> \u0e14\u0e39\u0e41\u0e25\u0e40\u0e15\u0e47\u0e21\u0e23\u0e39\u0e1b\u0e41\u0e1a\u0e1a <span class="eyebrow2-slash">/</span>',
-      wyg_managed_h2: '\u0e04\u0e38\u0e13\u0e14\u0e39\u0e41\u0e25\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13<br>\u0e40\u0e23\u0e32\u0e14\u0e39\u0e41\u0e25 <span style="color: var(--accent);">\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35</span>',
-      wyg_managed_sub: '\u0e17\u0e38\u0e01\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e17\u0e35\u0e48\u0e08\u0e33\u0e40\u0e1b\u0e47\u0e19\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e2b\u0e49\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e44\u0e14\u0e49 \u0e1b\u0e25\u0e2d\u0e14\u0e20\u0e31\u0e22 \u0e41\u0e25\u0e30\u0e07\u0e48\u0e32\u0e22\u0e15\u0e48\u0e2d\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19',
-      wyg_card1_t: '\u0e01\u0e32\u0e23\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32\u0e17\u0e35\u0e48\u0e07\u0e48\u0e32\u0e22',
-      wyg_card1_d: '\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21 \u0e23\u0e39\u0e1b\u0e20\u0e32\u0e1e \u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32 \u0e41\u0e25\u0e30\u0e23\u0e32\u0e04\u0e32\u0e42\u0e14\u0e22\u0e44\u0e21\u0e48\u0e15\u0e49\u0e2d\u0e07\u0e41\u0e15\u0e30\u0e42\u0e04\u0e49\u0e14',
-      "wyg_card4_t": "สร้างมาให้ถูกค้นพบ",
-      "wyg_card4_d": "SEO ตั้งแต่เริ่มต้น เว็บไซต์ที่ Google เข้าใจ พร้อมหน้าสำหรับสิ่งที่ลูกค้าของคุณค้นหา",
-      wyg_card2_t: '\u0e42\u0e2e\u0e2a\u0e15\u0e34\u0e49\u0e07\u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e1a\u0e33\u0e23\u0e38\u0e07\u0e23\u0e31\u0e01\u0e29\u0e32',
-      wyg_card2_d: '\u0e04\u0e27\u0e32\u0e21\u0e1b\u0e25\u0e2d\u0e14\u0e20\u0e31\u0e22 \u0e01\u0e32\u0e23\u0e2a\u0e33\u0e23\u0e2d\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25 \u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e16\u0e39\u0e01\u0e14\u0e39\u0e41\u0e25\u0e2d\u0e22\u0e39\u0e48\u0e40\u0e1a\u0e37\u0e49\u0e2d\u0e07\u0e2b\u0e25\u0e31\u0e07',
-      wyg_card3_t: '\u0e04\u0e48\u0e32\u0e18\u0e23\u0e23\u0e21\u0e40\u0e19\u0e35\u0e22\u0e21\u0e23\u0e32\u0e22\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e04\u0e07\u0e17\u0e35\u0e48',
-      wyg_card3_d: '\u0e04\u0e48\u0e32\u0e18\u0e23\u0e23\u0e21\u0e40\u0e19\u0e35\u0e22\u0e21\u0e23\u0e32\u0e22\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e17\u0e35\u0e48\u0e15\u0e01\u0e25\u0e07\u0e01\u0e31\u0e19\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e42\u0e2e\u0e2a\u0e15\u0e34\u0e49\u0e07 \u0e01\u0e32\u0e23\u0e1a\u0e33\u0e23\u0e38\u0e07\u0e23\u0e31\u0e01\u0e29\u0e32\u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e2a\u0e19\u0e31\u0e1a\u0e2a\u0e19\u0e38\u0e19\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e15\u0e48\u0e2d\u0e40\u0e19\u0e37\u0e48\u0e2d\u0e07',
-      wyg_yours_eyebrow: '<span class="eyebrow2-slash">/</span> \u0e40\u0e1b\u0e47\u0e19\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e40\u0e2a\u0e21\u0e2d <span class="eyebrow2-slash">/</span>',
-      wyg_yours_h2: '\u0e40\u0e27\u0e47\u0e1a\u0e44\u0e0b\u0e15\u0e4c\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e04\u0e07\u0e40\u0e1b\u0e47\u0e19\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13',
-      wyg_yours_sub: '\u0e2d\u0e2d\u0e01\u0e41\u0e1a\u0e1a\u0e23\u0e2d\u0e1a\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13 \u2014 \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e41\u0e1e\u0e25\u0e15\u0e1f\u0e2d\u0e23\u0e4c\u0e21\u0e17\u0e35\u0e48\u0e2d\u0e2d\u0e01\u0e41\u0e1a\u0e1a\u0e21\u0e32\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e1c\u0e39\u0e01\u0e21\u0e31\u0e14\u0e04\u0e38\u0e13',
-      wyg_yours_1: '\u0e42\u0e14\u0e40\u0e21\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e40\u0e2a\u0e21\u0e2d', wyg_yours_2: '\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32\u0e41\u0e25\u0e30\u0e41\u0e1a\u0e23\u0e19\u0e14\u0e4c\u0e40\u0e1b\u0e47\u0e19\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e40\u0e2a\u0e21\u0e2d',
-      wyg_yours_3: '\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d\u0e19\u0e31\u0e01\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e42\u0e14\u0e22\u0e15\u0e23\u0e07', wyg_yours_4: '\u0e43\u0e2b\u0e49\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23\u0e17\u0e31\u0e48\u0e27\u0e42\u0e25\u0e01',
-      wyg_cta_eyebrow: '<span class="eyebrow2-slash">/</span> \u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e04\u0e38\u0e13\u0e1e\u0e23\u0e49\u0e2d\u0e21 <span class="eyebrow2-slash">/</span>',
-      wyg_cta_h2: '\u0e21\u0e32\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48<br><span style="color: var(--accent);">\u0e43\u0e2b\u0e49\u0e1c\u0e25\u0e25\u0e31\u0e1e\u0e18\u0e4c\u0e01\u0e31\u0e19\u0e40\u0e16\u0e2d\u0e30</span>',
-    },
-  };
-</script>
-
+  <p class="tut-note" data-i18n="w_note">A simple example. Your editor is built around your own site.</p>
+</div></section>
+<div class="t-bar rest-bar"><div class="t-in"><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><h2 data-i18n="w_rest">We do the rest</h2></div></div>
+<section class="rest"><div class="wrap tiles">
+  <article class="tile t-find"><div class="art" aria-hidden="true"><div class="sr"><span id="srQ"></span></div><div class="sr-card"><img src="draft-cafe-1-s.jpg" width="200" height="125" alt=""><div><b id="srT"></b><p id="srP"></p></div></div></div><h3 data-i18n="w_a">Built to be found</h3><p data-i18n="w_ap">Pages for what your customers search for.</p></article>
+  <article class="tile t-fast"><div class="art" aria-hidden="true"><div class="mob"><img src="draft-cafe.jpg" width="1294" height="809" loading="lazy" alt=""><i></i><i></i><i></i></div><svg class="zip" viewBox="0 0 92 212"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg></div><h3 data-i18n="w_b">Fast on phones</h3><p data-i18n="w_bp">Made for the small screen first.</p></article>
+  <article class="tile t-safe"><div class="art" aria-hidden="true"><svg class="lock" preserveAspectRatio="xMinYMin meet" viewBox="0 0 200 230"><path class="shackle" d="M52 110V70a48 48 0 0 1 96 0v40" fill="none" stroke="#0b0b0b" stroke-width="22"/><rect x="22" y="104" width="156" height="118" rx="16" fill="#0b0b0b"/><g transform="translate(78 122) scale(.39)" fill="#ff4d1c"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></g></svg></div><h3 data-i18n="w_c">Safe and up to date</h3><p data-i18n="w_cp">Hosting, security and updates.</p></article>
+  <article class="tile t-talk"><div class="art" aria-hidden="true"><p class="b1" id="ch1"></p><p class="b2" id="ch2"></p></div><h3 data-i18n="w_d">A person to write to</h3><p data-i18n="w_dp">Direct contact, no ticket queue.</p></article>
+</div></section>
+<section class="fee"><div class="wrap"><h2 data-i18n="w_fee">One flat<br>monthly fee.</h2><ul><li><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="w_y1">Your domain stays yours</span></li><li><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="w_y2">Your content stays yours</span></li><li><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="w_y3">Your brand stays yours</span></li></ul></div></section>
+<section class="last"><div class="wrap"><h2 data-i18n="cta_title">See yours<br>first.</h2><a class="go" id="ctaLink" href="index.html#draft"><span class="go-fill" aria-hidden="true"></span><span class="go-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="go-label" data-i18n="cta_btn">Get a free first draft</span></a></div></section>
+</main>
 <footer>
   <div class="footer-top">
     <a class="logo" href="index.html">
@@ -352,6 +222,145 @@
   </div>
 </footer>
 
+<script src="pages.js?v=2"></script>
+<script>
+window.PAGE_I18N = {
+  "en": {
+    "w_h1": "Easy for you.",
+    "wyg_sub": "You change your website yourself, in seconds. We take care of the rest.",
+    "w_t1": "Change a price",
+    "w_t2": "Swap a photo",
+    "w_t3": "Post news",
+    "w_note": "A simple example. Your editor is built around your own site.",
+    "w_pub": "Publish",
+    "w_rest": "We do the rest",
+    "w_a": "Built to be found",
+    "w_ap": "Pages for what your customers search for.",
+    "w_b": "Fast on phones",
+    "w_bp": "Made for the small screen first.",
+    "w_c": "Safe and up to date",
+    "w_cp": "Hosting, security and updates.",
+    "w_d": "A person to write to",
+    "w_dp": "Direct contact, no ticket queue.",
+    "w_fee": "One flat<br>monthly fee.",
+    "w_y1": "Your domain stays yours",
+    "w_y2": "Your content stays yours",
+    "w_y3": "Your brand stays yours",
+    "cta_title": "See yours<br>first.",
+    "cta_btn": "Get a free first draft"
+  },
+  "sv": {
+    "w_h1": "Enkelt för er.",
+    "wyg_sub": "Ni ändrar hemsidan själva, på några sekunder. Vi tar hand om resten.",
+    "w_t1": "Ändra ett pris",
+    "w_t2": "Byt en bild",
+    "w_t3": "Lägg ut en nyhet",
+    "w_note": "Ett enkelt exempel. Ert verktyg byggs efter er egen sajt.",
+    "w_pub": "Publicera",
+    "w_rest": "Vi sköter resten",
+    "w_a": "Byggd för att hittas",
+    "w_ap": "Sidor för det era kunder söker efter.",
+    "w_b": "Snabb i mobilen",
+    "w_bp": "Byggd för den lilla skärmen först.",
+    "w_c": "Säker och uppdaterad",
+    "w_cp": "Hosting, säkerhet och uppdateringar.",
+    "w_d": "En människa att skriva till",
+    "w_dp": "Direktkontakt, ingen ärendekö.",
+    "w_fee": "En fast<br>månadsavgift.",
+    "w_y1": "Er domän förblir er",
+    "w_y2": "Ert innehåll förblir ert",
+    "w_y3": "Ert varumärke förblir ert",
+    "cta_title": "Se er egen<br>först.",
+    "cta_btn": "Få ett gratis första utkast"
+  },
+  "th": {
+    "w_h1": "ง่ายสำหรับคุณ",
+    "wyg_sub": "คุณแก้ไขเว็บไซต์เองได้ในไม่กี่วินาที ส่วนที่เหลือเราดูแลให้",
+    "w_t1": "เปลี่ยนราคา",
+    "w_t2": "เปลี่ยนรูป",
+    "w_t3": "โพสต์ข่าว",
+    "w_note": "ตัวอย่างอย่างง่าย เครื่องมือของคุณจะสร้างตามเว็บไซต์ของคุณเอง",
+    "w_pub": "เผยแพร่",
+    "w_rest": "ที่เหลือเราดูแล",
+    "w_a": "สร้างมาให้ถูกค้นพบ",
+    "w_ap": "หน้าสำหรับสิ่งที่ลูกค้าของคุณค้นหา",
+    "w_b": "เร็วบนมือถือ",
+    "w_bp": "ออกแบบสำหรับจอเล็กก่อน",
+    "w_c": "ปลอดภัยและทันสมัย",
+    "w_cp": "โฮสติ้ง ความปลอดภัย และการอัปเดต",
+    "w_d": "มีคนจริงให้ติดต่อ",
+    "w_dp": "ติดต่อโดยตรง ไม่ต้องรอคิว",
+    "w_fee": "ค่าบริการ<br>รายเดือนคงที่",
+    "w_y1": "โดเมนเป็นของคุณ",
+    "w_y2": "เนื้อหาเป็นของคุณ",
+    "w_y3": "แบรนด์เป็นของคุณ",
+    "cta_title": "ดูของคุณ<br>ก่อนใคร",
+    "cta_btn": "รับแบบร่างแรกฟรี"
+  }
+};
+(function () {
+  var D = {
+    en: { n: 'Your café', h: 'Worth getting up for', m: ['Flat white', 'Cardamom bun', 'Toast with cheese'], pl: 'Flat white', hl: { price: 'Coffee costs more now?', photo: 'Got a better photo?', news: 'Something to tell?' }, phl: 'Pick a photo', nl: 'Your news', news: 'Open late on Friday!', q: 'coffee near me', st: 'Your café', sp: 'Fresh coffee and baking, open today until 18.', c1: 'Hi! Can you add a page for catering?', c2: 'Of course. I will send you a draft.' },
+    sv: { n: 'Ert kafé', h: 'Värt att gå upp för', m: ['Flat white', 'Kardemummabulle', 'Ostmacka'], pl: 'Flat white', hl: { price: 'Har kaffet blivit dyrare?', photo: 'Har ni en bättre bild?', news: 'Något att berätta?' }, phl: 'Välj en bild', nl: 'Er nyhet', news: 'Sent öppet på fredag!', q: 'kafé nära mig', st: 'Ert kafé', sp: 'Färskt kaffe och bakat, öppet idag till 18.', c1: 'Hej! Kan ni lägga till en sida om catering?', c2: 'Självklart. Jag skickar ett förslag.' },
+    th: { n: 'คาเฟ่ของคุณ', h: 'คุ้มค่ากับการตื่นเช้า', m: ['แฟลตไวท์', 'ขนมปังกระวาน', 'แซนด์วิชชีส'], pl: 'แฟลตไวท์', hl: { price: 'กาแฟขึ้นราคาแล้ว?', photo: 'มีรูปที่ดีกว่า?', news: 'มีเรื่องอยากบอก?' }, phl: 'เลือกรูป', nl: 'ข่าวของคุณ', news: 'วันศุกร์เปิดถึงดึก!', q: 'คาเฟ่ใกล้ฉัน', st: 'คาเฟ่ของคุณ', sp: 'กาแฟสดและขนมอบ เปิดวันนี้ถึง 18.00', c1: 'สวัสดี ช่วยเพิ่มหน้าจัดเลี้ยงได้ไหม?', c2: 'ได้เลย เดี๋ยวส่งแบบให้ดูนะ' }
+  };
+  var $ = function (i) { return document.getElementById(i); }, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var d = D.en, ed = $('ed'), stage = $('tutStage'), cafe = $('cafe'), cur = $('cur'), hero = cafe.querySelector('.cafe-hero'), news = cafe.querySelector('.cafe-news'), prices = cafe.querySelectorAll('em');
+  var tabs = [].slice.call(document.querySelectorAll('.tut-tabs button')), LS = ['price', 'photo', 'news'], run = 0, mine = false, seen = false, pic = 1;
+  hero.classList.add('is1');
+  function fill() {
+    $('cafeN').textContent = d.n; $('cafeH').textContent = d.h; cafe.querySelectorAll('.cafe-menu span').forEach(function (e, i) { e.textContent = d.m[i]; });
+    $('edPriceL').textContent = d.pl; $('edPhotoL').textContent = d.phl; $('edNewsL').textContent = d.nl; $('edH').textContent = d.hl[ed.dataset.l];
+    $('srT').textContent = d.st; $('srP').textContent = d.sp; $('ch1').textContent = d.c1; $('ch2').textContent = d.c2; $('srQ').textContent = d.q;
+  }
+  function pick(n) { pic = n; ed.querySelectorAll('[data-ph]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.ph === n); }); }
+  function reset(l) {
+    ed.dataset.l = l; $('edH').textContent = d.hl[l]; tabs.forEach(function (t) { t.setAttribute('aria-pressed', t.dataset.l === l); });
+    if (l === 'price') { $('edPrice').value = '45'; prices[0].textContent = '45 kr'; prices[1].textContent = '39 kr'; prices[2].textContent = '65 kr'; }
+    if (l === 'photo') { pick(1); hero.classList.add('is1'); }
+    if (l === 'news') { $('edNews').value = ''; news.classList.remove('on'); }
+  }
+  function publish() {
+    var l = ed.dataset.l;
+    if (l === 'price') { var v = $('edPrice').value.replace(/[^\d.,]/g, '') || '0'; prices[0].textContent = v + ' kr'; prices[0].classList.remove('hot'); void prices[0].offsetWidth; prices[0].classList.add('hot'); }
+    if (l === 'photo') hero.classList.toggle('is1', pic === 1);
+    if (l === 'news') { var t = $('edNews').value.trim(); if (t) news.querySelector('p').textContent = t; news.classList.toggle('on', !!t); }
+  }
+  function wait(ms, id) { return new Promise(function (ok, no) { var left = ms; (function t() { if (id !== run) return no(); if (left <= 0) return ok(); if (seen) left -= 50; setTimeout(t, 50); })(); }); }
+  function point(el) { var a = stage.getBoundingClientRect(), r = el.getBoundingClientRect(); cur.style.opacity = 1; cur.style.transform = 'translate(' + (r.left - a.left + r.width * 0.55) + 'px,' + (r.top - a.top + r.height * 0.6) + 'px)'; }
+  async function type(inp, text, id) { inp.value = ''; for (var i = 0; i < text.length; i++) { inp.value += text[i]; await wait(75, id); } }
+  async function play(l) {
+    var id = ++run, tab = tabs[LS.indexOf(l)], t0 = 0, total = l === 'news' ? 8200 : 7000;
+    reset(l); tabs.forEach(function (t) { t.style.setProperty('--p', 0); });
+    (function bar() { if (id !== run) return; if (seen) t0 += 50; tab.style.setProperty('--p', Math.min(1, t0 / total)); setTimeout(bar, 50); })();
+    try {
+      await wait(1000, id);
+      if (l === 'price') { point($('edPrice')); await wait(900, id); $('edPrice').value = '4'; await wait(250, id); await type($('edPrice'), '49', id); }
+      if (l === 'photo') { point(ed.querySelector('[data-ph="2"]')); await wait(950, id); pick(2); }
+      if (l === 'news') { point($('edNews')); await wait(900, id); await type($('edNews'), d.news, id); }
+      await wait(500, id); var b = ed.querySelector('.ed-pub'); point(b); await wait(850, id); b.classList.add('hit'); await wait(150, id); b.classList.remove('hit'); publish(); cur.style.opacity = 0;
+      await wait(2900, id); play(LS[(LS.indexOf(l) + 1) % 3]);
+    } catch (e) { /* the visitor took over, or picked another tutorial */ }
+  }
+  function takeOver() { if (mine) return; mine = true; run++; cur.style.opacity = 0; tabs.forEach(function (t) { t.style.setProperty('--p', 1); }); }
+  ed.addEventListener('pointerdown', takeOver); ed.addEventListener('focusin', takeOver);
+  ed.addEventListener('submit', function (e) { e.preventDefault(); takeOver(); publish(); });
+  ed.querySelectorAll('[data-ph]').forEach(function (b) { b.addEventListener('click', function () { pick(+b.dataset.ph); }); });
+  tabs.forEach(function (t) { t.addEventListener('click', function () { mine = false; if (still) reset(t.dataset.l); else play(t.dataset.l); }); });
+  new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.35 }).observe(stage);
+
+  // tiles come alive once, when you reach them
+  var typed = 0;
+  document.querySelectorAll('.tile').forEach(function (t) {
+    new IntersectionObserver(function (es, o) {
+      if (!es[0].isIntersecting) return; o.disconnect(); t.classList.add('go-on');
+      if (t.classList.contains('t-find') && !still) { var i = 0; clearInterval(typed); typed = setInterval(function () { $('srQ').textContent = d.q.slice(0, ++i); if (i >= d.q.length) clearInterval(typed); }, 85); }
+    }, { threshold: 0.45 }).observe(t);
+  });
+  window.onLangChange = function (lang) { d = D[lang] || D.en; fill(); if (!mine && !still) play(ed.dataset.l); else reset(ed.dataset.l); };
+  fill(); reset('price');
+})();
+</script>
 <script src="nav.js?v=20261229c"></script>
 </body>
 </html>
