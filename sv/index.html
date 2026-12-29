@@ -87,7 +87,7 @@
 }
 </script>
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=20261229b">
+<link rel="stylesheet" href="/styles.css?v=20261229c">
 <style>
   .hero-side p { font-size: 18px; line-height: 1.5; color: var(--muted); margin-bottom: 22px; }
   .hero-side strong { color: var(--text); font-weight: 650; }
@@ -135,19 +135,8 @@
   button[aria-busy="true"] { opacity: .6; pointer-events: none; }
 
   /* ============ CONTACT + FAQ ============ */
-  .contact { padding-top: clamp(80px, 10vw, 150px); padding-bottom: clamp(48px, 6vw, 80px); }
   .contact-grid, .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 36px 80px; align-items: start; }
   .contact-side p { font-size: 17px; line-height: 1.6; color: var(--muted); margin-top: 22px; max-width: 26em; }
-  .need-btn { display: flex; justify-content: space-between; align-items: baseline; width: 100%; padding: 12px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: clamp(20px, 2vw, 28px); font-weight: 620; letter-spacing: -0.015em; text-align: left; cursor: pointer; }
-  .need-btn:last-child { border-bottom: 1px solid var(--line); }
-  .need-btn { align-items: center; transition: padding 0.35s cubic-bezier(0.2, 0.9, 0.25, 1); }
-  .need-btn::after { content: ''; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--arrow) center / 20px no-repeat, transparent; box-shadow: inset 0 0 0 1.5px var(--line); filter: var(--arrow-tint, none); transition: background-color 0.2s, box-shadow 0.2s, transform 0.35s cubic-bezier(0.3, 1.7, 0.5, 1); }
-  .need-btn:active { scale: 0.985; }
-  @media (hover: hover) { .need-btn:hover { padding-left: 18px; } .need-btn:hover::after { filter: none; background-color: var(--accent); box-shadow: none; transform: scale(1.12) rotate(-45deg); } }
-  .need-back { border: 0; background: none; color: var(--muted); font: inherit; font-size: 16px; padding: 8px 0; margin-bottom: 18px; cursor: pointer; }
-  .need-answer h3 { font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 12px; }
-  .need-answer p { font-size: 17px; line-height: 1.6; color: var(--muted); margin-bottom: 32px; }
-  .faq { padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(80px, 10vw, 150px); }
   .faq details { border-top: 1px solid var(--line); }
   .faq details:last-child { border-bottom: 1px solid var(--line); }
   .faq summary { display: flex; justify-content: space-between; gap: 24px; padding: 20px 0; font-size: 19px; font-weight: 600; cursor: pointer; list-style: none; }
@@ -158,9 +147,6 @@
 
   .home { --slant: clamp(44px, 9vw, 170px); }
   .home .work { padding-bottom: clamp(40px, 4vw, 64px); }
-  .home .contact { padding-top: clamp(48px, 5vw, 80px); }
-  .home .faq { padding-bottom: clamp(32px, 3vw, 48px); }
-  .home footer { clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%); padding-top: calc(var(--slant) + 48px); }
 
   .home :is(a, button, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
   .draft :is(a, button):focus-visible { outline-color: #0b0b0b; }
@@ -215,15 +201,6 @@
   /* ============ YOU / WE, with a client doing it for real ============ */
   .care { background: #0b0b0b; color: #fff; }
   .home .care h2 { color: #fff; }
-  .care-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 56px 96px; align-items: center; }
-  .care-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; margin-top: clamp(36px, 4vw, 60px); }
-  .care h3 { font-size: 17px; font-weight: 600; color: rgba(255,255,255,0.66); margin-bottom: 14px; }
-  .care ul { list-style: none; }
-  .care li { padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.22); font-size: clamp(18px, 1.5vw, 22px); line-height: 1.3; font-weight: 600; }
-  .care figcaption { margin-top: 16px; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.7); }
-  .care figcaption .link { font-size: 15px; color: #fff; display: inline-block; margin-top: 6px; }
-  .care-video { aspect-ratio: 9 / 16; overflow: hidden; border-radius: 6px; background: #15110d; }
-  .care-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .home .care, .home .draft { clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); padding-top: calc(var(--slant) + clamp(40px, 5vw, 80px)); padding-bottom: calc(var(--slant) + clamp(40px, 5vw, 80px)); }
   .home .draft { margin-top: calc(var(--slant) * -1); }
   .lang-th .hero-h { font-size: clamp(34px, 7vw, 120px); line-height: 1.35; letter-spacing: 0; }
@@ -238,11 +215,49 @@
     .hero-h > * { white-space: normal; }
     .hero-side { position: static; padding: 28px 20px 0; max-width: 560px; }
     .project, .care-grid { grid-template-columns: minmax(0, 1fr); }
-    .care-grid figure { max-width: 300px; }
   }
-  @media (max-width: 560px) { .care-cols { grid-template-columns: minmax(0, 1fr); } }
   @media (prefers-reduced-motion: reduce) { .hero.strike .cut-in { animation: none; } }
 
+  /* ============ YOU / WE + PUBLISH AN OFFER ============ */
+  .care-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); gap: 56px clamp(56px, 9vw, 140px); align-items: center; }
+  .care-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; margin: clamp(28px, 3vw, 44px) 0 clamp(36px, 4vw, 56px); max-width: 760px; }
+  .care h3 { font-size: 20px; font-weight: 680; color: #fff; margin-bottom: 8px; }
+  .care-cols p { font-size: 17px; line-height: 1.55; color: rgba(255,255,255,0.74); }
+  .home .demo-edit { display: block; max-width: 760px; background: #fff; color: #111; border-radius: 6px; padding: clamp(22px, 2.6vw, 34px); --text: #111; --bg: #fff; }
+  .demo-t { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 680; margin-bottom: 20px; }
+  .demo-edit label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .demo-edit input { width: 100%; padding: 15px 16px; border: 1px solid #b9b9bd; border-radius: 4px; background: #fff; color: #111; font: inherit; font-size: 18px; }
+  .demo-edit input:focus-visible { outline: 2px solid #111; outline-offset: 0; }
+  .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 18px; }
+  .demo-edit .off, .demo-edit.is-live .on { display: none; } .demo-edit.is-live .off { display: inline; }
+  .demo-live { display: inline-flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 600; visibility: hidden; opacity: 0; transition: opacity 0.3s ease 0.3s; }
+  .is-live .demo-live { visibility: visible; opacity: 1; }
+  .demo-dot { width: 10px; height: 10px; border-radius: 50%; background: #12a150; }
+  .demo { width: 100%; max-width: 330px; }
+  .demo-phone { padding: 9px; border-radius: 46px; background: #000; box-shadow: 0 0 0 2px #4a4a4e, 0 40px 80px -30px #000; }
+  .demo-screen { container-type: inline-size; display: flex; flex-direction: column; aspect-ratio: 390 / 730; overflow: hidden; border-radius: 37px; background: #0a0a08; }
+  .demo-screen img { display: block; width: 100%; height: auto; flex: none; }
+  .demo-banner { flex: none; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s cubic-bezier(0.3, 1.3, 0.4, 1); }
+  .is-live .demo-banner { grid-template-rows: 1fr; }
+  .demo-banner > div { overflow: hidden; }
+  .demo-banner p { display: flex; align-items: center; gap: 8px; padding: 5.2cqw 6cqw 3.4cqw; min-height: 14cqw; font-family: 'DM Sans', 'Archivo', sans-serif; font-size: 4cqw; line-height: 1.3; font-weight: 500; color: #fff; overflow-wrap: anywhere; background: radial-gradient(ellipse 60% 160% at 0 50%, rgba(116,194,188,0.42), transparent 75%), #11150f; border-bottom: 1px solid rgba(116,194,188,0.3); }
+  .demo-banner b { font-weight: 500; }
+  .demo figcaption { margin-top: 20px; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.74); }
+  .demo figcaption .link { font-size: 15px; color: #fff; white-space: nowrap; }
+
+  /* ============ FAQ, THEN CONTACT ============ */
+  .faq { padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(64px, 8vw, 120px); }
+  .home .contact { background: #0b0b0b; color: #fff; clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%); padding-top: calc(var(--slant) + clamp(48px, 6vw, 90px)); padding-bottom: clamp(56px, 7vw, 100px); --text: #fff; --bg: #0b0b0b; --muted: rgba(255,255,255,0.72); --card: #171717; --line: rgba(255,255,255,0.3); }
+  .contact h2 { color: #fff; }
+  .contact .form-error { color: #ff9c80; }
+  .more summary { display: inline-block; padding: 6px 0; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .more summary { list-style: none; } .more summary::-webkit-details-marker { display: none; }
+  .more summary::before { content: '+'; display: inline-block; width: 1.2em; color: var(--accent); font-size: 1.2em; } .more[open] summary::before { content: '\2212'; }
+  .more-in { display: flex; flex-direction: column; gap: 20px; padding-top: 16px; }
+  .home footer { padding-top: 24px; margin-top: -1px; }
+  @media (max-width: 900px) { .care-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; } .demo { margin: 0 auto; } }
+  @media (max-width: 560px) { .care-cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .demo-banner, .demo-live { transition: none; } }
 </style>
 </head>
 <body class="home" data-theme="c">
@@ -341,38 +356,29 @@
     <div>
       <h2 data-i18n="care_h2">Ni driver företaget.<br>Vi sköter sajten.</h2>
       <div class="care-cols">
-        <div><h3 data-i18n="sp_you">Det ni gör</h3><ul><li data-i18n="y1">Ändra texter och bilder</li><li data-i18n="y2">Uppdatera priser och öppettider</li><li data-i18n="y3">Publicera nyheter och erbjudanden</li></ul></div>
-        <div><h3 data-i18n="sp_we">Det vi gör</h3><ul><li data-i18n="w1">Designa och bygga sajten</li><li data-i18n="w2">Drifta den och hålla den säker</li><li data-i18n="w3">Backuper, uppdateringar och underhåll</li></ul></div>
+        <div><h3 data-i18n="sp_you">Det ni gör</h3><p data-i18n="sp_you_p">Ändrar texter, bilder, priser och öppettider. Lägger ut nyheter och erbjudanden. Ingen kod.</p></div>
+        <div><h3 data-i18n="sp_we">Det vi gör</h3><p data-i18n="sp_we_p">Designar och bygger sajten. Sedan sköter vi drift, säkerhet, backuper och underhåll.</p></div>
       </div>
+      <form class="demo-edit" id="demoForm">
+        <p class="demo-t" data-i18n="dm_t">Testa själv. Skriv ett erbjudande och publicera det.</p>
+        <label for="demoText" data-i18n="dm_l">Text i erbjudandet</label>
+        <input id="demoText" type="text" maxlength="60" autocomplete="off" value="Try a class for free, weeks 3 and 4">
+        <div class="demo-row">
+          <button class="go" type="submit"><span class="go-fill" aria-hidden="true"></span><span class="go-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="go-label"><span class="on" data-i18n="dm_on">Publicera</span><span class="off" data-i18n="dm_off">Ta ner det</span></span></button>
+          <span class="demo-live" role="status"><span class="demo-dot"></span><span data-i18n="dm_live">Ute på sajten</span></span>
+        </div>
+      </form>
     </div>
-    <figure>
-      <div class="care-video"><video id="cmsTourVideo" muted loop playsinline preload="none" poster="/cms-tour-en-poster.jpg" aria-label="Video: Masters Gym publishing a campaign and a coach bio in their content system, and the website updating on a phone"></video></div>
-      <figcaption><span data-i18n="care_cap">En kund publicerar ett erbjudande på sin egen sajt.</span><br><a class="link" href="/masters-gym-case.html#cms"><span data-i18n="ft_link">Testa den interaktiva genomgången</span></a></figcaption>
+    <figure class="demo">
+      <div class="demo-phone" id="demoPhone">
+        <div class="demo-screen">
+          <div class="demo-banner" aria-hidden="true"><div><p><span id="demoOut"></span><b>&rarr;</b></p></div></div>
+          <img id="demoImg" src="/mg-phone-en.jpg" width="780" height="1520" loading="lazy" alt="The Masters Gym website on a phone">
+        </div>
+      </div>
+      <figcaption><span data-i18n="dm_cap">Telefonen visar Masters Gyms riktiga sajt. Redigeraren är en förenklad version av deras.</span> <a class="link" href="/masters-gym-case.html"><span data-i18n="wk_case">Se hela caset</span></a></figcaption>
     </figure>
   </div>
-  <script>
-  (function () {
-    var v = document.getElementById('cmsTourVideo'); if (!v) return;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function pick() {
-      var l = (document.documentElement.lang || 'en').slice(0, 2) === 'sv' ? 'sv' : 'en';
-      if (v.dataset.l === l) return;
-      v.dataset.l = l; v.poster = '/cms-tour-' + l + '-poster.jpg'; v.src = '/cms-tour-' + l + '.mp4';
-      if (v.dataset.playing === '1') v.play().catch(function () {});
-    }
-    pick();
-    new MutationObserver(pick).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    if (reduce) { v.controls = true; return; }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) { v.dataset.playing = '1'; v.play().catch(function () {}); }
-          else { v.dataset.playing = ''; v.pause(); }
-        });
-      }, { threshold: 0.35 }).observe(v);
-    } else { v.autoplay = true; }
-  })();
-  </script>
 </section>
 
 <section id="draft" class="draft">
@@ -405,45 +411,39 @@
   </div>
 </section>
 
+<section id="faq" class="faq">
+  <div class="wrap faq-grid">
+    <h2 data-i18n="faq_h2">Bra att veta</h2>
+    <div id="faqList">
+        <details name="faq"><summary>Hur lång tid tar ett projekt?</summary><p>Det beror på omfattningen och hur snabbt ert innehåll är klart. Ni får en tidsplan tillsammans med offerten, innan ni bestämmer något.</p></details>
+        <details name="faq"><summary>Ingår hosting?</summary><p>Ja, alltid. Hosting, säkerhet, backuper och uppdateringar sköts av oss för en fast månadsavgift, så håller sidan sig snabb, säker och tillgänglig.</p></details>
+        <details name="faq"><summary>Kan jag uppdatera webbplatsen själv?</summary><p>Ja. Bilder, texter, priser, personalprofiler, tjänster, nyheter och kampanjbanners. Nästan varje bild och textblock på sidan kan ni uppdatera direkt, ingen utvecklare behövs.</p></details>
+        <details name="faq"><summary>Jobbar ni utanför Stockholm?</summary><p>Absolut. De flesta av våra kunder finns i Stockholm idag, men vi jobbar lika enkelt med kunder på andra håll, via videosamtal och mejl.</p></details>
+        <details name="faq"><summary>Vem äger webbplatsen och koden?</summary><p>Din domän, ditt varumärke, texter, bilder, videor och affärsinnehåll är alltid dina. Stormie Studios behåller och underhåller den underliggande källkoden, utvecklingssystemet och produktionsmiljön.</p></details>
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <div class="wrap contact-grid">
-    <div class="contact-side"><h2 data-i18n="contact_h2">Vill ni hellre prata om ett projekt först?</h2><p data-i18n="contact_sub">Välj det som är viktigast just nu så visar vi hur vi kan hjälpa till.</p></div>
+    <div class="contact-side">
+      <h2 data-i18n="contact_h2">Vill ni hellre prata först?</h2>
+      <p data-i18n="contact_sub">Skriv en rad eller två om vad ni behöver. Ni får svar inom en arbetsdag.</p>
+      <p><span data-i18n="contact_or">Eller mejla</span> <a class="link" href="mailto:hello@stormiestudios.com">hello@stormiestudios.com</a></p>
+    </div>
     <div>
-      <div id="needPicker">
-        <button type="button" class="need-btn" data-need="outdated"><span data-i18n="need_outdated">Ersätta en föråldrad webbplats</span></button>
-        <button type="button" class="need-btn" data-need="members"><span data-i18n="need_members">Fler förfrågningar</span></button>
-        <button type="button" class="need-btn" data-need="impression"><span data-i18n="need_impression">Ett starkare första intryck</span></button>
-        <button type="button" class="need-btn" data-need="admin"><span data-i18n="need_admin">Enklare innehållsuppdateringar</span></button>
-        <button type="button" class="need-btn" data-need="new"><span data-i18n="need_new">Lansera något nytt</span></button>
-        <button type="button" class="need-btn" data-need="other"><span data-i18n="need_other">Något annat</span></button>
-        </div>
-      <div class="need-response" id="needResponse" style="display:none">
-      <button class="need-back" id="needBack" data-i18n="need_back">&larr; Tillbaka</button>
-      <div class="need-answer" id="needAnswer"></div>
       <form id="contactForm" novalidate>
         <div class="row2">
-          <div class="field"><label for="cf1" data-i18n="f_name">Namn</label><input id="cf1" type="text" required /></div>
-          <div class="field"><label for="cf2" data-i18n="f_email">E-post</label><input id="cf2" type="email" required /></div>
+          <div class="field"><label for="cf1" data-i18n="f_name">Namn</label><input id="cf1" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="cf2" data-i18n="f_email">E-post</label><input id="cf2" type="email" autocomplete="email" required></div>
         </div>
-        <div class="field"><label for="cf3" data-i18n="f_company">Företag / organisation</label><input id="cf3" type="text" required /></div>
-        <div class="field">
-          <label for="cf4" data-i18n="f_website">Befintlig webbplats</label>
-          <input id="cf4" type="url" placeholder="https://" />
-          <label class="no-website-toggle"><input type="checkbox" /><span data-i18n="f_no_website">Ingen nuvarande webbplats</span></label>
-        </div>
-        <div class="field"><label for="cf5" data-i18n="f_goal">Vad vill ni förbättra, bygga eller lösa?</label><textarea id="cf5" required></textarea></div>
-        <div class="field-block">
-          <span class="field-label-text" data-i18n="f_features_label">Funktioner</span>
-          <div class="chip-group">
-            <button type="button" class="chip" data-i18n="chip_cms">Innehållshantering / CMS</button>
-            <button type="button" class="chip" data-i18n="chip_schedule">Öppettider / scheman</button>
-            <button type="button" class="chip" data-i18n="chip_booking">Bokning</button>
-            <button type="button" class="chip" data-i18n="chip_membership">Kundkonton / registrering</button>
-            <button type="button" class="chip" data-i18n="chip_leadforms">Kontakt- eller intresseformulär</button>
-            <button type="button" class="chip" data-i18n="chip_calendar">Kalenderintegration</button>
-            <button type="button" class="chip" data-i18n="chip_ecom">E-handel / betalningar</button>
-            <button type="button" class="chip" data-i18n="chip_notsure1">Inte säker ännu</button>
-          </div>
+        <div class="field"><label for="cf5" data-i18n="f_msg">Vad behöver ni hjälp med?</label><textarea id="cf5" required></textarea></div>
+        <details class="more">
+          <summary data-i18n="f_more">Lägg till detaljer (valfritt)</summary>
+          <div class="more-in">
+        <div class="row2">
+          <div class="field"><label for="cf3" data-i18n="f_company">Företag / organisation</label><input id="cf3" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="cf4" data-i18n="f_website">Befintlig webbplats</label><input id="cf4" type="text" inputmode="url" placeholder="https://"></div>
         </div>
         <div class="field-block">
           <span class="field-label-text" data-i18n="f_budget_label">Budget</span>
@@ -465,15 +465,10 @@
             <button type="button" class="chip" data-i18n="chip_nodeadline">Ingen bestämd deadline</button>
           </div>
         </div>
-        <div class="field">
-          <label for="cf6" data-i18n="f_found">Hur hittade ni Stormie Studios?</label>
-          <select id="cf6">
-            <option data-i18n="opt_referral">Rekommendation</option><option data-i18n="opt_instagram">Instagram</option><option data-i18n="opt_google">Google</option>
-            <option data-i18n="opt_sawsite">Sett en annan Stormie Studios-webbplats</option><option data-i18n="opt_outreach">Direktkontakt</option><option data-i18n="opt_other">Annat</option>
-          </select>
-        </div>
+          </div>
+        </details>
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="go" type="submit"><span class="go-fill" aria-hidden="true"></span><span class="go-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="go-label" data-i18n="f_send">Skicka</span></button>
+        <button class="go" type="submit"><span class="go-fill" aria-hidden="true"></span><span class="go-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="go-label"><span data-i18n="f_send">Skicka</span></span></button>
         <p class="form-error" role="alert" data-i18n="f_error">Något gick fel. Mejla oss gärna på hello@stormiestudios.com.</p>
         <p class="form-privacy-note"><a href="/privacy.html" data-i18n="f_privacy">Integritetspolicy</a></p>
       </form>
@@ -481,22 +476,6 @@
         <h3 data-i18n="f_success_h">Förfrågan mottagen.</h3>
         <p data-i18n="f_success_p">Vi går igenom era uppgifter och återkommer inom en arbetsdag. Om det verkar passa får ni en länk för att boka ett samtal.</p>
       </div>
-    </div>
-    </div>
-  </div>
-</section>
-
-<section id="faq" class="faq">
-  <div class="wrap faq-grid">
-    <h2 data-i18n="faq_h2">Vanliga frågor</h2>
-    <div id="faqList">
-        <details name="faq"><summary>Hur lång tid tar ett projekt?</summary><p>Det beror på omfattningen och hur snabbt ert innehåll är klart. Ni får en tidsplan tillsammans med offerten, innan ni bestämmer något.</p></details>
-        <details name="faq"><summary>Ingår hosting?</summary><p>Ja, alltid. Hosting, säkerhet, backuper och uppdateringar sköts av oss för en fast månadsavgift, så håller sidan sig snabb, säker och tillgänglig.</p></details>
-        <details name="faq"><summary>Kan ni använda min befintliga domän?</summary><p>Ja, vi kopplar er befintliga domän och ordnar HTTPS som en del av bygget.</p></details>
-        <details name="faq"><summary>Kan jag uppdatera webbplatsen själv?</summary><p>Ja. Bilder, texter, priser, personalprofiler, tjänster, nyheter och kampanjbanners. Nästan varje bild och textblock på sidan kan ni uppdatera direkt, ingen utvecklare behövs.</p></details>
-        <details name="faq"><summary>Jobbar ni utanför Stockholm?</summary><p>Absolut. De flesta av våra kunder finns i Stockholm idag, men vi jobbar lika enkelt med kunder på andra håll, via videosamtal och mejl.</p></details>
-        <details name="faq"><summary>Varför inte bara använda en AI-hemsidebyggare?</summary><p>En AI-byggare kan skapa en sida på några minuter, men den vet inte hur ert företag faktiskt fungerar. Vi bygger sidor, kontaktvägar och innehållssystem kring ert riktiga arbetssätt, inte en generisk mall.</p></details>
-        <details name="faq"><summary>Vem äger webbplatsen och koden?</summary><p>Din domän, ditt varumärke, texter, bilder, videor och affärsinnehåll är alltid dina. Stormie Studios behåller och underhåller den underliggande källkoden, utvecklingssystemet och produktionsmiljön.</p></details>
     </div>
   </div>
 </section>
@@ -555,28 +534,22 @@
     en: [
       ["How long does a project take?", "It depends on the scope and on how quickly your content is ready. You get a timeline together with your quote, before you decide anything."],
       ["Do you provide hosting?", "Yes, always. Hosting, security, backups and updates are handled by us for one flat monthly fee, that's how every site stays fast, secure and online."],
-      ["Can you use my existing domain?", "Yes, we connect your existing domain and set up HTTPS as part of the build."],
       ["Can I update the website myself?", "Yes. Photos, text, prices, team profiles, services, news and campaign banners. Nearly every image and text block across the site is yours to update directly, no developer needed."],
       ["Do you work outside Stockholm?", "Absolutely. Most of our clients are in Stockholm today, but we work just as easily with clients anywhere else, over video calls and email."],
-      ["Why not just use an AI website builder?", "An AI builder can generate a page in minutes, but it doesn't know how your business actually works. We build the pages, enquiry paths and content system around your real workflow, not a generic template."],
       ["Who owns the website and the code?", "Your domain, brand, copy, images, videos and business content are always yours. Stormie Studios retains and maintains the underlying source code, development system and production setup."],
     ],
     sv: [
       ["Hur lång tid tar ett projekt?", "Det beror på omfattningen och hur snabbt ert innehåll är klart. Ni får en tidsplan tillsammans med offerten, innan ni bestämmer något."],
       ["Ingår hosting?", "Ja, alltid. Hosting, säkerhet, backuper och uppdateringar sköts av oss för en fast månadsavgift, så håller sidan sig snabb, säker och tillgänglig."],
-      ["Kan ni använda min befintliga domän?", "Ja, vi kopplar er befintliga domän och ordnar HTTPS som en del av bygget."],
       ["Kan jag uppdatera webbplatsen själv?", "Ja. Bilder, texter, priser, personalprofiler, tjänster, nyheter och kampanjbanners. Nästan varje bild och textblock på sidan kan ni uppdatera direkt, ingen utvecklare behövs."],
       ["Jobbar ni utanför Stockholm?", "Absolut. De flesta av våra kunder finns i Stockholm idag, men vi jobbar lika enkelt med kunder på andra håll, via videosamtal och mejl."],
-      ["Varför inte bara använda en AI-hemsidebyggare?", "En AI-byggare kan skapa en sida på några minuter, men den vet inte hur ert företag faktiskt fungerar. Vi bygger sidor, kontaktvägar och innehållssystem kring ert riktiga arbetssätt, inte en generisk mall."],
       ["Vem äger webbplatsen och koden?", "Din domän, ditt varumärke, texter, bilder, videor och affärsinnehåll är alltid dina. Stormie Studios behåller och underhåller den underliggande källkoden, utvecklingssystemet och produktionsmiljön."],
     ],
     th: [
       ["โปรเจกต์ใช้เวลานานแค่ไหน?", "ขึ้นอยู่กับขอบเขตงานและความพร้อมของเนื้อหา คุณจะได้รับกำหนดเวลาพร้อมใบเสนอราคาก่อนตัดสินใจ"],
       ["มีบริการโฮสติ้งไหม?", "มีเสมอ การโฮสติ้ง ความปลอดภัย การสำรองข้อมูล และการอัปเดตดูแลโดยเราในค่าธรรมเนียมรายเดือนคงที่ เว็บไซต์จึงเร็ว ปลอดภัย และออนไลน์อยู่เสมอ"],
-      ["ใช้โดเมนเดิมของฉันได้ไหม?", "ได้ เราจะเชื่อมต่อโดเมนเดิมของคุณและตั้งค่า HTTPS ให้เป็นส่วนหนึ่งของการสร้างเว็บไซต์"],
       ["ฉันสามารถอัปเดตเว็บไซต์เองได้ไหม?", "ได้ รูปภาพ ข้อความ ราคา โปรไฟล์ทีมงาน บริการ ข่าวสาร และแบนเนอร์แคมเปญ เกือบทุกรูปภาพและข้อความบนเว็บไซต์คุณสามารถอัปเดตได้เอง ไม่ต้องใช้นักพัฒนา"],
       ["ทำงานนอกสตอกโฮล์มไหม?", "แน่นอน ลูกค้าส่วนใหญ่ของเราอยู่ในสตอกโฮล์ม แต่เราทำงานกับลูกค้าที่อื่นได้ง่ายเช่นกัน ผ่านวิดีโอคอลและอีเมล"],
-      ["ทำไมไม่ใช้ตัวสร้างเว็บไซต์ AI ไปเลย?", "ตัวสร้างเว็บไซต์ AI สามารถสร้างหน้าเว็บได้ในไม่กี่นาที แต่มันไม่รู้ว่าธุรกิจของคุณทำงานอย่างไรจริงๆ เราสร้างหน้าเว็บ เส้นทางการติดต่อ และระบบเนื้อหารอบการทำงานจริงของคุณ ไม่ใช่เทมเพลตทั่วไป"],
       ["ใครเป็นเจ้าของเว็บไซต์และโค้ด?", "โดเมน แบรนด์ เนื้อหา รูปภาพ วิดีโอ และเนื้อหาทางธุรกิจของคุณเป็นของคุณเสมอ Stormie Studios เก็บรักษาและดูแลซอร์สโค้ด ระบบพัฒนา และสภาพแวดล้อมการใช้งานจริง"],
     ],
   };
@@ -591,57 +564,25 @@
     range.addEventListener('input', () => shot.style.setProperty('--x', range.value));
   })();
 
-  const NEEDS_I18N = {
-    en: {
-      members: { title: "More enquiries.", text: "Your website should make it easy to get in touch. Clear calls to action, simple forms and pages that answer the questions people ask before they contact you." },
-      impression: { title: "A first impression that matches your business.", text: "Many business websites look like templates. Yours should reflect the quality of what you actually deliver, because the website is often the first thing a customer sees." },
-      admin: { title: "Content you can update yourself.", text: "Change text, images, prices and news in a simple editor, without a developer for every small change. The technical side is handled for you." },
-      outdated: { title: "A site that actually represents you now.", text: "If your website was built three years ago and nothing has changed, it's working against you. A new site that's easy to update means it stays current without effort." },
-      new: { title: "A strong start for something new.", text: "Launching a business, a new location or a new offer? Start with a website that looks established from day one, with everything customers need to find and contact you." },
-      other: { title: "Let's figure it out together.", text: "Not every brief fits a checkbox. Tell us what's on your mind and we'll work out what makes sense, whether it's a full site, a single feature, or something you haven't seen done before." },
-    },
-    sv: {
-      members: { title: "Fler förfrågningar.", text: "Hemsidan ska göra det enkelt att ta kontakt. Tydliga uppmaningar, enkla formulär och sidor som svarar på frågorna folk har innan de hör av sig." },
-      impression: { title: "Ett första intryck som matchar ert företag.", text: "Många företagssidor ser ut som mallar. Er ska spegla kvaliteten i det ni faktiskt levererar, eftersom hemsidan ofta är det första en kund ser." },
-      admin: { title: "Innehåll ni uppdaterar själva.", text: "Ändra texter, bilder, priser och nyheter i en enkel redigerare, utan en utvecklare för varje liten ändring. Det tekniska sköts åt er." },
-      outdated: { title: "En sida som faktiskt speglar er idag.", text: "Om er webbplats byggdes för tre år sedan och inget har ändrats jobbar den emot er. En ny sida som är lätt att uppdatera håller sig aktuell utan ansträngning." },
-      new: { title: "En stark start för något nytt.", text: "Startar ni ett företag, en ny verksamhet eller ett nytt erbjudande? Börja med en hemsida som känns etablerad från första dagen, med allt kunderna behöver för att hitta och kontakta er." },
-      other: { title: "Vi löser det tillsammans.", text: "Alla behov passar inte i en ruta. Berätta vad ni funderar på så tar vi fram vad som är vettigt: en hel sida, en enskild funktion, eller något ni inte sett förut." },
-    },
-    th: {
-      members: { title: "ได้รับการติดต่อมากขึ้น", text: "เว็บไซต์ควรทำให้การติดต่อเป็นเรื่องง่าย ด้วยปุ่มที่ชัดเจน ฟอร์มที่เรียบง่าย และหน้าที่ตอบคำถามที่ลูกค้ามักสงสัยก่อนติดต่อคุณ" },
-      impression: { title: "ความประทับใจแรกที่สมกับธุรกิจของคุณ", text: "เว็บไซต์ธุรกิจจำนวนมากดูเหมือนเทมเพลต เว็บไซต์ของคุณควรสะท้อนคุณภาพของสิ่งที่คุณส่งมอบจริง เพราะเว็บไซต์มักเป็นสิ่งแรกที่ลูกค้าเห็น" },
-      admin: { title: "เนื้อหาที่คุณอัปเดตได้เอง", text: "แก้ไขข้อความ รูปภาพ ราคา และข่าวสารผ่านระบบที่ใช้งานง่าย โดยไม่ต้องพึ่งนักพัฒนาทุกครั้งที่มีการเปลี่ยนแปลงเล็กน้อย ส่วนงานด้านเทคนิคเราดูแลให้" },
-      outdated: { title: "เว็บไซต์ที่สะท้อนตัวตนคุณตอนนี้จริงๆ", text: "ถ้าเว็บไซต์ของคุณสร้างมาสามปีแล้วและไม่เคยเปลี่ยนแปลง มันกำลังเป็นผลเสียต่อคุณ เว็บไซต์ใหม่ที่อัปเดตง่ายจะทันสมัยอยู่เสมอโดยไม่ต้องใช้ความพยายาม" },
-      new: { title: "จุดเริ่มต้นที่แข็งแกร่งสำหรับสิ่งใหม่", text: "กำลังเปิดธุรกิจ สาขาใหม่ หรือบริการใหม่? เริ่มต้นด้วยเว็บไซต์ที่ดูน่าเชื่อถือตั้งแต่วันแรก พร้อมทุกสิ่งที่ลูกค้าต้องใช้เพื่อค้นหาและติดต่อคุณ" },
-      other: { title: "มาคิดหาทางออกด้วยกัน", text: "ไม่ใช่ทุกความต้องการจะเข้ากับตัวเลือกสำเร็จรูป บอกเราว่าคุณกำลังคิดอะไรอยู่ แล้วเราจะช่วยหาสิ่งที่เหมาะสม ไม่ว่าจะเป็นเว็บไซต์เต็มรูปแบบ ฟีเจอร์เดียว หรือสิ่งที่คุณไม่เคยเห็นมาก่อน" },
-    },
-  };
-  let currentLang = 'en';
-  let currentNeedKey = null;
-  const needPicker = document.getElementById('needPicker');
-  const needResponse = document.getElementById('needResponse');
-  const needAnswer = document.getElementById('needAnswer');
-  function renderNeedAnswer(key) {
-    const data = NEEDS_I18N[currentLang][key];
-    needAnswer.innerHTML = `<h3>${data.title}</h3><p>${data.text}</p>`;
+  // Publish an offer: what the visitor types shows up on the phone, in the real site's banner.
+  const DEMO = { en: 'Try a class for free, weeks 3 and 4', sv: 'Prova gratis vecka 3 och 4', th: 'Try a class for free, weeks 3 and 4' };
+  const demoForm = document.getElementById('demoForm'), demoText = document.getElementById('demoText'), demoPhone = document.getElementById('demoPhone'), demoOut = document.getElementById('demoOut');
+  let demoTouched = false;
+  function demoSet(live) {
+    if (live) demoOut.textContent = demoText.value.trim() || DEMO[document.documentElement.lang] || DEMO.en;
+    demoForm.classList.toggle('is-live', live); demoPhone.classList.toggle('is-live', live);
   }
-  document.querySelectorAll('.need-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      currentNeedKey = btn.dataset.need;
-      document.querySelectorAll('.need-btn').forEach(b => b.classList.toggle('is-selected', b === btn));
-      renderNeedAnswer(currentNeedKey);
-      needPicker.style.display = 'none';
-      needResponse.style.display = 'block';
-      needResponse.querySelector('form').style.display = 'flex';
-      document.getElementById('formSuccess').style.display = 'none';
-    });
-  });
-  document.getElementById('needBack').addEventListener('click', () => {
-    needResponse.style.display = 'none';
-    needPicker.style.display = 'block';
-    currentNeedKey = null;
-  });
+  function demoLang(lang) {
+    if (!demoTouched) demoText.value = DEMO[lang] || DEMO.en;
+    if (demoPhone.classList.contains('is-live')) demoSet(true);
+    const img = document.getElementById('demoImg'), src = img.getAttribute('src').replace(/mg-phone-\w+/, 'mg-phone-' + (lang === 'sv' ? 'sv' : 'en'));
+    if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+  }
+  demoForm.addEventListener('submit', e => { e.preventDefault(); demoTouched = true; demoSet(!demoForm.classList.contains('is-live')); });
+  demoText.addEventListener('input', () => { demoTouched = true; if (demoForm.classList.contains('is-live')) demoSet(true); });
+  // plays once by itself when it comes into view, unless the visitor got there first
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => { if (!demoTouched) demoSet(true); }, 1500); } }, { threshold: 0.6 }).observe(demoPhone);
+
   document.querySelectorAll('.chip').forEach(chip => {
     chip.addEventListener('click', () => {
       chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
@@ -683,16 +624,14 @@
       const lab = f.querySelector('label'), inp = f.querySelector('input:not([type=checkbox]), textarea, select');
       if (lab && inp) data[lab.textContent.trim()] = (inp.value || '').trim() || '-';
     });
-    const nw = contactForm.querySelector('.no-website-toggle input'); if (nw && nw.checked) data['No current website'] = 'yes';
     contactForm.querySelectorAll('.field-block').forEach(b => {
       const t = b.querySelector('.field-label-text').textContent.trim();
       const picked = [...b.querySelectorAll('.chip[aria-pressed="true"]')].map(c => c.textContent.trim());
       data[t] = picked.join(', ') || '-';
     });
-    const need = document.querySelector('.need-btn.is-selected'); if (need) data['Need'] = need.textContent.trim();
     const em = contactForm.querySelector('input[type=email]'); if (em) { data.email = em.value.trim(); data.replyto = em.value.trim(); }
     const nm = contactForm.querySelector('.field input[type=text]'); if (nm) data.name = nm.value.trim();
-    sendLead(contactForm, 'Project enquiry: ' + (contactForm.querySelectorAll('.field input[type=text]')[1]?.value || ''), data,
+    sendLead(contactForm, 'Project enquiry: ' + (document.getElementById('cf3').value.trim() || data.name || ''), data,
       () => { contactForm.style.display = 'none'; document.getElementById('formSuccess').style.display = 'block'; });
   });
 
@@ -707,32 +646,13 @@
     "fw_preview_link": "Visit mastersgym.se",
     "fw_yours": "Your business?",
     "fw_yours_cta": "Get a free first draft of your new homepage",
-    "ft_link": "Try the interactive tour",
     "care_h2": "You run your business.<br>We run the website.",
-    "contact_h2": "Rather talk about a project first?",
-    "contact_sub": "Pick what matters most right now, and we'll show you how we can help.",
-    "need_members": "More enquiries",
-    "need_impression": "A stronger first impression",
-    "need_admin": "Easier content updates",
-    "need_outdated": "Replace an outdated website",
-    "need_new": "Launching something new",
-    "need_other": "Something else",
-    "need_back": "&larr; Back",
+    "contact_h2": "Rather talk first?",
+    "contact_sub": "Write a line or two about what you need. You get a reply within one business day.",
     "f_name": "Name",
     "f_email": "Email",
     "f_company": "Company / organisation",
     "f_website": "Existing website",
-    "f_no_website": "No current website",
-    "f_goal": "What are you looking to improve, build or solve?",
-    "f_features_label": "Features / functionality",
-    "chip_cms": "Content management / CMS",
-    "chip_schedule": "Opening hours / schedules",
-    "chip_booking": "Booking",
-    "chip_membership": "Customer accounts / sign-up",
-    "chip_leadforms": "Contact or lead forms",
-    "chip_calendar": "Calendar integration",
-    "chip_ecom": "E-commerce / payments",
-    "chip_notsure1": "Not sure yet",
     "f_budget_label": "Budget",
     "chip_budget1": "Under 20,000 SEK",
     "chip_budget2": "20,000-40,000 SEK",
@@ -745,18 +665,11 @@
     "chip_3months": "1-3 months",
     "chip_6months": "3-6 months",
     "chip_nodeadline": "No fixed deadline",
-    "f_found": "How did you find Stormie Studios?",
-    "opt_referral": "Referral",
-    "opt_instagram": "Instagram",
-    "opt_google": "Google",
-    "opt_sawsite": "Saw another Stormie Studios website",
-    "opt_outreach": "Direct outreach",
-    "opt_other": "Other",
     "f_send": "Send",
     "f_privacy": "Privacy policy",
     "f_success_h": "Request received.",
     "f_success_p": "We'll review your project details and get back to you within one business day. If it looks like a good fit, you'll get a link to book a call.",
-    "faq_h2": "Frequently asked questions",
+    "faq_h2": "Good to know",
     "fd_h2": "See your new website before you decide.",
     "fd_p": "Tell us about your business and we design a first draft of your new homepage, with your name, your content and your colours. You get it as a private link. No cost and no commitment. Offered to selected businesses after a short review.",
     "fd_s1": "Send a short request",
@@ -776,15 +689,19 @@
     "wk_case": "See the full case",
     "sp_you": "What you do",
     "sp_we": "What we do",
-    "y1": "Change text and images",
-    "y2": "Update prices and opening hours",
-    "y3": "Publish news and offers",
-    "w1": "Design and build the site",
-    "w2": "Host it and keep it secure",
-    "w3": "Backups, updates and maintenance",
     "fw_h2": "Selected work",
     "fw_cat_mg": "A new website for a Stockholm kickboxing club, built to turn visitors into members.",
-    "care_cap": "A client publishing an offer on their own site."
+    "sp_you_p": "Change text, images, prices and opening hours. Post news and offers. No code.",
+    "sp_we_p": "Design and build the site, then host it, secure it, back it up and keep it running.",
+    "dm_t": "Try it. Write an offer and publish it.",
+    "dm_l": "Offer text",
+    "dm_on": "Publish",
+    "dm_off": "Take it down",
+    "dm_live": "Live on the site",
+    "dm_cap": "The phone shows the real Masters Gym site. The editor is a simplified version of theirs.",
+    "contact_or": "Or email",
+    "f_msg": "What do you need help with?",
+    "f_more": "Add details (optional)"
   },
   "sv": {
     "hero_h1_1": "Skräddarsydda webbplatser.",
@@ -795,32 +712,13 @@
     "fw_preview_link": "Besök mastersgym.se",
     "fw_yours": "Ert företag?",
     "fw_yours_cta": "Få ett gratis första utkast av er nya startsida",
-    "ft_link": "Testa den interaktiva genomgången",
     "care_h2": "Ni driver företaget.<br>Vi sköter sajten.",
-    "contact_h2": "Vill ni hellre prata om ett projekt först?",
-    "contact_sub": "Välj det som är viktigast just nu så visar vi hur vi kan hjälpa till.",
-    "need_members": "Fler förfrågningar",
-    "need_impression": "Ett starkare första intryck",
-    "need_admin": "Enklare innehållsuppdateringar",
-    "need_outdated": "Ersätta en föråldrad webbplats",
-    "need_new": "Lansera något nytt",
-    "need_other": "Något annat",
-    "need_back": "&larr; Tillbaka",
+    "contact_h2": "Vill ni hellre prata först?",
+    "contact_sub": "Skriv en rad eller två om vad ni behöver. Ni får svar inom en arbetsdag.",
     "f_name": "Namn",
     "f_email": "E-post",
     "f_company": "Företag / organisation",
     "f_website": "Befintlig webbplats",
-    "f_no_website": "Ingen nuvarande webbplats",
-    "f_goal": "Vad vill ni förbättra, bygga eller lösa?",
-    "f_features_label": "Funktioner",
-    "chip_cms": "Innehållshantering / CMS",
-    "chip_schedule": "Öppettider / scheman",
-    "chip_booking": "Bokning",
-    "chip_membership": "Kundkonton / registrering",
-    "chip_leadforms": "Kontakt- eller intresseformulär",
-    "chip_calendar": "Kalenderintegration",
-    "chip_ecom": "E-handel / betalningar",
-    "chip_notsure1": "Inte säker ännu",
     "f_budget_label": "Budget",
     "chip_budget1": "Under 20 000 kr",
     "chip_budget2": "20 000–40 000 kr",
@@ -833,18 +731,11 @@
     "chip_3months": "1–3 månader",
     "chip_6months": "3–6 månader",
     "chip_nodeadline": "Ingen bestämd deadline",
-    "f_found": "Hur hittade ni Stormie Studios?",
-    "opt_referral": "Rekommendation",
-    "opt_instagram": "Instagram",
-    "opt_google": "Google",
-    "opt_sawsite": "Sett en annan Stormie Studios-webbplats",
-    "opt_outreach": "Direktkontakt",
-    "opt_other": "Annat",
     "f_send": "Skicka",
     "f_privacy": "Integritetspolicy",
     "f_success_h": "Förfrågan mottagen.",
     "f_success_p": "Vi går igenom era uppgifter och återkommer inom en arbetsdag. Om det verkar passa får ni en länk för att boka ett samtal.",
-    "faq_h2": "Vanliga frågor",
+    "faq_h2": "Bra att veta",
     "fd_h2": "Se er nya hemsida innan ni bestämmer er.",
     "fd_p": "Berätta om ert företag så designar vi ett första utkast av er nya startsida, med ert namn, ert innehåll och era färger. Ni får det som en privat länk. Det kostar ingenting och ni binder er inte till något. Erbjuds utvalda företag efter en kort genomgång.",
     "fd_s1": "Skicka en kort förfrågan",
@@ -864,15 +755,19 @@
     "wk_case": "Se hela caset",
     "sp_you": "Det ni gör",
     "sp_we": "Det vi gör",
-    "y1": "Ändra texter och bilder",
-    "y2": "Uppdatera priser och öppettider",
-    "y3": "Publicera nyheter och erbjudanden",
-    "w1": "Designa och bygga sajten",
-    "w2": "Drifta den och hålla den säker",
-    "w3": "Backuper, uppdateringar och underhåll",
     "fw_h2": "Utvalda projekt",
     "fw_cat_mg": "En ny hemsida för en kickboxningsklubb i Stockholm, byggd för att göra besökare till medlemmar.",
-    "care_cap": "En kund publicerar ett erbjudande på sin egen sajt."
+    "sp_you_p": "Ändrar texter, bilder, priser och öppettider. Lägger ut nyheter och erbjudanden. Ingen kod.",
+    "sp_we_p": "Designar och bygger sajten. Sedan sköter vi drift, säkerhet, backuper och underhåll.",
+    "dm_t": "Testa själv. Skriv ett erbjudande och publicera det.",
+    "dm_l": "Text i erbjudandet",
+    "dm_on": "Publicera",
+    "dm_off": "Ta ner det",
+    "dm_live": "Ute på sajten",
+    "dm_cap": "Telefonen visar Masters Gyms riktiga sajt. Redigeraren är en förenklad version av deras.",
+    "contact_or": "Eller mejla",
+    "f_msg": "Vad behöver ni hjälp med?",
+    "f_more": "Lägg till detaljer (valfritt)"
   },
   "th": {
     "hero_h1_1": "เว็บไซต์ที่ออกแบบเฉพาะ",
@@ -882,33 +777,14 @@
     "hero_cta": "คุยเรื่องโปรเจกต์",
     "fw_yours": "ธุรกิจของคุณ?",
     "fw_yours_cta": "รับแบบร่างหน้าแรกเว็บไซต์ใหม่ของคุณฟรี",
-    "ft_link": "ลองทัวร์แบบอินเทอร์แอคทีฟ",
     "fw_preview_link": "เยี่ยมชม mastersgym.se",
     "care_h2": "คุณบริหารธุรกิจ<br>เราดูแลเว็บไซต์",
-    "contact_h2": "อยากคุยเรื่องโปรเจกต์ก่อนไหม?",
-    "contact_sub": "เลือกสิ่งที่สำคัญที่สุดตอนนี้ แล้วเราจะแสดงให้เห็นว่าเราช่วยได้อย่างไร",
-    "need_members": "ได้รับการติดต่อมากขึ้น",
-    "need_impression": "ความประทับใจแรกที่ดีขึ้น",
-    "need_admin": "อัปเดตเนื้อหาได้ง่ายขึ้น",
-    "need_outdated": "แทนที่เว็บไซต์ที่ล้าสมัย",
-    "need_new": "เปิดตัวสิ่งใหม่",
-    "need_other": "อื่นๆ",
-    "need_back": "&larr; กลับ",
+    "contact_h2": "อยากคุยกันก่อนไหม?",
+    "contact_sub": "เขียนสั้นๆ ว่าคุณต้องการอะไร คุณจะได้รับคำตอบภายในหนึ่งวันทำการ",
     "f_name": "ชื่อ",
     "f_email": "อีเมล",
     "f_company": "บริษัท / องค์กร",
     "f_website": "เว็บไซต์ที่มีอยู่",
-    "f_no_website": "ยังไม่มีเว็บไซต์",
-    "f_goal": "คุณต้องการปรับปรุง สร้าง หรือแก้ปัญหาอะไร?",
-    "f_features_label": "คุณสมบัติ / ฟีเจอร์",
-    "chip_cms": "ระบบจัดการเนื้อหา / CMS",
-    "chip_schedule": "เวลาทำการ / ตารางเวลา",
-    "chip_booking": "การจอง",
-    "chip_membership": "บัญชีลูกค้า / การสมัคร",
-    "chip_leadforms": "แบบฟอร์มติดต่อ",
-    "chip_calendar": "การเชื่อมต่อปฏิทิน",
-    "chip_ecom": "อีคอมเมิร์ซ / การชำระเงิน",
-    "chip_notsure1": "ยังไม่แน่ใจ",
     "f_budget_label": "งบประมาณ",
     "chip_budget1": "ต่ำกว่า 20,000 SEK",
     "chip_budget2": "20,000-40,000 SEK",
@@ -921,18 +797,11 @@
     "chip_3months": "1–3 เดือน",
     "chip_6months": "3–6 เดือน",
     "chip_nodeadline": "ไม่มีกำหนดเวลาตายตัว",
-    "f_found": "คุณรู้จัก Stormie Studios ได้อย่างไร?",
-    "opt_referral": "การแนะนำ",
-    "opt_instagram": "Instagram",
-    "opt_google": "Google",
-    "opt_sawsite": "เห็นเว็บไซต์ Stormie Studios อื่น",
-    "opt_outreach": "ติดต่อโดยตรง",
-    "opt_other": "อื่นๆ",
     "f_send": "ส่ง",
     "f_privacy": "นโยบายความเป็นส่วนตัว",
     "f_success_h": "ได้รับคำขอแล้ว",
     "f_success_p": "เราจะตรวจสอบรายละเอียดโปรเจกต์และติดต่อกลับภายในหนึ่งวันทำการ หากเหมาะสม คุณจะได้รับลิงก์สำหรับนัดเวลาคุย",
-    "faq_h2": "คำถามที่พบบ่อย",
+    "faq_h2": "สิ่งที่ควรรู้",
     "fd_h2": "ดูเว็บไซต์ใหม่ของคุณก่อนตัดสินใจ",
     "fd_p": "เล่าเกี่ยวกับธุรกิจของคุณ แล้วเราจะออกแบบแบบร่างแรกของหน้าแรกเว็บไซต์ใหม่ พร้อมชื่อ เนื้อหา และสีของคุณ คุณจะได้รับเป็นลิงก์ส่วนตัว ไม่มีค่าใช้จ่ายและไม่มีข้อผูกมัด สำหรับธุรกิจที่ได้รับการคัดเลือกหลังการพิจารณาเบื้องต้น",
     "fd_s1": "ส่งคำขอสั้นๆ",
@@ -952,27 +821,25 @@
     "wk_case": "ดูกรณีศึกษาฉบับเต็ม",
     "sp_you": "สิ่งที่คุณทำ",
     "sp_we": "สิ่งที่เราทำ",
-    "y1": "แก้ไขข้อความและรูปภาพ",
-    "y2": "อัปเดตราคาและเวลาทำการ",
-    "y3": "เผยแพร่ข่าวสารและข้อเสนอ",
-    "w1": "ออกแบบและสร้างเว็บไซต์",
-    "w2": "ดูแลโฮสติ้งและความปลอดภัย",
-    "w3": "สำรองข้อมูล อัปเดต และบำรุงรักษา",
     "fw_h2": "ผลงานที่คัดสรร",
     "fw_cat_mg": "เว็บไซต์ใหม่สำหรับยิมคิกบ็อกซิ่งในสตอกโฮล์ม สร้างมาเพื่อเปลี่ยนผู้เข้าชมเป็นสมาชิก",
-    "care_cap": "ลูกค้าเผยแพร่ข้อเสนอบนเว็บไซต์ของตัวเอง"
+    "sp_you_p": "แก้ไขข้อความ รูปภาพ ราคา และเวลาทำการ เผยแพร่ข่าวสารและข้อเสนอ ไม่ต้องเขียนโค้ด",
+    "sp_we_p": "ออกแบบและสร้างเว็บไซต์ จากนั้นดูแลโฮสติ้ง ความปลอดภัย การสำรองข้อมูล และการบำรุงรักษา",
+    "dm_t": "ลองดู เขียนข้อเสนอแล้วเผยแพร่",
+    "dm_l": "ข้อความข้อเสนอ",
+    "dm_on": "เผยแพร่",
+    "dm_off": "นำออก",
+    "dm_live": "ออนไลน์บนเว็บไซต์แล้ว",
+    "dm_cap": "โทรศัพท์แสดงเว็บไซต์จริงของ Masters Gym ส่วนตัวแก้ไขเป็นเวอร์ชันแบบย่อ",
+    "contact_or": "หรืออีเมล",
+    "f_msg": "คุณต้องการความช่วยเหลือเรื่องอะไร?",
+    "f_more": "เพิ่มรายละเอียด (ไม่บังคับ)"
   }
 };
 
-  window.onLangChange = function (lang) {
-    currentLang = lang;
-    renderFaqs(lang);
-    if (currentNeedKey && needResponse.style.display !== 'none') {
-      renderNeedAnswer(currentNeedKey);
-    }
-  };
+  window.onLangChange = function (lang) { renderFaqs(lang); demoLang(lang); };
 </script>
-<script src="/nav.js?v=20261229b"></script>
+<script src="/nav.js?v=20261229c"></script>
 
 </body>
 </html>
