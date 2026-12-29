@@ -207,7 +207,7 @@
   .work-title { margin-bottom: clamp(32px, 4vw, 56px) !important; }
   .project { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 40px 72px; align-items: center; }
   .shot { position: relative; container-type: size; aspect-ratio: 1.6; overflow: hidden; border-radius: 6px; background: #0b0b0b; }
-  .shot-in { position: absolute; inset: 0; --x: 54; --bw: 43.4cqh; --l: calc(var(--x) * 1cqw - var(--bw) / 2); }
+  .shot-in { position: absolute; inset: 0; --x: 64; --bw: 43.4cqh; --l: calc(var(--x) * 1cqw - var(--bw) / 2); }
   .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
   .shot-new { clip-path: polygon(0 0, calc(var(--l) + var(--bw)) 0, calc(var(--l) + var(--bw) * 0.36) 52.8%, calc(var(--l) + var(--bw) * 0.5) 53.5%, var(--l) 100%, 0 100%); }
   .shot .cut-bolt { pointer-events: none; }
@@ -285,6 +285,28 @@
   @media (max-width: 900px) { .care-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; } .demo { margin: 0 auto; } }
   @media (max-width: 560px) { .care-cols { grid-template-columns: minmax(0, 1fr); } }
   @media (prefers-reduced-motion: reduce) { .demo-banner, .demo-live { transition: none; } }
+  /* ============ COMPARE TABS ============ */
+  .shot-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .shot-tabs button { padding: 11px 20px; border: 0; border-radius: 99px; background: transparent; box-shadow: inset 0 0 0 2px var(--line); color: var(--text); font: inherit; font-size: 16px; font-weight: 650; cursor: pointer; transition: box-shadow 0.2s, background 0.2s, scale 0.25s cubic-bezier(0.3, 1.45, 0.4, 1); }
+  .shot-tabs button:hover { box-shadow: inset 0 0 0 2px var(--text); }
+  .shot-tabs button:active { scale: 0.94; }
+  .shot-tabs button[aria-pressed="true"] { background: var(--text); color: var(--bg); box-shadow: none; }
+  .shot-tabs button:focus-visible { border-radius: 99px; }
+  .shot-note { margin-top: 10px; font-size: 17px; line-height: 1.5; max-width: 36em; }
+  .shot { box-shadow: 0 0 0 1px var(--line); }
+
+  /* ============ FREE DRAFT: white, with the orange kept for the form ============ */
+  .home .draft { background: var(--bg); color: var(--text); clip-path: none; margin-top: 0; padding-top: clamp(40px, 5vw, 72px); padding-bottom: clamp(56px, 7vw, 104px); }
+  .home .draft h2 { color: var(--text); }
+  .home .draft ol li { border-top-color: var(--line); }
+  .home .draft-box { background: #ff4d1c; color: #0b0b0b; padding: clamp(22px, 3vw, 44px); --muted: #0b0b0b; --line: #0b0b0b; --text: #0b0b0b; }
+  .home .draft-box .field :is(input, textarea) { border-color: transparent; }
+  .home .draft-box .field :is(input, textarea):focus-visible { outline: 3px solid #0b0b0b; }
+  .home .draft-box .form-error { color: #0b0b0b; font-weight: 650; }
+  .home .draft .go-dark .go-fill, .home .draft .go-dark:is(:focus-visible, .is-on) .go-fill { background: #fff; }
+  .home .draft .go-dark .go-knob { background: #fff; }
+  .band { height: calc(var(--slant) + clamp(16px, 1.6vw, 26px)); background: #ff4d1c; clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); }
+  .home .faq { padding-top: clamp(40px, 5vw, 80px); }
 </style>
 </head>
 <body class="home" data-theme="c">
@@ -352,16 +374,28 @@
     <h2 class="work-title" data-i18n="fw_h2">Selected work</h2>
     <div class="project">
       <div>
+        <div class="shot-tabs" role="group" aria-label="Masters Gym">
+          <button type="button" aria-pressed="true" data-show="1" data-i18n="cp_t1">Classes</button>
+          <button type="button" aria-pressed="false" data-show="2" data-i18n="cp_t2">News</button>
+        </div>
         <div class="shot" id="shot">
           <div class="shot-in">
-            <img src="hero-old.jpg" width="1600" height="886" loading="lazy" alt="The old Masters Gym website: a full-screen team photo with a menu on top of it">
-            <img class="shot-new" src="hero-new.jpg" width="2000" height="1250" loading="lazy" alt="The new Masters Gym website: a large headline, Where everyone is equal, with buttons to book a trial and become a member">
+            <div class="pair" data-pair="1">
+              <img src="cmp-classes-old.jpg" width="1165" height="728" loading="lazy" alt="The old classes section: a photo and a short text on a plain green background">
+              <img class="shot-new" src="cmp-classes-new.jpg" width="1400" height="875" loading="lazy" alt="The new classes section: a large action photo with the name of the class and a button to see it">
+            </div>
+            <div class="pair" data-pair="2" hidden>
+              <img src="cmp-news-old.jpg" width="1417" height="886" loading="lazy" alt="The old news page: dates and headlines scattered on a plain background">
+              <img class="shot-new" src="cmp-news-new.jpg" width="1130" height="706" loading="lazy" alt="The new news page: cards with pictures, categories and dates">
+            </div>
             <svg class="cut-bolt" viewBox="0 0 92 212" preserveAspectRatio="none" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg>
             <span class="shot-grip" aria-hidden="true"><svg width="22" height="14" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 2 8l6 6M18 2l6 6-6 6"/></svg></span>
-            <input class="shot-range" type="range" min="0" max="100" value="54" aria-label="Compare the old and new Masters Gym website">
+            <input class="shot-range" type="range" min="0" max="100" value="64" aria-label="Compare the old and new Masters Gym website">
           </div>
         </div>
         <div class="shot-cap"><span data-i18n="st_new">New site</span><span data-i18n="st_old">Old site</span></div>
+        <p class="shot-note" data-note="1" data-i18n="cp_c1">Before, one general text for everyone. Now, each class has its own card, and beginners can see where to start.</p>
+        <p class="shot-note" data-note="2" data-i18n="cp_c2" hidden>Before, headlines scattered over the page. Now, pictures and categories, posted by the club itself.</p>
       </div>
       <ul class="names">
         <li>
@@ -438,6 +472,8 @@
     </div>
   </div>
 </section>
+
+<div class="band" aria-hidden="true"></div>
 
 <section id="faq" class="faq">
   <div class="wrap faq-grid">
@@ -590,6 +626,15 @@
   (function () {
     const shot = document.querySelector('.shot-in'), range = shot.querySelector('.shot-range');
     range.addEventListener('input', () => shot.style.setProperty('--x', range.value));
+    const box = document.getElementById('shot'), tabs = [...document.querySelectorAll('.shot-tabs button')];
+    tabs.forEach(t => t.addEventListener('click', () => {
+      const n = t.dataset.show;
+      tabs.forEach(o => o.setAttribute('aria-pressed', o === t));
+      document.querySelectorAll('[data-pair]').forEach(e => { e.hidden = e.dataset.pair !== n; });
+      document.querySelectorAll('[data-note]').forEach(e => { e.hidden = e.dataset.note !== n; });
+      range.value = 64; shot.style.removeProperty('--x');
+      box.classList.remove('strike'); void box.offsetWidth; box.classList.add('strike');
+    }));
   })();
 
   // Publish an offer: what the visitor types shows up on the phone, in the real site's banner.
@@ -666,6 +711,10 @@
   // ---------- Page-specific translations (merged with shared nav/footer strings in nav.js) ----------
   window.PAGE_I18N = {
   "en": {
+    "cp_t1": "Classes",
+    "cp_t2": "News",
+    "cp_c1": "Before, one general text for everyone. Now, each class has its own card, and beginners can see where to start.",
+    "cp_c2": "Before, headlines scattered over the page. Now, pictures and categories, posted by the club itself.",
     "hero_h1_1": "Custom websites.",
     "hero_h1_2": "Built to perform.",
     "hero_tag": "Professionally managed.",
@@ -733,6 +782,10 @@
     "f_more": "Add details (optional)"
   },
   "sv": {
+    "cp_t1": "Pass",
+    "cp_t2": "Nyheter",
+    "cp_c1": "Förut en allmän text för alla. Nu har varje pass sitt eget kort, och nybörjare ser var de ska börja.",
+    "cp_c2": "Förut rubriker utspridda över sidan. Nu bilder och kategorier, publicerade av klubben själv.",
     "hero_h1_1": "Skräddarsydda webbplatser.",
     "hero_h1_2": "Byggda för resultat.",
     "hero_tag": "Professionellt förvaltade.",
@@ -800,6 +853,10 @@
     "f_more": "Lägg till detaljer (valfritt)"
   },
   "th": {
+    "cp_t1": "คลาส",
+    "cp_t2": "ข่าวสาร",
+    "cp_c1": "เมื่อก่อนมีข้อความทั่วไปสำหรับทุกคน ตอนนี้แต่ละคลาสมีการ์ดของตัวเอง และผู้เริ่มต้นเห็นว่าควรเริ่มตรงไหน",
+    "cp_c2": "เมื่อก่อนหัวข้อกระจัดกระจาย ตอนนี้มีรูปภาพและหมวดหมู่ โดยยิมเผยแพร่เอง",
     "hero_h1_1": "เว็บไซต์ที่ออกแบบเฉพาะ",
     "hero_h1_2": "สร้างมาเพื่อให้ผลลัพธ์",
     "hero_tag": "ดูแลอย่างมืออาชีพ",
