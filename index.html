@@ -352,41 +352,52 @@
   /* ============ THE WEBSITE THAT BUILDS ITSELF ============ */
   .draft-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; margin-bottom: clamp(32px, 4vw, 60px); }
   .draft-top .draft-lead { margin: 0 0 20px; } .draft-top .draft-sel { margin: 0; }
-  .home .draft-grid { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 40px 56px; }
-  .bld-win { border-radius: 12px; overflow: hidden; background: #0b0b0b; box-shadow: 0 0 0 3px #0b0b0b, 0 40px 70px -40px rgba(0,0,0,0.55); }
-  [data-mode="dark"] .bld-win { box-shadow: 0 0 0 3px #3a3a3e; }
-  .bld-bar { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; }
-  .bld-bar i { width: 11px; height: 11px; border-radius: 50%; background: #55555a; } .bld-bar i:first-child { background: var(--accent); }
-  .bld-bar span { margin-left: 12px; color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bld-view { --x: 128; --bw: 43.4cqh; position: relative; container-type: size; aspect-ratio: 1.6; overflow: hidden; background: #f3f3f4; --dk: #17181c; }
+  @font-face { font-family: 'Instrument Serif'; src: url(/fonts/instrument-serif.woff2) format('woff2'); font-display: swap; }
+  .home .draft-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px 40px; }
+  .home .draft-box { border-radius: 18px; } .home .draft-box .field :is(input, textarea) { border-radius: 9px; }
+  .bld-win { border-radius: 18px; overflow: hidden; background: #0b0b0b; color: #fff; box-shadow: 0 50px 80px -50px rgba(0,0,0,0.6); }
+  [data-mode="dark"] .bld-win { box-shadow: 0 0 0 1px #3a3a3e; }
+  .bld-bar { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; }
+  .bld-bar i { width: 11px; height: 11px; border-radius: 50%; background: #4c4c51; } .bld-bar i:first-child { background: var(--accent); }
+  .bld-bar span { margin-left: 12px; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bld-view { --x: 128; --bw: 43.4cqh; position: relative; container-type: size; aspect-ratio: 1.6; overflow: hidden; background: #f3f3f4; }
   .bld-view > * { --l: calc(var(--x) * 1cqw - var(--bw) / 2); }
-  .bld-view[data-pal="1"] { --b: #ffd23f; --i: #1a1408; --pop: #f2542d; } .bld-view[data-pal="2"] { --b: #f8cfda; --i: #3f1026; --pop: #b3234f; } .bld-view[data-pal="3"] { --b: #123c34; --i: #eef7f0; --pop: #ffb454; }
+  .bld-view[data-pal="1"] { --pop: #ffb224; } .bld-view[data-pal="2"] { --pop: #ff8fa3; } .bld-view[data-pal="3"] { --pop: #c9f24b; }
   .wire { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #8d8d94; stroke-width: 0.45; }
-  .site { position: absolute; inset: 0; background: var(--b); color: var(--i); clip-path: polygon(-20% 0, calc(var(--l) + var(--bw)) 0, calc(var(--l) + var(--bw) * 0.36) 52.8%, calc(var(--l) + var(--bw) * 0.5) 53.5%, var(--l) 100%, -20% 100%); }
-  .site-nav { position: absolute; inset: 4.4cqw 4.6cqw auto; display: flex; justify-content: space-between; align-items: center; font-size: 2.7cqw; line-height: 1.2; }
-  .site-nav b { font-weight: 750; max-width: 60cqw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .site-nav span { display: flex; gap: 2.6cqw; } .site-nav i { width: 6cqw; height: 0.7cqw; background: var(--i); }
-  .site-h { position: absolute; left: 4.6cqw; top: 15cqw; width: 49cqw; font-size: 7.6cqw; line-height: 1; }
-  .site-b { position: absolute; left: 4.6cqw; top: 42.5cqw; padding: 1.5cqw 3cqw; background: var(--i); color: var(--b); font-size: 2.2cqw; line-height: 1.2; font-weight: 700; border-radius: 9cqw; }
-  .art { position: absolute; right: 3cqw; top: 8cqw; width: 41cqw; height: 41cqw; display: none; overflow: visible; }
-  .site-cards { position: absolute; left: 4.6cqw; right: 4.6cqw; top: 53cqw; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; } .site-cards i { height: 20cqw; background: var(--i); opacity: 0.16; border-radius: 1cqw 1cqw 0 0; } .site-cards i:nth-child(2) { background: var(--pop); opacity: 1; }
-  [data-type="cafe"] .art-cafe, [data-type="salon"] .art-salon, [data-type="build"] .art-build { display: block; }
-  [data-type="cafe"] .site-h { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: -0.02em; }
-  [data-type="salon"] .site-h { left: 50cqw; width: 45cqw; font-weight: 320; font-stretch: 112%; letter-spacing: -0.04em; font-size: 8cqw; } [data-type="salon"] .site-b { left: 50cqw; border-radius: 0; } [data-type="salon"] .art { right: auto; left: 4.6cqw; }
-  [data-type="build"] .site-h { font-weight: 850; font-stretch: 100%; letter-spacing: -0.045em; font-size: 9.2cqw; line-height: 1.02; } [data-type="build"] .site-b { border-radius: 0.6cqw; background: var(--pop); color: #17181c; }
-  :lang(th) .site-h { line-height: 1.3 !important; font-size: 6cqw !important; letter-spacing: 0 !important; font-weight: 700 !important; font-family: inherit !important; }
-  .cut-a, .cut-b { transform-origin: 200px 200px; } .cut-a { transform: rotate(18deg); } .cut-b { transform: rotate(-18deg); }
-  .bld-ctl { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 22px; margin-top: 22px; }
-  .bld-f { flex: 1 1 200px; } .bld-f label { display: block; font-size: 15px; font-weight: 650; margin-bottom: 8px; }
-  .bld-f input { width: 100%; height: 48px; padding: 0 14px; border: 2px solid var(--text); border-radius: 4px; background: var(--bg); color: var(--text); font: inherit; font-size: 17px; }
-  .bld-f input::placeholder { color: var(--muted); opacity: 1; } .bld-f input:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; }
-  .bld-types, .bld-pals { display: flex; gap: 8px; align-items: center; min-height: 48px; } .bld-pals { gap: 16px; padding: 0 6px; }
-  .bld-types button { height: 46px; padding: 0 18px; border: 0; border-radius: 99px; background: transparent; box-shadow: inset 0 0 0 2px var(--line); color: var(--text); font: inherit; font-size: 16px; font-weight: 650; cursor: pointer; transition: box-shadow 0.2s, background 0.2s, scale 0.25s cubic-bezier(0.3, 1.45, 0.4, 1); }
-  .bld-types button:hover { box-shadow: inset 0 0 0 2px var(--text); } .bld-types button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
-  .bld-pals button { width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer; transition: scale 0.25s cubic-bezier(0.3, 1.45, 0.4, 1); } .bld-pals button:hover { scale: 1.12; } .bld :is(.bld-types, .bld-pals) button:active { scale: 0.9; }
-  .bld-pals button:nth-child(1) { background: linear-gradient(115deg, #ffd23f 50%, #f2542d 50%); } .bld-pals button:nth-child(2) { background: linear-gradient(115deg, #f8cfda 50%, #b3234f 50%); } .bld-pals button:nth-child(3) { background: linear-gradient(115deg, #123c34 50%, #ffb454 50%); }
-  .bld-pals button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--text); } .bld :is(.bld-types, .bld-pals) button:focus-visible { border-radius: 99px; }
-  .bld-note { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .site { position: absolute; inset: 0; background: #14100e; color: #fff; clip-path: polygon(-20% 0, calc(var(--l) + var(--bw)) 0, calc(var(--l) + var(--bw) * 0.36) 52.8%, calc(var(--l) + var(--bw) * 0.5) 53.5%, var(--l) 100%, -20% 100%); }
+  .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+  [data-type="cafe"] .ph-cafe, [data-type="salon"] .ph-salon, [data-type="build"] .ph-build { visibility: visible; }
+  .site::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(12,8,6,0.62), transparent 24%, transparent 48%, rgba(12,8,6,0.72)); }
+  .site > :not(.ph) { z-index: 2; }
+  .site-nav { position: absolute; inset: 2.6cqw 3.6cqw auto; display: flex; justify-content: space-between; align-items: center; gap: 3cqw; font-size: 2cqw; line-height: 1.2; }
+  .site-nav b { font-size: 2.5cqw; font-weight: 700; letter-spacing: -0.02em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .site-nav span { flex: none; display: flex; align-items: center; gap: 2.8cqw; } .site-nav i { font-style: normal; font-weight: 550; }
+  .site-b { padding: 1.25cqw 2.4cqw; border-radius: 9cqw; background: var(--pop); color: #14100e; font-style: normal; font-weight: 700; transition: background 0.3s; }
+  .site-h { position: absolute; left: 3.6cqw; bottom: 3.6cqw; width: 66cqw; font-size: 9.6cqw; line-height: 0.95; font-weight: 800; font-stretch: 66%; letter-spacing: -0.01em; word-spacing: 0.1em; text-transform: uppercase; text-wrap: balance; }
+  .site-card { position: absolute; right: 3.6cqw; bottom: 3.6cqw; padding: 1.9cqw 2.4cqw; border-radius: 1.8cqw; background: rgba(18,14,12,0.42); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22); font-size: 1.9cqw; line-height: 1.35; }
+  .site-card span { display: block; opacity: 0.8; } .site-card b { font-size: 2.5cqw; font-weight: 700; letter-spacing: -0.01em; }
+  [data-type="salon"] .site { color: #191512; } [data-type="salon"] .site::before { background: linear-gradient(90deg, rgba(246,241,237,0.95) 22%, rgba(246,241,237,0.72) 42%, transparent 60%), linear-gradient(rgba(246,241,237,0.8), transparent 20%); }
+  [data-type="salon"] .site-h { bottom: auto; top: 14cqw; width: 50cqw; font-family: 'Instrument Serif', Georgia, serif; font-size: 11.6cqw; line-height: 0.92; font-weight: 400; font-stretch: normal; letter-spacing: -0.025em; word-spacing: 0; text-transform: none; }
+  [data-type="salon"] .site-nav span { padding: 0.7cqw 0.7cqw 0.7cqw 2.6cqw; margin: -0.7cqw -0.7cqw -0.7cqw 0; border-radius: 9cqw; background: rgba(255,255,255,0.8); }
+  [data-type="salon"] .site-card { right: auto; left: 3.6cqw; background: rgba(255,255,255,0.6); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.8); }
+  [data-type="build"] .site::before { background: linear-gradient(rgba(8,20,28,0.5), transparent 45%); }
+  [data-type="build"] .site-h { bottom: auto; top: 10cqw; width: 70cqw; font-size: 7.6cqw; line-height: 1; font-weight: 560; font-stretch: 108%; letter-spacing: -0.05em; word-spacing: 0; text-transform: none; }
+  :lang(th) .site .site-h { font-family: inherit; font-size: 7cqw; line-height: 1.3; letter-spacing: 0; font-weight: 700; }
+  .bld-ctl { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px; padding: 20px; }
+  .bld-f { flex: 1 1 190px; } .bld-f label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: rgba(255,255,255,0.8); }
+  .bld-f input { width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 10px; background: #232326; color: #fff; font: inherit; font-size: 17px; box-shadow: inset 0 0 0 1px #46464b; }
+  .bld-f input::placeholder { color: rgba(255,255,255,0.62); opacity: 1; } .bld-f input:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; }
+  .bld-types { display: flex; gap: 6px; }
+  .bld-types button { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px 0 5px; border: 0; border-radius: 99px; background: #232326; color: #fff; font: inherit; font-size: 15px; font-weight: 620; cursor: pointer; transition: background 0.2s, color 0.2s, scale 0.25s cubic-bezier(0.3, 1.45, 0.4, 1); }
+  .bld-types img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+  .bld-types button:hover { background: #38383c; } .bld-types button[aria-pressed="true"] { background: #fff; color: #111; }
+  .bld-pals { display: flex; gap: 14px; align-items: center; height: 48px; padding: 0 6px; }
+  .bld-pals button { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; transition: scale 0.25s cubic-bezier(0.3, 1.45, 0.4, 1); position: relative; } .bld-pals button::after { content: ''; position: absolute; inset: -7px; }
+  .bld-pals button:hover { scale: 1.14; } .bld :is(.bld-types, .bld-pals) button:active { scale: 0.92; }
+  .bld-pals button:nth-child(1) { background: #ffb224; } .bld-pals button:nth-child(2) { background: #ff8fa3; } .bld-pals button:nth-child(3) { background: #c9f24b; }
+  .bld-pals button[aria-pressed="true"] { box-shadow: 0 0 0 3px #0b0b0b, 0 0 0 5px #fff; } .bld :is(.bld-types, .bld-pals) button:focus-visible { border-radius: 99px; }
+  .bld-note { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  @media (max-width: 560px) { .bld-types { width: 100%; } .bld-types button { flex: 1 1 auto; justify-content: center; padding: 0 12px 0 5px; gap: 6px; font-size: 14px; } .bld-types img { width: 28px; height: 28px; } :lang(th) .bld-types img { display: none; } :lang(th) .bld-types button { padding: 0 10px; font-size: 13px; } .bld-view { aspect-ratio: 1.25; } .bld-view .site-nav i { display: none; } .bld-view .site-nav, .bld-view .site-card { font-size: 3.2cqw; } .bld-view .site-nav b, .bld-view .site-card b { font-size: 4cqw; } .bld-view[data-type="build"] .site-h { top: 13cqw; width: 90cqw; } .bld-view[data-type="salon"] .site-nav span { padding: 0; margin: 0; background: none; } }
 
   /* ============ FAQ ROWS ============ */
   .faq { interpolate-size: allow-keywords; }
@@ -402,7 +413,7 @@
   .charge { --c: 0; display: block; width: auto; height: clamp(180px, 21vw, 300px); margin-top: 36px; overflow: visible; }
   .charge-out { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
   .charge-in { fill: var(--accent); } #chg rect { transform-origin: 0 100%; transform: scaleY(var(--c)); transition: transform 0.7s cubic-bezier(0.3, 1.2, 0.4, 1); }
-  @media (max-width: 900px) { .charge { display: none; } .draft-top { grid-template-columns: minmax(0, 1fr); } .home .draft-grid { grid-template-columns: minmax(0, 1fr); } .bld-bar { height: 34px; } }
+  @media (max-width: 900px) { .charge { display: none; } .draft-top { grid-template-columns: minmax(0, 1fr); } .home .draft-grid { grid-template-columns: minmax(0, 1fr); } .bld-bar { height: 34px; } .bld-ctl { padding: 16px; } }
 
   @media (prefers-reduced-motion: no-preference) {
     .hero.strike .cut-bolt { animation: glow 0.9s ease-out 1.2s backwards; }
@@ -411,13 +422,9 @@
     @keyframes build { from { --x: -28; } }
     .run .wire path { stroke-dasharray: 1; animation: draw 0.7s ease-out backwards; } .run .wire path:nth-child(n+3) { animation-delay: 0.12s; } .run .wire path:nth-child(n+5) { animation-delay: 0.26s; } .run .wire path:nth-child(7) { animation-delay: 0.38s; }
     @keyframes draw { from { stroke-dashoffset: 1; } }
-    .run .art { animation: pop 0.75s cubic-bezier(0.2, 1.5, 0.4, 1) 1.85s backwards; } @keyframes pop { from { transform: scale(0.72) rotate(-9deg); } }
-    .run .site-b { animation: popb 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) 2.2s backwards; } @keyframes popb { from { transform: scale(0); } }
-    .steam path { stroke-dasharray: 40 100; animation: steam 2.4s linear infinite; } .steam path:nth-child(2) { animation-delay: -0.8s; } .steam path:nth-child(3) { animation-delay: -1.6s; }
-    @keyframes steam { from { stroke-dashoffset: 40; } to { stroke-dashoffset: -100; } }
-    .run .cut-a { animation: sa 0.9s ease-in-out 2.3s 3; } .run .cut-b { animation: sb 0.9s ease-in-out 2.3s 3; } @keyframes sa { 50% { transform: rotate(31deg); } } @keyframes sb { 50% { transform: rotate(-31deg); } }
-    .run .roof { animation: roof 1.2s cubic-bezier(0.5, 0, 0.2, 1) 2s backwards; } @keyframes roof { from { transform: translateY(-130px); } }
-    .run .lamps { animation: lamps 0.5s steps(3) 3.2s backwards; } @keyframes lamps { from { fill: #c9c9cf; } }
+    .run .ph { animation: settle 7s cubic-bezier(0.1, 0.6, 0.2, 1) 1.05s backwards; } @keyframes settle { from { transform: scale(1.16); } }
+    .run .site-h { animation: rise 0.8s cubic-bezier(0.2, 0.9, 0.2, 1) 1.75s backwards; } @keyframes rise { from { transform: translateY(5cqw); opacity: 0; } }
+    .run .site-card { animation: rise 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) 2.15s backwards; }
     .charge-out { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(0.6, 0, 0.2, 1); } .drawn .charge-out { stroke-dashoffset: 0; }
     .charge.full { animation: zap 0.5s ease-out 0.5s; } @keyframes zap { 20% { transform: scale(1.08) rotate(3deg); filter: brightness(1.6); } 55% { transform: scale(0.98) rotate(-2deg); } }
     @supports (animation-timeline: view()) {
@@ -577,27 +584,25 @@
     </div>
     <div class="draft-grid">
     <div class="bld" id="bld">
-      <div class="bld-win" aria-hidden="true">
-        <div class="bld-bar"><i></i><i></i><i></i><span class="bld-name"></span></div>
-        <div class="bld-view" data-type="cafe" data-pal="1">
-          <svg class="wire" viewBox="0 0 160 100" preserveAspectRatio="none"><path pathLength="1" d="M7 6h26v5H7z"/><path pathLength="1" d="M118 7h9M132 7h9M146 7h9"/><path pathLength="1" d="M7 26h66v9H7z"/><path pathLength="1" d="M7 40h50v9H7z"/><path pathLength="1" d="M7 58h24v9H7z"/><path pathLength="1" d="M88 18h64v54H88zM88 18l64 54M152 18 88 72"/><path pathLength="1" d="M7 82h46v24H7zM57 82h46v24H57zM107 82h46v24h-46z"/></svg>
+      <div class="bld-win">
+        <div class="bld-bar" aria-hidden="true"><i></i><i></i><i></i><span class="bld-name"></span></div>
+        <div class="bld-view" data-type="cafe" data-pal="1" aria-hidden="true">
+          <svg class="wire" viewBox="0 0 160 100" preserveAspectRatio="none"><path pathLength="1" d="M7 6h26v5H7z"/><path pathLength="1" d="M98 8h9M112 8h9M126 8h9M141 5h12v6h-12z"/><path pathLength="1" d="M7 18h146v76H7zM7 18l146 76M153 18 7 94"/><path pathLength="1" d="M14 56h70v10H14z"/><path pathLength="1" d="M14 70h52v10H14z"/><path pathLength="1" d="M110 74h36v14h-36z"/></svg>
           <div class="site">
-            <div class="site-nav"><b class="bld-name"></b><span><i></i><i></i><i></i></span></div>
-            <p class="site-h"></p><span class="site-b"></span>
-            <svg class="art art-cafe" viewBox="0 0 400 400"><circle cx="200" cy="200" r="180" fill="var(--pop)"/><g class="steam" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"><path d="M150 128c-18-20 18-36 0-58"/><path d="M200 128c-18-24 18-44 0-72"/><path d="M250 128c-18-20 18-36 0-58"/></g><ellipse cx="200" cy="322" rx="158" ry="20" fill="var(--dk)"/><path d="M300 194h24a36 36 0 0 1 0 74h-36" fill="none" stroke="#fff" stroke-width="19"/><path d="M94 170h212v56c0 62-44 90-106 90S94 288 94 226z" fill="#fff"/><path d="M252 180h54v46c0 50-28 77-72 87 14-30 18-70 18-133z" fill="#000" opacity=".09"/><ellipse cx="200" cy="170" rx="106" ry="23" fill="#fff"/><ellipse cx="200" cy="172" rx="93" ry="17" fill="#4a2412"/><path d="M200 183c-26-6-36-12-28-17 8-4 22-2 28 4 6-6 20-8 28-4 8 5-2 11-28 17z" fill="#f3d9b8"/></svg>
-            <svg class="art art-salon" viewBox="0 0 400 400"><circle cx="200" cy="200" r="180" fill="var(--pop)"/><g transform="rotate(24 200 200)"><g class="cut-a"><path d="M187 206 193 34q7-22 14 0l6 172z" fill="#fff"/><path d="M190 200h20l-3 84h-14z" fill="var(--dk)"/><circle cx="200" cy="316" r="33" fill="none" stroke="var(--dk)" stroke-width="17"/></g><g class="cut-b"><path d="M187 206 193 34q7-22 14 0l6 172z" fill="#ffe9ef"/><path d="M190 200h20l-3 84h-14z" fill="var(--dk)"/><circle cx="200" cy="316" r="33" fill="none" stroke="var(--dk)" stroke-width="17"/></g><circle cx="200" cy="200" r="10" fill="var(--dk)"/></g></svg>
-            <svg class="art art-build" viewBox="0 0 400 400"><circle cx="200" cy="200" r="180" fill="var(--pop)"/><path d="M40 336h320v14H40z" fill="var(--dk)"/><path d="M104 198h192v138H104z" fill="#fff"/><path d="M240 198h56v138h-56z" fill="#000" opacity=".08"/><path d="M178 262h44v74h-44z" fill="var(--dk)"/><g class="lamps" fill="#ffd23f"><path d="M124 222h38v38h-38z"/><path d="M238 222h38v38h-38z"/></g><g class="roof"><path d="M200-120V84M200 84 120 190M200 84l80 106" fill="none" stroke="var(--dk)" stroke-width="5"/><circle cx="200" cy="84" r="10" fill="var(--dk)"/><path d="M200 104 78 204h244z" fill="var(--dk)"/></g></svg>
-            <div class="site-cards"><i></i><i></i><i></i></div>
+            <img class="ph ph-cafe" src="draft-cafe.jpg" width="1294" height="809" loading="lazy" alt=""><img class="ph ph-salon" src="draft-salon.jpg" width="1294" height="809" loading="lazy" alt=""><img class="ph ph-build" src="draft-house.jpg" width="1109" height="693" loading="lazy" alt="">
+            <div class="site-nav"><b class="bld-name"></b><span><i></i><i></i><i></i><em class="site-b"></em></span></div>
+            <p class="site-h"></p>
+            <div class="site-card"><span></span><b></b></div>
           </div>
           <svg class="cut-bolt" viewBox="0 0 92 212" preserveAspectRatio="none"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg>
         </div>
+        <div class="bld-ctl">
+          <div class="bld-f"><label for="bldName" data-i18n="bd_name">Try it with your name</label><input id="bldName" type="text" maxlength="26" autocomplete="off"></div>
+          <div class="bld-types" role="group" aria-label="Type of business"><button type="button" data-t="cafe" aria-pressed="true"><img src="draft-cafe-s.jpg" width="44" height="44" loading="lazy" alt=""><span data-i18n="bd_t1">Café</span></button><button type="button" data-t="salon" aria-pressed="false"><img src="draft-salon-s.jpg" width="44" height="44" loading="lazy" alt=""><span data-i18n="bd_t2">Salon</span></button><button type="button" data-t="build" aria-pressed="false"><img src="draft-house-s.jpg" width="44" height="44" loading="lazy" alt=""><span data-i18n="bd_t3">Builder</span></button></div>
+          <div class="bld-pals" role="group" aria-label="Accent colour"><button type="button" data-p="1" aria-pressed="true" aria-label="Amber"></button><button type="button" data-p="2" aria-pressed="false" aria-label="Rose"></button><button type="button" data-p="3" aria-pressed="false" aria-label="Lime"></button></div>
+        </div>
       </div>
-      <div class="bld-ctl">
-        <div class="bld-f"><label for="bldName" data-i18n="bd_name">Try it with your name</label><input id="bldName" type="text" maxlength="26" autocomplete="off"></div>
-        <div class="bld-types" role="group" aria-label="Type of business"><button type="button" data-t="cafe" aria-pressed="true" data-i18n="bd_t1">Café</button><button type="button" data-t="salon" aria-pressed="false" data-i18n="bd_t2">Salon</button><button type="button" data-t="build" aria-pressed="false" data-i18n="bd_t3">Builder</button></div>
-        <div class="bld-pals" role="group" aria-label="Colours"><button type="button" data-p="1" aria-pressed="true" aria-label="Yellow and red"></button><button type="button" data-p="2" aria-pressed="false" aria-label="Pink and wine red"></button><button type="button" data-p="3" aria-pressed="false" aria-label="Green and amber"></button></div>
-      </div>
-      <p class="bld-note" data-i18n="bd_note">A quick illustration. Your real draft is designed by us, for your business.</p>
+      <p class="bld-note" data-i18n="bd_note">An example with stock photos. Your real draft is designed by us, for your business.</p>
     </div>
     <div class="draft-box">
       <form id="draftForm" novalidate>
@@ -868,9 +873,9 @@
 
   // The website that builds itself: sketch first, then the bolt turns it into a finished page.
   const BLD = {
-    en: { name: 'Your business', cafe: ['Coffee worth getting up for', 'See the menu'], salon: ['Good hair, every day', 'Book a time'], build: ['Built to last', 'Get a quote'] },
-    sv: { name: 'Ert företag', cafe: ['Kaffe värt att gå upp för', 'Se menyn'], salon: ['Bra hår, varje dag', 'Boka tid'], build: ['Byggt för att hålla', 'Begär offert'] },
-    th: { name: 'ธุรกิจของคุณ', cafe: ['กาแฟที่คุ้มกับการตื่นเช้า', 'ดูเมนู'], salon: ['ผมสวยทุกวัน', 'จองเวลา'], build: ['สร้างให้อยู่ทนนาน', 'ขอใบเสนอราคา'] }
+    en: { name: 'Your business', cafe: ['Worth getting up for', 'Order', ['Menu', 'About', 'Find us'], 'Open today', '07:00 to 18:00'], salon: ['Good hair, every day', 'Book', ['Prices', 'Team', 'Find us'], 'Next free time', 'Today 14:30'], build: ['Built to last', 'Get a quote', ['Projects', 'About', 'Contact'], 'Latest project', 'House by the lake'] },
+    sv: { name: 'Ert företag', cafe: ['Värt att gå upp för', 'Beställ', ['Meny', 'Om oss', 'Hitta hit'], 'Öppet idag', '07.00 till 18.00'], salon: ['Bra hår, varje dag', 'Boka', ['Priser', 'Teamet', 'Hitta hit'], 'Nästa lediga tid', 'Idag 14.30'], build: ['Byggt för att hålla', 'Begär offert', ['Projekt', 'Om oss', 'Kontakt'], 'Senaste projektet', 'Huset vid sjön'] },
+    th: { name: 'ธุรกิจของคุณ', cafe: ['คุ้มค่ากับการตื่นเช้า', 'สั่งเลย', ['เมนู', 'เกี่ยวกับ', 'แผนที่'], 'เปิดวันนี้', '07:00 ถึง 18:00'], salon: ['ผมสวยทุกวัน', 'จอง', ['ราคา', 'ทีมงาน', 'แผนที่'], 'คิวว่างถัดไป', 'วันนี้ 14:30'], build: ['สร้างให้อยู่ทนนาน', 'ขอราคา', ['ผลงาน', 'เกี่ยวกับ', 'ติดต่อ'], 'โครงการล่าสุด', 'บ้านริมทะเลสาบ'] }
   };
   const bld = $('bld'), bView = bld.querySelector('.bld-view'), bName = $('bldName'), KINDS = ['cafe', 'salon', 'build'];
   let bTouched = false, bPal = 0;
@@ -879,6 +884,7 @@
     bName.placeholder = d.name;
     bld.querySelectorAll('.bld-name').forEach(e => { e.textContent = bName.value.trim() || d.name; });
     bView.querySelector('.site-h').textContent = d[k][0]; bView.querySelector('.site-b').textContent = d[k][1];
+    bView.querySelectorAll('.site-nav i').forEach((e, i) => { e.textContent = d[k][2][i]; }); bView.querySelector('.site-card span').textContent = d[k][3]; bView.querySelector('.site-card b').textContent = d[k][4];
   }
   function bBuild(kind) {
     if (kind) bView.dataset.type = kind;
@@ -976,7 +982,7 @@
     "bd_t1": "Café",
     "bd_t2": "Salon",
     "bd_t3": "Builder",
-    "bd_note": "A quick illustration. Your real draft is designed by us, for your business.",
+    "bd_note": "An example with stock photos. Your real draft is designed by us, for your business.",
     "cp_t1": "Classes",
     "cp_t2": "News",
     "cp_c1": "Before, one general text for everyone. Now, each class has its own card, and beginners can see where to start.",
@@ -1057,7 +1063,7 @@
     "bd_t1": "Kafé",
     "bd_t2": "Salong",
     "bd_t3": "Byggfirma",
-    "bd_note": "En snabb illustration. Ert riktiga utkast designar vi själva, för just ert företag.",
+    "bd_note": "Ett exempel med arkivbilder. Ert riktiga utkast designar vi själva, för just ert företag.",
     "cp_t1": "Pass",
     "cp_t2": "Nyheter",
     "cp_c1": "Förut en allmän text för alla. Nu har varje pass sitt eget kort, och nybörjare ser var de ska börja.",
@@ -1138,7 +1144,7 @@
     "bd_t1": "คาเฟ่",
     "bd_t2": "ร้านทำผม",
     "bd_t3": "รับเหมาก่อสร้าง",
-    "bd_note": "ภาพตัวอย่างอย่างรวดเร็ว แบบร่างจริงเราออกแบบเองเพื่อธุรกิจของคุณ",
+    "bd_note": "ตัวอย่างที่ใช้ภาพสต็อก แบบร่างจริงเราออกแบบเองเพื่อธุรกิจของคุณ",
     "cp_t1": "คลาส",
     "cp_t2": "ข่าวสาร",
     "cp_c1": "เมื่อก่อนมีข้อความทั่วไปสำหรับทุกคน ตอนนี้แต่ละคลาสมีการ์ดของตัวเอง และผู้เริ่มต้นเห็นว่าควรเริ่มตรงไหน",
