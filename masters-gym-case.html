@@ -15,289 +15,33 @@
 <meta property="og:image" content="https://stormiestudios.com/mg-case-hero-desktop.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261229c">
-<link rel="preload" as="image" href="mg-case-hero-desktop.jpg" media="(min-width: 701px)">
-<link rel="preload" as="image" href="shot-masters-gym.jpg" media="(max-width: 700px)">
+<link rel="stylesheet" href="pages.css?v=1">
 <style>
-
-/* ===== Masters Gym case study (studio design system: Inter, theme tokens, orange accent) ===== */
-.case-wrap { max-width: 1200px; margin: 0 auto; }
-.case-eyebrow { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 18px; }
-.case-badge { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 980px; border: 1px solid var(--line); background: var(--bg2); font-size: 12px; color: var(--text); white-space: nowrap; }
-.case-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-
-.case-hero { padding: 72px 48px 96px; }
-.case-hero-head { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 32px 64px; align-items: end; margin-bottom: 48px; }
-.case-hero h1 { font-size: clamp(48px, 7.2vw, 96px); letter-spacing: -0.045em; line-height: 0.98; margin-bottom: 20px; }
-.case-hero-desc { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; color: var(--muted); max-width: 620px; margin-bottom: 26px; }
-.case-link { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: var(--accent); text-decoration: none; border-bottom: 1.5px solid color-mix(in srgb, var(--accent) 35%, transparent); padding-bottom: 3px; transition: border-color .2s ease, gap .2s ease; }
-.case-link:hover { border-color: var(--accent); gap: 11px; }
-.case-meta { display: grid; gap: 14px; min-width: 240px; padding-left: 24px; border-left: 1px solid var(--line); }
-.case-meta dt { font-size: 12px; color: var(--muted2); margin-bottom: 2px; }
-.case-meta dd { font-size: 14px; font-weight: 500; color: var(--text); }
-
-.case-stage { position: relative; padding-right: 7%; }
-.browser { border-radius: 14px; overflow: hidden; background: #0b0b0b; border: 1px solid var(--line); box-shadow: 0 40px 80px -40px rgba(0,0,0,.45), 0 8px 24px -12px rgba(0,0,0,.25); }
-.browser-bar { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; background: #161617; }
-.browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3c; }
-.browser-url { margin: 0 auto; transform: translateX(-24px); font-size: 12px; color: rgba(255,255,255,.55); background: #232325; padding: 5px 16px; border-radius: 980px; }
-.browser img { display: block; width: 100%; height: auto; }
-.phone-shot { position: absolute; right: 0; bottom: -48px; width: 23%; border-radius: 30px; padding: 7px; background: #0b0b0b; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -20px rgba(0,0,0,.6); }
-.phone-shot img { display: block; width: 100%; height: auto; border-radius: 24px; }
-
-.case-section { padding: 120px 48px; }
-.case-section .eyebrow { margin-bottom: 14px; }
-.case-section h2 { max-width: 18ch; }
-.cms-intro { font-size: 17px; line-height: 1.65; color: var(--muted); max-width: 620px; margin-bottom: 36px; }
-.cms-title em, .ex-title em { font-style: normal; color: var(--muted); }
-.cms-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 32px; }
-.cms-stat { border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 6px; background: var(--card); }
-.cms-stat-num { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--accent); }
-.cms-stat-num small { font-size: 20px; margin-left: 2px; }
-.cms-stat-label { font-size: 14px; color: var(--muted); line-height: 1.5; }
-.cms-tour .section-label { font-size: 13px; font-weight: 600; color: var(--text); }
-
-.ex-list { display: grid; gap: 96px; margin-top: 64px; }
-.ex { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
-.ex:nth-child(even) .ex-text { order: 2; }
-.ex-k { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
-.ex h3 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 14px; }
-.ex p { font-size: 16px; line-height: 1.7; color: var(--muted); max-width: 46ch; }
-.shot { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #0b0b0b; box-shadow: 0 30px 60px -36px rgba(0,0,0,.45); }
-.shot img { display: block; width: 100%; height: auto; }
-.shot.is-tall { max-width: 460px; justify-self: center; }
-.ex-media { display: grid; }
-.ba-switch { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 980px; margin-bottom: 14px; background: var(--bg2); justify-self: start; }
-.ba-switch button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 980px; cursor: pointer; transition: background .2s, color .2s; }
-.ba-switch button.active { background: var(--text); color: var(--bg); }
-.ba { display: grid; }
-.ba-img[hidden] { display: none; }
-.ba-img { aspect-ratio: 16 / 10; }
-.ba-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.ba-img.is-old { background: #fff; }
-
-/* Timetable tour: the real screen recording in a phone, the steps beside it. */
-.tt-title em { font-style: normal; color: var(--accent); }
-.tt-intro { font-size: 17px; line-height: 1.7; color: var(--muted); max-width: 640px; margin: 16px 0 32px; }
-.tt { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 64px; align-items: start; margin-top: 48px; }
-.tt-phone { position: sticky; top: 100px; border-radius: 40px; padding: 8px; background: #0b0b0b; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -20px rgba(0,0,0,.6); }
-.tt-phone video { display: block; width: 100%; height: auto; aspect-ratio: 590 / 1206; border-radius: 32px; background: #0a0a0a; }
-.tt-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; counter-reset: tt; }
-.tt-steps li { counter-increment: tt; display: grid; grid-template-columns: 44px 1fr; gap: 4px 16px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
-.tt-steps li:last-child { border-bottom: 0; padding-bottom: 0; }
-.tt-steps li::before { content: counter(tt, decimal-leading-zero); grid-row: span 2; font-size: 13px; font-weight: 600; color: var(--accent); padding-top: 4px; }
-.tt-steps h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
-.tt-steps p { font-size: 15.5px; line-height: 1.7; color: var(--muted); max-width: 52ch; }
-.tt-new { display: inline-block; vertical-align: middle; margin-left: 8px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); background: var(--accent); border-radius: 980px; padding: 3px 9px; }
-.tt-note { font-size: 13px; color: var(--muted); margin-top: 14px; text-align: center; }
-@media (max-width: 900px) {
-  .tt { grid-template-columns: 1fr; gap: 40px; }
-  .tt-phone { position: static; max-width: 320px; margin: 0 auto; width: 100%; }
-}
-
-.case-cta { padding: 120px 48px; text-align: center; }
-.case-cta h2 { max-width: none; margin-bottom: 14px; }
-.case-cta p { font-size: 17px; color: var(--muted); max-width: 520px; margin: 0 auto 32px; line-height: 1.6; }
-.case-cta .btn { gap: 10px; }
-
-@media (max-width: 1100px) {
-  .case-hero-head { grid-template-columns: 1fr; }
-  .case-meta { grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px 32px; padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--line); }
-}
-@media (max-width: 900px) {
-  .case-hero { padding: 40px 20px 64px; }
-  .case-section, .case-cta { padding: 80px 20px; }
-  .ex { grid-template-columns: 1fr; gap: 24px; }
-  .ex:nth-child(even) .ex-text { order: 0; }
-  .ex-list { gap: 72px; margin-top: 40px; }
-  .cms-stats { grid-template-columns: 1fr; }
-}
-/* Phones: show the real mobile build full width instead of a shrunken desktop mockup. */
-@media (max-width: 700px) {
-  .case-meta { grid-template-columns: 1fr 1fr; }
-  .case-stage { padding: 0; }
-  .browser { display: none; }
-  .phone-shot { position: static; width: 100%; max-width: 420px; margin: 0 auto; border-radius: 34px; padding: 8px; }
-  .phone-shot img { border-radius: 27px; }
-  .case-hero .case-wrap { display: flex; flex-direction: column; }
-  .case-hero-head { display: contents; }
-  .case-hero-head > div:first-child { margin-bottom: 32px; }
-  .case-stage { order: 1; }
-  .case-meta { order: 2; margin-top: 40px; }
-}
-
-/* ===== Interactive CMS tour (unchanged behaviour, restyled to studio tokens) ===== */
-.cms-tour { border: 1px solid var(--line); border-radius: 24px; background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(255,77,28,.05), transparent 70%), var(--bg2); padding: 28px 28px 22px; }
-.cms-tour-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
-.cms-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-.cms-tab { background: none; border: 1px solid var(--line); color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 500; padding: 9px 16px; border-radius: 980px; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
-.cms-tab:hover { color: var(--text); }
-.cms-tab.active { color: var(--accent-text); background: var(--accent); border-color: var(--accent); }
-
-.cms-stage { display: grid; grid-template-columns: 1fr 56px 300px; align-items: center; gap: 0; }
-.cms-editor { background: #f7f7f5; color: #1a1a1a; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; min-height: 400px; display: flex; flex-direction: column; }
-.cms-editor-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #e9e8e4; border-bottom: 1px solid #dddbd5; font-size: 11px; color: #6b6b66; }
-.cms-editor-bar i { width: 9px; height: 9px; border-radius: 50%; background: #cfcdc6; display: block; }
-.cms-editor-bar span { margin-left: 8px; }
-.cms-editor-doc { padding: 16px 20px 4px; font-size: 12px; color: #6b6b66; display: flex; align-items: center; gap: 8px; }
-.cms-editor-doc b { color: #1a1a1a; font-size: 15px; font-weight: 600; }
-.cms-editor-fields { padding: 8px 20px 12px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-.cms-field label { display: block; font-size: 11px; font-weight: 600; color: #2a2a2a; margin-bottom: 6px; }
-.cms-field label em { font-style: normal; font-weight: 400; color: #8a8a84; }
-.cms-input { background: #fff; border: 1px solid #d9d7d0; border-radius: 5px; padding: 9px 11px; font-size: 13px; line-height: 1.5; color: #1a1a1a; min-height: 37px; white-space: pre-wrap; word-break: break-word; transition: border-color .2s, box-shadow .2s; }
-.cms-input.is-area { min-height: 86px; font-size: 12px; }
-.cms-input.is-focus { border-color: #3b6bea; box-shadow: 0 0 0 3px rgba(59,107,234,.15); }
-.cms-input.is-focus::after { content: ''; display: inline-block; width: 1.5px; height: 1.05em; background: #3b6bea; vertical-align: text-bottom; margin-left: 1px; animation: cmsCaret 1s steps(1) infinite; }
-.cms-input.is-image { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #6b6b66; }
-.cms-input.is-image i { width: 46px; height: 30px; border-radius: 3px; background: linear-gradient(135deg,#2b2b2b,#555); display: block; }
-.cms-editor-foot { display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 12px 20px; border-top: 1px solid #e3e1db; }
-.cms-saved { font-size: 11px; color: #3f8f5b; opacity: 0; transition: opacity .3s; }
-.cms-saved.on { opacity: 1; }
-.cms-publish { background: #2a2a2a; color: #fff; border: 0; border-radius: 5px; padding: 9px 18px; font-size: 12px; font-weight: 600; font-family: inherit; transition: transform .15s, background .2s; }
-.cms-publish.is-press { transform: scale(.94); background: #3f8f5b; }
-
-.cms-arrow { display: flex; justify-content: center; }
-.cms-arrow span { width: 30px; height: 1px; background: color-mix(in srgb, var(--accent) 45%, transparent); position: relative; }
-.cms-arrow span::after { content: ''; position: absolute; right: 0; top: -3px; border: 3.5px solid transparent; border-left: 6px solid var(--accent); border-right: 0; }
-.cms-arrow.is-pulse span { animation: cmsPulse .9s ease; }
-
-.cms-phone { position: relative; width: 300px; height: 600px; border-radius: 42px; background: #050505; padding: 12px; box-shadow: 0 0 0 1.5px #2c2c2a, 0 40px 80px -30px rgba(0,0,0,.85), 0 0 60px -20px rgba(255,77,28,.18); justify-self: end; }
-.cms-phone-notch { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 84px; height: 22px; border-radius: 12px; background: #000; z-index: 5; }
-.cms-phone-screen { position: relative; width: 100%; height: 100%; border-radius: 31px; overflow: hidden; background: #0a0a0a; color: #f0ede6; font-family: 'DM Sans', sans-serif; }
-
-/* Phone: Masters Gym look */
-.mg { position: absolute; inset: 0; display: flex; flex-direction: column; }
-.mg-banner { background: #111; color: #fff; text-align: center; font-size: 9.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 0 14px; max-height: 0; overflow: hidden; transition: max-height .55s cubic-bezier(.2,.8,.2,1), padding .55s; flex-shrink: 0; }
-.mg-banner.on { max-height: 80px; padding: 46px 14px 10px; }
-.mg-banner-text { display: block; transition: opacity .25s; }
-.mg-banner-text.fade { opacity: 0; }
-.mg-banner-more { display: inline-block; margin-top: 4px; color: #74C1BB; text-decoration: underline; text-underline-offset: 2px; font-size: 8.5px; }
-.mg-dots { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: middle; }
-.mg-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.3); display: block; transition: background .25s; }
-.mg-dots i.on { background: #74C1BB; }
-.mg-nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; padding-top: 44px; border-bottom: 1px solid rgba(255,255,255,.06); flex-shrink: 0; transition: padding .55s; }
-.mg-banner.on + .mg-nav { padding-top: 14px; }
-.mg-logo { font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 17px; letter-spacing: .02em; }
-.mg-logo b { color: #74C1BB; }
-.mg-burger { width: 18px; height: 9px; border-top: 1.5px solid #fff; border-bottom: 1.5px solid #fff; }
-.mg-lang { font-size: 9px; letter-spacing: .14em; color: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.2); border-radius: 20px; padding: 3px 8px; margin-right: 10px; transition: color .3s, border-color .3s; }
-.mg-lang.on { color: #74C1BB; border-color: #74C1BB; }
-.mg-hero { position: relative; flex: 1; padding: 26px 18px; background: radial-gradient(ellipse 120% 70% at 30% 20%, rgba(116,193,187,.16), transparent 70%), linear-gradient(180deg, #161616, #0a0a0a); overflow: hidden; }
-.mg-hero h4 { font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 44px; line-height: .88; text-transform: uppercase; color: rgba(240,237,230,.9); }
-.mg-hero h4 span { color: #74C1BB; }
-.mg-hero p { font-size: 11px; color: rgba(240,237,230,.55); line-height: 1.6; margin-top: 14px; max-width: 220px; }
-.mg-cta { display: inline-block; margin-top: 16px; background: #74C1BB; color: #0a0a0a; font-size: 10px; font-weight: 700; letter-spacing: .08em; padding: 10px 16px; border-radius: 30px; }
-
-.mg-modal { position: absolute; inset: 0; background: rgba(0,0,0,.7); display: flex; align-items: center; justify-content: center; padding: 14px; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 3; }
-.mg-modal.on { opacity: 1; }
-.mg-modal-box { background: #141414; border-radius: 12px; overflow: hidden; width: 100%; transform: scale(.94); transition: transform .3s; }
-.mg-modal.on .mg-modal-box { transform: scale(1); }
-.mg-modal-img { height: 110px; background: linear-gradient(90deg, #0a0a0a 30%, rgba(10,10,10,.2)), radial-gradient(circle at 75% 40%, #3a3a38, #151515); position: relative; padding: 14px; }
-.mg-modal-img b { font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 24px; line-height: .9; text-transform: uppercase; display: block; max-width: 150px; }
-.mg-modal-img b span { color: #74C1BB; display: block; font-size: 34px; }
-.mg-modal-body { padding: 14px 16px 16px; }
-.mg-modal-body h5 { font-size: 13px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
-.mg-modal-body p { font-size: 10.5px; color: rgba(240,237,230,.7); line-height: 1.55; white-space: pre-line; }
-.mg-sms-btn { display: block; text-align: center; margin-top: 12px; background: #74C1BB; color: #0a0a0a; font-size: 10px; font-weight: 800; letter-spacing: .06em; padding: 11px; border-radius: 8px; transition: transform .15s; }
-.mg-sms-btn.is-press { transform: scale(.95); }
-
-.mg-sms { position: absolute; inset: 0; background: #f2f2f7; color: #111; z-index: 4; transform: translateY(100%); transition: transform .5s cubic-bezier(.2,.8,.2,1); display: flex; flex-direction: column; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
-.mg-sms.on { transform: translateY(0); }
-.mg-sms-head { text-align: center; padding: 44px 0 10px; border-bottom: 1px solid #ddd; background: #fafafa; font-size: 11px; color: #666; }
-.mg-sms-head b { display: block; color: #111; font-size: 12px; margin-top: 3px; }
-.mg-sms-body { flex: 1; }
-.mg-sms-compose { margin: 10px; background: #fff; border: 1px solid #d6d6db; border-radius: 16px; padding: 9px 12px; font-size: 11px; line-height: 1.45; white-space: pre-line; display: flex; gap: 8px; align-items: flex-end; }
-.mg-sms-compose span { flex: 1; }
-.mg-sms-compose i { width: 22px; height: 22px; border-radius: 50%; background: #2f7cf6; flex-shrink: 0; display: block; position: relative; }
-.mg-sms-compose i::after { content: ''; position: absolute; left: 7px; top: 5px; border: 4px solid transparent; border-bottom: 6px solid #fff; border-top: 0; }
-
-.mg-coach { position: absolute; inset: 0; overflow: hidden; padding: 44px 0 0; }
-.mg-coach-photo { height: 150px; background: radial-gradient(circle at 50% 38%, #4a4a46 0 22%, transparent 23%), radial-gradient(ellipse 50% 40% at 50% 100%, #3a3a37 0 70%, transparent 71%), linear-gradient(180deg, #232321, #121211); position: relative; }
-.mg-coach-photo::after { content: 'COACH'; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 11px; letter-spacing: .1em; color: #74C1BB; }
-.mg-coach-info { padding: 14px 18px 18px; text-align: center; }
-.mg-coach-pill { display: inline-block; font-size: 7.5px; letter-spacing: .16em; text-transform: uppercase; color: #74C1BB; border: 1px solid rgba(116,193,187,.4); padding: 4px 9px; margin-bottom: 8px; }
-.mg-coach-name { font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 34px; line-height: 1; }
-.mg-coach-bio { text-align: left; margin-top: 10px; font-size: 9.5px; line-height: 1.6; color: rgba(240,237,230,.72); }
-.mg-coach-bio > * { opacity: 0; transform: translateY(6px); transition: opacity .45s, transform .45s; }
-.mg-coach-bio > .in { opacity: 1; transform: none; }
-.mg-coach-bio .lead { font-size: 11px; color: rgba(240,237,230,.95); margin-bottom: 8px; }
-.mg-coach-bio blockquote { border-left: 2px solid rgba(116,193,187,.6); padding-left: 9px; font-style: italic; margin: 8px 0; color: rgba(240,237,230,.9); }
-.mg-coach-bio ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 8px 0 0; }
-.mg-coach-bio li { border-left: 2px solid rgba(116,193,187,.3); padding-left: 7px; }
-.mg-coach-bio li b { display: block; font-size: 7.5px; letter-spacing: .12em; color: #f0ede6; }
-.mg-coach-bio li span { color: #74C1BB; font-size: 8.5px; }
-
-.mg-tap { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.35); border: 2px solid rgba(255,255,255,.75); transform: translate(-50%,-50%) scale(.4); opacity: 0; pointer-events: none; z-index: 9; }
-.mg-tap.go { animation: cmsTap .7s ease; }
-
-.cms-caption-row { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
-.cms-play { width: 34px; height: 34px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.cms-play-icon { width: 10px; height: 11px; border-left: 3px solid var(--accent); border-right: 3px solid var(--accent); }
-.cms-play.is-paused .cms-play-icon { width: 0; height: 0; border: 6px solid transparent; border-left: 9px solid var(--accent); border-right: 0; margin-left: 3px; }
-.cms-caption { flex: 1; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); line-height: 1.35; min-height: 1.35em; transition: opacity .25s; }
-.cms-caption.fade { opacity: 0; }
-.cms-progress { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted2); white-space: nowrap; }
-.cms-note { font-size: 11px; color: var(--muted2); margin-top: 12px; line-height: 1.6; }
-
-@keyframes cmsCaret { 50% { opacity: 0; } }
-@keyframes cmsPulse { 0% { box-shadow: 0 0 0 0 rgba(255,77,28,0); } 40% { background: var(--accent); box-shadow: 0 0 12px 2px rgba(255,77,28,.5); } 100% { box-shadow: none; } }
-@keyframes cmsTap { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.4); } 30% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.5); } }
-@keyframes cmsChip { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-@media (max-width: 900px) {
-  .cms-stage { grid-template-columns: 1fr; gap: 18px; }
-  .cms-arrow { transform: rotate(90deg); height: 20px; }
-  .cms-phone { justify-self: center; }
-  .cms-editor { min-height: 0; }
-}
-@media (max-width: 768px) {
-  .cms-stats { grid-template-columns: 1fr; }
-  .cms-tour { padding: 20px 16px 18px; margin: 0 -8px; }
-  .cms-caption { font-size: 16px; }
-  .cms-phone { width: 250px; height: 500px; border-radius: 36px; }
-  .cms-phone-screen { border-radius: 26px; }
-  .cms-tour { display: flex; flex-direction: column; }
-  .cms-tour-head { order: 0; margin-bottom: 16px; }
-  .cms-caption-row { order: 1; margin: 0 0 18px; padding: 0 0 14px; border-top: 0; border-bottom: 1px solid var(--line); }
-  .cms-stage { order: 2; }
-  .cms-note { order: 3; }
-  .cms-editor-fields { gap: 10px; }
-}
-
-/* Business value, funnel, expertise */
-.case-section--alt { background: var(--bg2); }
-.vt { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--card); }
-.vt-row { display: grid; grid-template-columns: 180px 1fr 1fr; border-top: 1px solid var(--line); }
-.vt-row:first-child { border-top: 0; }
-.vt-k { padding: 22px; font-weight: 600; font-size: 15px; }
-.vt-old, .vt-new { padding: 22px; font-size: 15px; line-height: 1.55; }
-.vt-old { color: var(--muted); }
-.vt-new { border-left: 1px solid var(--line); }
-.vt-old p, .vt-new p { margin: 0; }
-.vt-tag { display: block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted2); margin-bottom: 6px; }
-.vt-new .vt-tag { color: var(--accent); }
-.res-note { margin-top: 20px; font-size: 14px; color: var(--muted); max-width: 640px; line-height: 1.6; }
-.fn { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.fn li { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-.fn-num { display: block; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
-.fn h3, .xp h3 { font-size: 19px; margin: 0 0 8px; letter-spacing: -0.01em; }
-.fn p, .xp p { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0; }
-.xp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; margin-top: 8px; }
-.xp-item { border-top: 1px solid var(--line); padding-top: 18px; }
-@media (max-width: 900px) {
-  .fn, .xp { grid-template-columns: 1fr; }
-  .vt-row { grid-template-columns: 1fr; }
-  .vt-k { padding: 20px 20px 0; }
-  .vt-old { padding: 10px 20px 0; }
-  .vt-new { border-left: 0; padding: 14px 20px 20px; }
-}
-@media (min-width: 901px) { .vt-tag { display: none; } }
-.vt-head > div { padding-top: 16px; padding-bottom: 16px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted2); }
-.vt-head .vt-new { color: var(--accent); }
-@media (max-width: 900px) { .vt-head { display: none; } .vt-row:nth-child(2) { border-top: 0; } }
+  .stage { position: relative; background: #0b0b0b; clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); padding-top: calc(var(--slant) + 10px) !important; padding-bottom: calc(var(--slant) + clamp(36px, 5vw, 70px)) !important; }
+  .stage .wrap { position: relative; padding-right: clamp(0px, 11vw, 170px); }
+  .stage .ph1 { position: absolute; right: 0; bottom: -28px; width: clamp(150px, 21vw, 300px); }
+  .stage .win .vp { right: auto; left: 12px; }
+  .versus { padding-top: clamp(32px, 4vw, 56px) !important; }
+  .nums { background: #ff4d1c; color: #0b0b0b; clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); padding-top: calc(var(--slant) + clamp(28px, 4vw, 60px)) !important; padding-bottom: calc(var(--slant) + clamp(28px, 4vw, 60px)) !important; margin-bottom: clamp(20px, 3vw, 48px); }
+  .nums .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 56px; }
+  .nums b { display: block; font-size: clamp(88px, 14.5vw, 232px); line-height: 0.82; letter-spacing: -0.065em; font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; }
+  .nums p { margin-top: 26px; font-size: 19px; line-height: 1.4; font-weight: 600; max-width: 18em; }
+  .how ol { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 330px)); justify-content: space-between; gap: 48px; }
+  .how h3 { margin-top: 28px; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; color: var(--text); }
+  .how p { margin-top: 8px; font-size: 17px; line-height: 1.5; color: var(--muted); }
+  @media (max-width: 900px) {
+    .stage .wrap { padding: 0 0 86px; } .stage .ph1 { width: 36%; bottom: -8px; right: 8px; padding: 5px; } .stage .ph1 .vp { width: 36px; height: 36px; right: 7px; bottom: 7px; }
+    .stage .win { margin-right: 6%; } .win-bar { height: 34px; }
+  }
+  @media (max-width: 760px) {
+    .nums .wrap { grid-template-columns: minmax(0, 1fr); gap: 44px; } .nums b { font-size: 34vw; } .nums p { margin-top: 16px; }
+    .how ol { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 4px 20px 20px; scrollbar-width: none; } .how li { flex: 0 0 74%; scroll-snap-align: center; }
+  }
+  @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+    .stage .ph1 { animation: up linear both; animation-timeline: view(); animation-range: cover 0% cover 40%; } @keyframes up { from { transform: translateY(160px) rotate(9deg); } }
+    @media (min-width: 761px) { .how li { animation: up2 linear both; animation-timeline: view(); animation-range: cover 0% cover 30%; } .how li:nth-child(2) { animation-range: cover 4% cover 36%; } .how li:nth-child(3) { animation-range: cover 8% cover 42%; } @keyframes up2 { from { transform: translateY(140px); } } }
+  } }
 </style>
 </head>
 <body data-theme="c">
@@ -327,177 +71,38 @@
   </div>
 </div>
 
-<main>
-<!-- 1. HERO -->
-<section class="case-hero">
-  <div class="case-wrap">
-    <div class="case-hero-head">
-      <div>
-        <p class="case-eyebrow"><span data-i18n="hero_eyebrow">Case study · Kickboxing &amp; Muay Thai club, Stockholm</span><span class="case-badge"><span class="case-badge-dot" aria-hidden="true"></span><span data-i18n="status">Live</span></span></p>
-        <h1>Masters Gym</h1>
-        <p class="case-hero-desc" data-i18n="hero_desc">A new website for a Stockholm kickboxing club, built to turn visitors into trial bookings and members, in Swedish and English, and run by the club itself.</p>
-        <a class="case-link" id="previewLink" href="https://mastersgym.se/" target="_blank" rel="noopener"><span data-i18n="hero_link">Visit mastersgym.se</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
-      </div>
-      <dl class="case-meta">
-        <div><dt data-i18n="hero_meta1_k">Client</dt><dd data-i18n="hero_meta1_v">Masters Gym Stockholm</dd></div>
-        <div><dt data-i18n="hero_meta2_k">Our role</dt><dd data-i18n="hero_meta2_v">Strategy, design, copy, build and ongoing care</dd></div>
-        <div><dt data-i18n="hero_meta3_k">Languages</dt><dd data-i18n="hero_meta3_v">Swedish and English</dd></div>
-      </dl>
-    </div>
-    <div class="case-stage">
-      <div class="browser" aria-hidden="true">
-        <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">mastersgym.se</span></div>
-        <img src="mg-case-hero-desktop.jpg" width="2400" height="1500" alt="" fetchpriority="high">
-      </div>
-      <div class="phone-shot"><img src="shot-masters-gym.jpg" width="900" height="1746" alt="The Masters Gym homepage on a phone" data-i18n-alt="alt_phone"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 2. BUSINESS VALUE: old vs new -->
-<section class="case-section" id="value">
-  <div class="case-wrap">
-    <p class="eyebrow" data-i18n="val_label">Before and after</p>
-    <h2 class="cms-title" data-i18n="val_title">From a brochure <em>to a sales funnel.</em></h2>
-    <p class="cms-intro" data-i18n="val_intro">The old site told people the club existed. To try a class, you had to find the right page and write an email. The new site is built around one goal: getting a curious visitor onto the mat for a first class, and from there to a membership.</p>
-    <div class="cms-stats">
-      <div class="cms-stat"><span class="cms-stat-num">27</span><span class="cms-stat-label" data-i18n="val_stat1">places to book a trial, on 8 pages. Before: one email link on one page.</span></div>
-      <div class="cms-stat"><span class="cms-stat-num">4</span><span class="cms-stat-label" data-i18n="val_stat2">pages built for a specific audience: parents, companies, PT clients and people choosing a coach.</span></div>
-      <div class="cms-stat"><span class="cms-stat-num">24/7</span><span class="cms-stat-label" data-i18n="val_stat3">quick help on schedule, prices and current offers, outside opening hours too.</span></div>
-    </div>
-    <div class="vt" role="table"><div class="vt-row vt-head"><div class="vt-k"></div><div class="vt-old"><span data-i18n="val_h_old">Old site</span></div><div class="vt-new"><span data-i18n="val_h_new">New site</span></div></div><div class="vt-row"><div class="vt-k" data-i18n="v1_k">Booking a trial</div><div class="vt-old"><span class="vt-tag" data-i18n="val_h_old">Old site</span><p data-i18n="v1_o">An email link on the trial page. No price, no times, no form.</p></div><div class="vt-new"><span class="vt-tag" data-i18n="val_h_new">New site</span><p data-i18n="v1_n">Book a trial on every page. A four-field form that says the price, that gloves are on loan and that the club answers within 24 hours. On phones, offers open a ready-written text message.</p></div></div><div class="vt-row"><div class="vt-k" data-i18n="v2_k">Prices</div><div class="vt-old"><span class="vt-tag" data-i18n="val_h_old">Old site</span><p data-i18n="v2_o">No prices on the site. Visitors were sent to an external shop to find out.</p></div><div class="vt-new"><span class="vt-tag" data-i18n="val_h_new">New site</span><p data-i18n="v2_n">Memberships and prices shown openly, with Become a member going straight to the club's sign-up.</p></div></div><div class="vt-row"><div class="vt-k" data-i18n="v3_k">Timetable</div><div class="vt-old"><span class="vt-tag" data-i18n="val_h_old">Old site</span><p data-i18n="v3_o">A photo of a poster.</p></div><div class="vt-new"><span class="vt-tag" data-i18n="val_h_new">New site</span><p data-i18n="v3_n">A live timetable filtered by level, the next classes on the homepage, and calendars members can subscribe to.</p></div></div><div class="vt-row"><div class="vt-k" data-i18n="v4_k">Trust</div><div class="vt-old"><span class="vt-tag" data-i18n="val_h_old">Old site</span><p data-i18n="v4_o">Two unnamed quotes.</p></div><div class="vt-new"><span class="vt-tag" data-i18n="val_h_new">New site</span><p data-i18n="v4_n">The club's 4.9 rating from 83 Google reviews, real reviews, coaches with their merits and recent news.</p></div></div><div class="vt-row"><div class="vt-k" data-i18n="v5_k">Languages</div><div class="vt-old"><span class="vt-tag" data-i18n="val_h_old">Old site</span><p data-i18n="v5_o">Swedish only.</p></div><div class="vt-new"><span class="vt-tag" data-i18n="val_h_new">New site</span><p data-i18n="v5_n">Swedish and English on every page, so Stockholm's international residents and students can sign up too.</p></div></div><div class="vt-row"><div class="vt-k" data-i18n="v6_k">Audiences</div><div class="vt-old"><span class="vt-tag" data-i18n="val_h_old">Old site</span><p data-i18n="v6_o">One general path for everyone.</p></div><div class="vt-new"><span class="vt-tag" data-i18n="val_h_new">New site</span><p data-i18n="v6_n">Own pages for kids and juniors, companies, personal training and the coaches, each with its own booking button and its own chance to show up in local search.</p></div></div><div class="vt-row"><div class="vt-k" data-i18n="v7_k">Campaigns</div><div class="vt-old"><span class="vt-tag" data-i18n="val_h_old">Old site</span><p data-i18n="v7_o">A seasonal banner, changed by hand.</p></div><div class="vt-new"><span class="vt-tag" data-i18n="val_h_new">New site</span><p data-i18n="v7_n">The club publishes offers itself. They appear as a banner and a popup on every page, and each trial request records which offer it came from.</p></div></div></div>
-    <p class="res-note" data-i18n="res_note">The site went live on mastersgym.se on 3 December 2026. Once there is enough data, we will compare trial requests and sign-ups with the old site and publish the numbers here.</p>
-  </div>
-</section>
-
-<!-- 3. FUNNEL -->
-<section class="case-section case-section--alt" id="funnel">
-  <div class="case-wrap">
-    <p class="eyebrow" data-i18n="fn_label">The visitor's path</p>
-    <h2 class="cms-title" data-i18n="fn_title">From curious <em>to member.</em></h2>
-    <ol class="fn"><li><span class="fn-num">01</span><h3 data-i18n="fn1_t">Find the club</h3><p data-i18n="fn1_d">Pages for each audience and each kind of training, so a parent searching for kids' kickboxing on Kungsholmen lands on a page written for them.</p></li><li><span class="fn-num">02</span><h3 data-i18n="fn2_t">Trust it</h3><p data-i18n="fn2_d">Google rating, real reviews, coaches with names and merits, and a club that looks active: news, events and photos from the gym.</p></li><li><span class="fn-num">03</span><h3 data-i18n="fn3_t">Find the right class</h3><p data-i18n="fn3_d">A class finder by level and goal, the next classes on the homepage and a timetable that hides what isn't for you.</p></li><li><span class="fn-num">04</span><h3 data-i18n="fn4_t">Book a first class</h3><p data-i18n="fn4_d">One button, everywhere. A short form with no surprises, or a text message on the phone. The club gets the lead with the class and the campaign attached.</p></li><li><span class="fn-num">05</span><h3 data-i18n="fn5_t">Become a member</h3><p data-i18n="fn5_d">Prices out in the open and one tap to the club's sign-up, on the page where the visitor already decided.</p></li><li><span class="fn-num">06</span><h3 data-i18n="fn6_t">Keep coming back</h3><p data-i18n="fn6_d">Calendar subscriptions, a weekly PDF and holiday schedules ready in advance, so members always know when to train.</p></li></ol>
-  </div>
-</section>
-
-<!-- 4. THREE EXAMPLES -->
-<section class="case-section" id="examples">
-  <div class="case-wrap">
-    <p class="eyebrow" data-i18n="ex_label">Three everyday jobs</p>
-    <h2 class="ex-title" data-i18n="ex_title">What the site does for the club</h2>
-    <div class="ex-list">
-      <article class="ex">
-        <div class="ex-text"><p class="ex-k" data-i18n="ex1_k">01 · Visitors</p><h3 data-i18n="ex1_t">Booking a trial</h3><p data-i18n="ex1_d">The old site advertised trials as a seasonal banner. Now every page has a Book a trial button that opens a short form, and on phones a campaign offer opens a text message that is already written.</p></div>
-        <div class="ex-media"><div class="ba" data-ba>
-          <div class="ba-switch" role="group" aria-label="Before and after">
-            <button type="button" data-ba-show="before" data-i18n="before">Before</button>
-            <button type="button" data-ba-show="after" class="active" data-i18n="after">After</button>
-          </div>
-          <figure class="shot ba-img" data-ba-pane="before" hidden><img src="old-trial.jpg" width="1600" height="886" loading="lazy" decoding="async" alt="Old site: seasonal trial-week banner" data-i18n-alt="alt_old_trial"></figure>
-          <figure class="shot ba-img" data-ba-pane="after"><img src="mg-case-booking.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="New site: trial booking form" data-i18n-alt="alt_new_trial"></figure>
-        </div></div>
-      </article>
-      <article class="ex">
-        <div class="ex-text"><p class="ex-k" data-i18n="ex2_k">02 · Staff</p><h3 data-i18n="ex2_t">Updating content</h3><p data-i18n="ex2_d">Staff fill in a few plain fields in Sanity and press Publish. The campaign shows up as a rotating banner and a full popup on every page, in Swedish and English, about a minute later.</p></div>
-        <div class="ex-media"><figure class="shot is-tall"><img src="mg-case-campaign.jpg" width="926" height="1144" loading="lazy" decoding="async" alt="New site: campaign popup published from Sanity" data-i18n-alt="alt_campaign"></figure></div>
-      </article>
-      <article class="ex">
-        <div class="ex-text"><p class="ex-k" data-i18n="ex3_k">03 · The club</p><h3 data-i18n="ex3_t">Managing the timetable</h3><p data-i18n="ex3_d">The old timetable was a photo of a poster. Now the club edits one Google Sheet: the website, the level filters and members’ calendar subscriptions follow by themselves, and next term can be entered in advance.</p></div>
-        <div class="ex-media"><div class="ba" data-ba>
-          <div class="ba-switch" role="group" aria-label="Before and after">
-            <button type="button" data-ba-show="before" data-i18n="before">Before</button>
-            <button type="button" data-ba-show="after" class="active" data-i18n="after">After</button>
-          </div>
-          <figure class="shot ba-img" data-ba-pane="before" hidden><img src="old-schedule.jpg" width="1600" height="886" loading="lazy" decoding="async" alt="Old site: timetable as a poster image" data-i18n-alt="alt_old_sched"></figure>
-          <figure class="shot ba-img" data-ba-pane="after"><img src="mg-case-schedule.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="New site: live weekly timetable with level filters" data-i18n-alt="alt_new_sched"></figure>
-        </div></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- 5. INTERACTIVE CMS TOUR (homepage links to #cms) -->
-<section class="case-section" id="cms">
-  <div class="case-wrap">
-    <p class="eyebrow" data-i18n="cms_label">Inside the content system</p>
-    <h2 class="cms-title" data-i18n="cms_title">The club runs the site. <em>Not the other way around.</em></h2>
-    <p class="cms-intro" data-i18n="cms_intro">Almost everything a visitor sees is edited by the gym itself in Sanity Studio: plain text fields, no code, no formatting rules to remember. The site does the design work: it turns what they type into paragraphs, merit lists, rotating banners and ready-to-send text messages.</p>
-    <div class="cms-stats">
-      <div class="cms-stat"><span class="cms-stat-num">12</span><span class="cms-stat-label" data-i18n="cms_stat1">content types the gym edits itself</span></div>
-      <div class="cms-stat"><span class="cms-stat-num">2</span><span class="cms-stat-label" data-i18n="cms_stat2">languages on every field, Swedish and English</span></div>
-      <div class="cms-stat"><span class="cms-stat-num">~60<small>s</small></span><span class="cms-stat-label" data-i18n="cms_stat3">from Publish to live on the site</span></div>
-    </div>
-  <div class="cms-tour" id="cmsTour">
-    <div class="cms-tour-head">
-      <span class="section-label" data-i18n="cms_tour_label">Watch it work</span>
-      <div class="cms-tabs" role="tablist" id="cmsTabs"></div>
-    </div>
-    <div class="cms-stage">
-      <div class="cms-editor" aria-hidden="true">
-        <div class="cms-editor-bar"><i></i><i></i><i></i><span>Sanity Studio · Masters Gym</span></div>
-        <div class="cms-editor-doc" id="cmsDoc"></div>
-        <div class="cms-editor-fields" id="cmsFields"></div>
-        <div class="cms-editor-foot"><span class="cms-saved" id="cmsSaved"></span><button type="button" class="cms-publish" id="cmsPublish" tabindex="-1">Publish</button></div>
-      </div>
-      <div class="cms-arrow" aria-hidden="true"><span></span></div>
-      <div class="cms-phone" aria-hidden="true">
-        <div class="cms-phone-notch"></div>
-        <div class="cms-phone-screen" id="cmsScreen"></div>
-      </div>
-    </div>
-    <div class="cms-caption-row">
-      <button type="button" class="cms-play" id="cmsPlay" aria-label="Pause"><span class="cms-play-icon"></span></button>
-      <p class="cms-caption" id="cmsCaption" aria-live="polite"></p>
-      <span class="cms-progress" id="cmsProgress"></span>
-    </div>
-    <p class="cms-note" data-i18n="cms_note">An illustration of the real editing flow, built from the club's actual content. Every behaviour shown is live on the site today.</p>
-  </div>
-</section>
-
-<!-- 4. TIMETABLE, START TO FINISH (screen recording from the live site) -->
-<section class="case-section" id="schedule">
-  <div class="case-wrap">
-    <p class="eyebrow" data-i18n="tt_label">The timetable, start to finish</p>
-    <h2 class="tt-title" data-i18n="tt_title">One Google Sheet. <em>Everything else follows.</em></h2>
-    <p class="tt-intro" data-i18n="tt_intro">The club types its classes into a Google Sheet, like they always have. The website, members' calendars and a printable schedule are all built from that sheet, checked every 30 minutes. Nobody at the gym exports anything or redoes a poster.</p>
-    <div class="cms-stats">
-      <div class="cms-stat"><span class="cms-stat-num">30<small>min</small></span><span class="cms-stat-label" data-i18n="tt_stat1">from a change in the sheet to the site, calendars and PDF</span></div>
-      <div class="cms-stat"><span class="cms-stat-num">5</span><span class="cms-stat-label" data-i18n="tt_stat2">calendar feeds members can subscribe to, by level</span></div>
-      <div class="cms-stat"><span class="cms-stat-num">0</span><span class="cms-stat-label" data-i18n="tt_stat3">posters, exports or uploads for the staff</span></div>
-    </div>
-    <div class="tt">
-      <div>
-        <div class="tt-phone"><video src="mg-schedule-tour.mp4" poster="mg-schedule-tour.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording: the Masters Gym timetable on a phone" data-i18n-aria="tt_video_alt" id="ttVideo"></video></div>
-        <p class="tt-note" data-i18n="tt_note">Recorded on an iPhone before launch.</p>
-      </div>
-      <ol class="tt-steps">
-        <li><h3 data-i18n="tt1_t">Filter by level</h3><p data-i18n="tt1_d">Beginner, Intermediate, Kids &amp; Junior or Open level. Each class has a colour, and the rest of the week fades back so you only see what's for you.</p></li>
-        <li><h3 data-i18n="tt2_t">The whole week, or one day at a time</h3><p data-i18n="tt2_d">A week overview for planning, and a day-by-day view with swipeable tabs that works better on a phone.</p></li>
-        <li><h3 data-i18n="tt3_t">Subscribe once, never check again</h3><p data-i18n="tt3_d">Members add the schedule to Apple, Google or Outlook Calendar, all of it or just their level. A new time, a new class or a cancelled one shows up in their calendar by itself.</p></li>
-        <li><h3><span data-i18n="tt4_t">A weekly PDF, like they're used to</span><span class="tt-new" data-i18n="tt_new">New</span></h3><p data-i18n="tt4_d">Members at the club were used to a printed weekly schedule, so the site makes one: one A4 page, white with the club's logo, ready to save to a phone or print for the wall. When the schedule changes, a new PDF is built and published on its own.</p></li>
-        <li><h3><span data-i18n="tt5_t">Holidays handled ahead of time</span><span class="tt-new" data-i18n="tt_new">New</span></h3><p data-i18n="tt5_d">When a different schedule is coming up, like Christmas, a second button appears with the coming weeks: one page per week, with dates, special times and closed days marked. Once the period is over, the button goes away.</p></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-
-<!-- EXPERTISE -->
-<section class="case-section case-section--alt" id="expertise">
-  <div class="case-wrap">
-    <p class="eyebrow" data-i18n="xp_label">What it takes</p>
-    <h2 class="cms-title" data-i18n="xp_title">The expertise <em>behind it.</em></h2>
-    <div class="xp"><div class="xp-item"><h3 data-i18n="xp1_t">Conversion first</h3><p data-i18n="xp1_d">Every page is planned around one next step. We remove the friction between interest and a booked class: fewer clicks, clear prices, no dead ends.</p></div><div class="xp-item"><h3 data-i18n="xp2_t">Local search</h3><p data-i18n="xp2_d">A structure that gives each audience and each kind of training its own page, written the way people in Stockholm actually search.</p></div><div class="xp-item"><h3 data-i18n="xp3_t">Copy in two languages</h3><p data-i18n="xp3_d">Clear, honest Swedish and English written for people who have never stood on a mat, not translated menus.</p></div><div class="xp-item"><h3 data-i18n="xp4_t">Run by the client</h3><p data-i18n="xp4_d">Staff update offers, news, prices and the timetable themselves, in tools they already understand. No developer needed for daily work.</p></div><div class="xp-item"><h3 data-i18n="xp5_t">Members, not just visitors</h3><p data-i18n="xp5_d">The site keeps working after the sign-up: calendars, schedules and holiday plans that save the front desk questions every week.</p></div><div class="xp-item"><h3 data-i18n="xp6_t">Privacy and security</h3><p data-i18n="xp6_d">Privacy notices on every form, a consent banner for analytics and a setup reviewed by the club's own IT contact before launch.</p></div></div>
-  </div>
-</section>
-
-<!-- 5. CTA -->
-<section class="case-cta">
-  <div class="case-wrap">
-    <h2 data-i18n="cta_title">Want a website that brings in customers?</h2>
-    <p data-i18n="cta_desc">We plan, write, design and run websites that turn visitors into bookings, and that your staff can keep up to date themselves.</p>
-    <a class="go" id="ctaLink" href="index.html#contact"><span class="go-fill" aria-hidden="true"></span><span class="go-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="go-label" data-i18n="cta_btn">Discuss a project</span></a>
-  </div>
-</section>
+<main class="pg">
+<section class="top"><div class="wrap">
+  <h1>Masters Gym</h1>
+  <div class="top-row"><p data-i18n="hero_desc">A new website for a Stockholm kickboxing club, built to turn visitors into members. Live since 3 December 2026.</p><a class="link" href="https://mastersgym.se/" target="_blank" rel="noopener"><span data-i18n="hero_link">Visit mastersgym.se</span></a></div>
+</div></section>
+<section class="stage"><div class="wrap">
+  <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>mastersgym.se</span></div><div class="film"><video data-film src="mg-film-en.mp4" poster="mg-film-en.jpg" width="1120" height="700" muted loop playsinline preload="none" aria-label="Film: scrolling through the new Masters Gym website"></video></div></div>
+  <div class="ph1"><div class="film"><video data-film src="mg-phone-en.mp4" poster="mg-phone-en.jpg" width="624" height="1168" muted loop playsinline preload="none" aria-label="Film: the same website on a phone"></video></div></div>
+</div></section>
+<div class="t-bar"><div class="t-in"><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><h2 data-i18n="c_t">Old against new</h2></div></div>
+<section class="versus"><div class="wrap">
+  <div class="cmp-tabs" role="group" aria-label="Masters Gym"><button type="button" aria-pressed="true" data-show="1" data-i18n="c1">Classes</button><button type="button" aria-pressed="false" data-show="2" data-i18n="c2">News</button><button type="button" aria-pressed="false" data-show="3" data-i18n="c3">Timetable</button></div>
+  <div class="cmp"><div class="cmp-in">
+    <div data-pair="1"><img src="cmp-classes-old.jpg" loading="lazy" alt="The old classes section: a photo and a short text on a plain green background"><img class="cmp-new" src="cmp-classes-new.jpg" loading="lazy" alt="The new classes section: a large action photo with the name of the class"></div>
+    <div data-pair="2" hidden><img src="cmp-news-old.jpg" loading="lazy" alt="The old news page: dates and headlines scattered on a plain background"><img class="cmp-new" src="cmp-news-new.jpg" loading="lazy" alt="The new news page: cards with pictures, categories and dates"></div>
+    <div data-pair="3" hidden><img src="cmp-time-old.jpg" loading="lazy" alt="The old timetable: a picture of a poster"><img class="cmp-new" src="cmp-time-new.jpg" loading="lazy" alt="The new timetable: a full week with levels you can filter"></div>
+    <svg class="cmp-bolt" viewBox="0 0 92 212" preserveAspectRatio="none" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg>
+    <span class="cmp-tag" data-i18n="new">New site</span><span class="cmp-tag cmp-tag-old" data-i18n="old">Old site</span>
+    <span class="cmp-grip" aria-hidden="true"><svg width="24" height="15" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 2 8l6 6M18 2l6 6-6 6"/></svg></span>
+    <input class="cmp-range" type="range" min="0" max="100" value="64" aria-label="Compare the old and new website">
+  </div></div>
+</div></section>
+<section class="nums"><div class="wrap">
+  <div><b data-count="27">27</b><p data-i18n="n1">places to book a first class. The old site had one email link.</p></div><div><b data-count="60">60</b><p data-i18n="n2">seconds from Publish until it is live on the site.</p></div><div><b data-count="2">2</b><p data-i18n="n3">languages on every page, Swedish and English.</p></div>
+</div></section>
+<div class="t-bar" id="cms"><div class="t-in"><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><h2 data-i18n="h_t">See it work</h2></div></div>
+<section class="how"><ol class="wrap">
+  <li><div class="ph1"><div class="film"><video data-film src="mg-book-en.mp4" poster="mg-book-en.jpg" width="624" height="1168" muted loop playsinline preload="none" aria-label="Film: booking a trial class on a phone"></video></div></div><h3 data-i18n="h1">A visitor books a class</h3><p data-i18n="h1p">The button is on every page.</p></li>
+  <li><div class="ph1"><div class="film"><video data-film src="mg-offer-en.mp4" poster="mg-offer-en.jpg" width="624" height="1168" muted loop playsinline preload="none" aria-label="Film: a new offer appears on the website"></video></div></div><h3 data-i18n="h2">The club posts an offer</h3><p data-i18n="h2p">Banner and popup, without any code.</p></li>
+  <li><div class="ph1"><div class="film"><video data-film src="mg-time.mp4" poster="mg-time.jpg" width="624" height="1168" muted loop playsinline preload="none" aria-label="Film: filtering the timetable on a phone"></video></div></div><h3 data-i18n="h3">Members check the timetable</h3><p data-i18n="h3p">The club edits a Google Sheet. The site follows.</p></li>
+</ol></section>
+<section class="last"><div class="wrap"><h2 data-i18n="cta_title">Your business<br>next?</h2><a class="go" id="ctaLink" href="index.html#draft"><span class="go-fill" aria-hidden="true"></span><span class="go-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="go-label" data-i18n="cta_btn">Discuss a project</span></a></div></section>
 </main>
 
 <footer>
@@ -549,625 +154,55 @@
   </div>
 </footer>
 
+<script src="pages.js?v=1"></script>
 <script>
 window.PAGE_I18N = {
- "en": {
-  "page_title": "Masters Gym case study",
-  "hero_eyebrow": "Case study · Kickboxing &amp; Muay Thai club, Stockholm",
-  "status": "Live",
-  "hero_desc": "A new website for a Stockholm kickboxing club, built to turn visitors into trial bookings and members, in Swedish and English, and run by the club itself.",
-  "hero_link": "Visit mastersgym.se",
-  "hero_meta1_k": "Client",
-  "hero_meta1_v": "Masters Gym Stockholm",
-  "hero_meta2_k": "Our role",
-  "hero_meta2_v": "Strategy, design, copy, build and ongoing care",
-  "hero_meta3_k": "Languages",
-  "hero_meta3_v": "Swedish and English",
-  "cms_label": "Inside the content system",
-  "ex_label": "Three everyday jobs",
-  "ex_title": "What the site does for the club",
-  "ex1_k": "01 · Visitors",
-  "ex1_t": "Booking a trial",
-  "ex1_d": "The old site advertised trials as a seasonal banner. Now every page has a Book a trial button that opens a short form, and on phones a campaign offer opens a text message that is already written.",
-  "ex2_k": "02 · Staff",
-  "ex2_t": "Updating content",
-  "ex2_d": "Staff fill in a few plain fields in Sanity and press Publish. The campaign shows up as a rotating banner and a full popup on every page, in Swedish and English, about a minute later.",
-  "ex3_k": "03 · The club",
-  "ex3_t": "Managing the timetable",
-  "ex3_d": "The old timetable was a photo of a poster. Now the club edits one Google Sheet: the website, the level filters and members’ calendar subscriptions follow by themselves, and next term can be entered in advance.",
-  "before": "Before",
-  "after": "After",
-  "alt_old_trial": "Old site: seasonal trial-week banner",
-  "alt_new_trial": "New site: trial booking form",
-  "alt_campaign": "New site: campaign popup published from Sanity",
-  "alt_old_sched": "Old site: timetable as a poster image",
-  "alt_new_sched": "New site: live weekly timetable with level filters",
-  "tt_label": "The timetable, start to finish",
-  "tt_title": "One Google Sheet. <em>Everything else follows.</em>",
-  "tt_intro": "The club types its classes into a Google Sheet, like they always have. The website, members' calendars and a printable schedule are all built from that sheet, checked every 30 minutes. Nobody at the gym exports anything or redoes a poster.",
-  "tt_stat1": "from a change in the sheet to the site, calendars and PDF",
-  "tt_stat2": "calendar feeds members can subscribe to, by level",
-  "tt_stat3": "posters, exports or uploads for the staff",
-  "tt_video_alt": "Screen recording: the Masters Gym timetable on a phone",
-  "tt_note": "Recorded on an iPhone before launch.",
-  "tt_new": "New",
-  "tt1_t": "Filter by level",
-  "tt1_d": "Beginner, Intermediate, Kids &amp; Junior or Open level. Each class has a colour, and the rest of the week fades back so you only see what's for you.",
-  "tt2_t": "The whole week, or one day at a time",
-  "tt2_d": "A week overview for planning, and a day-by-day view with swipeable tabs that works better on a phone.",
-  "tt3_t": "Subscribe once, never check again",
-  "tt3_d": "Members add the schedule to Apple, Google or Outlook Calendar, all of it or just their level. A new time, a new class or a cancelled one shows up in their calendar by itself.",
-  "tt4_t": "A weekly PDF, like they're used to",
-  "tt4_d": "Members at the club were used to a printed weekly schedule, so the site makes one: one A4 page, white with the club's logo, ready to save to a phone or print for the wall. When the schedule changes, a new PDF is built and published on its own.",
-  "tt5_t": "Holidays handled ahead of time",
-  "tt5_d": "When a different schedule is coming up, like Christmas, a second button appears with the coming weeks: one page per week, with dates, special times and closed days marked. Once the period is over, the button goes away.",
-  "cta_title": "Want a website that brings in customers?",
-  "cta_desc": "We plan, write, design and run websites that turn visitors into bookings, and that your staff can keep up to date themselves.",
-  "cta_btn": "Discuss a project",
-  "cms_title": "The club runs the site. <em>Not the other way around.</em>",
-  "cms_intro": "Almost everything a visitor sees is edited by the gym itself in Sanity Studio: plain text fields, no code, no formatting rules to remember. The site does the design work: it turns what they type into paragraphs, merit lists, rotating banners and ready-to-send text messages.",
-  "cms_stat1": "content types the gym edits itself",
-  "cms_stat2": "languages on every field, Swedish and English",
-  "cms_stat3": "from Publish to live on the site",
-  "cms_tour_label": "Watch it work",
-  "cms_note": "An illustration of the real editing flow, built from the club's actual content. Every behaviour shown is live on the site today.",
-  "alt_phone": "The Masters Gym homepage on a phone",
-  "val_label": "Before and after",
-  "val_title": "From a brochure <em>to a sales funnel.</em>",
-  "val_intro": "The old site told people the club existed. To try a class, you had to find the right page and write an email. The new site is built around one goal: getting a curious visitor onto the mat for a first class, and from there to a membership.",
-  "val_stat1": "places to book a trial, on 8 pages. Before: one email link on one page.",
-  "val_stat2": "pages built for a specific audience: parents, companies, PT clients and people choosing a coach.",
-  "val_stat3": "quick help on schedule, prices and current offers, outside opening hours too.",
-  "val_h_area": "",
-  "val_h_old": "Old site",
-  "val_h_new": "New site",
-  "v1_k": "Booking a trial",
-  "v1_o": "An email link on the trial page. No price, no times, no form.",
-  "v1_n": "Book a trial on every page. A four-field form that says the price, that gloves are on loan and that the club answers within 24 hours. On phones, offers open a ready-written text message.",
-  "v2_k": "Prices",
-  "v2_o": "No prices on the site. Visitors were sent to an external shop to find out.",
-  "v2_n": "Memberships and prices shown openly, with Become a member going straight to the club's sign-up.",
-  "v3_k": "Timetable",
-  "v3_o": "A photo of a poster.",
-  "v3_n": "A live timetable filtered by level, the next classes on the homepage, and calendars members can subscribe to.",
-  "v4_k": "Trust",
-  "v4_o": "Two unnamed quotes.",
-  "v4_n": "The club's 4.9 rating from 83 Google reviews, real reviews, coaches with their merits and recent news.",
-  "v5_k": "Languages",
-  "v5_o": "Swedish only.",
-  "v5_n": "Swedish and English on every page, so Stockholm's international residents and students can sign up too.",
-  "v6_k": "Audiences",
-  "v6_o": "One general path for everyone.",
-  "v6_n": "Own pages for kids and juniors, companies, personal training and the coaches, each with its own booking button and its own chance to show up in local search.",
-  "v7_k": "Campaigns",
-  "v7_o": "A seasonal banner, changed by hand.",
-  "v7_n": "The club publishes offers itself. They appear as a banner and a popup on every page, and each trial request records which offer it came from.",
-  "fn_label": "The visitor's path",
-  "fn_title": "From curious <em>to member.</em>",
-  "fn1_t": "Find the club",
-  "fn1_d": "Pages for each audience and each kind of training, so a parent searching for kids' kickboxing on Kungsholmen lands on a page written for them.",
-  "fn2_t": "Trust it",
-  "fn2_d": "Google rating, real reviews, coaches with names and merits, and a club that looks active: news, events and photos from the gym.",
-  "fn3_t": "Find the right class",
-  "fn3_d": "A class finder by level and goal, the next classes on the homepage and a timetable that hides what isn't for you.",
-  "fn4_t": "Book a first class",
-  "fn4_d": "One button, everywhere. A short form with no surprises, or a text message on the phone. The club gets the lead with the class and the campaign attached.",
-  "fn5_t": "Become a member",
-  "fn5_d": "Prices out in the open and one tap to the club's sign-up, on the page where the visitor already decided.",
-  "fn6_t": "Keep coming back",
-  "fn6_d": "Calendar subscriptions, a weekly PDF and holiday schedules ready in advance, so members always know when to train.",
-  "xp_label": "What it takes",
-  "xp_title": "The expertise <em>behind it.</em>",
-  "xp1_t": "Conversion first",
-  "xp1_d": "Every page is planned around one next step. We remove the friction between interest and a booked class: fewer clicks, clear prices, no dead ends.",
-  "xp2_t": "Local search",
-  "xp2_d": "A structure that gives each audience and each kind of training its own page, written the way people in Stockholm actually search.",
-  "xp3_t": "Copy in two languages",
-  "xp3_d": "Clear, honest Swedish and English written for people who have never stood on a mat, not translated menus.",
-  "xp4_t": "Run by the client",
-  "xp4_d": "Staff update offers, news, prices and the timetable themselves, in tools they already understand. No developer needed for daily work.",
-  "xp5_t": "Members, not just visitors",
-  "xp5_d": "The site keeps working after the sign-up: calendars, schedules and holiday plans that save the front desk questions every week.",
-  "xp6_t": "Privacy and security",
-  "xp6_d": "Privacy notices on every form, a consent banner for analytics and a setup reviewed by the club's own IT contact before launch.",
-  "res_note": "The site went live on mastersgym.se on 3 December 2026. Once there is enough data, we will compare trial requests and sign-ups with the old site and publish the numbers here."
- },
- "sv": {
-  "page_title": "Kundcase Masters Gym",
-  "hero_eyebrow": "Kundcase · Kick- och thaiboxningsklubb, Stockholm",
-  "status": "Live",
-  "hero_desc": "En ny hemsida för en kickboxningsklubb i Stockholm, byggd för att göra besökare till provpass och medlemmar, på svenska och engelska, och skött av klubben själv.",
-  "hero_link": "Besök mastersgym.se",
-  "hero_meta1_k": "Kund",
-  "hero_meta1_v": "Masters Gym Stockholm",
-  "hero_meta2_k": "Vår roll",
-  "hero_meta2_v": "Strategi, design, text, bygge och löpande drift",
-  "hero_meta3_k": "Språk",
-  "hero_meta3_v": "Svenska och engelska",
-  "cms_label": "Inuti innehållssystemet",
-  "ex_label": "Tre vardagliga jobb",
-  "ex_title": "Vad sajten gör för klubben",
-  "ex1_k": "01 · Besökare",
-  "ex1_t": "Boka ett provpass",
-  "ex1_d": "Den gamla sajten visade provpass som en säsongsbanner. Nu har varje sida en Boka provpass-knapp som öppnar ett kort formulär, och i mobilen öppnar ett kampanjerbjudande ett färdigskrivet sms.",
-  "ex2_k": "02 · Personalen",
-  "ex2_t": "Uppdatera innehåll",
-  "ex2_d": "Personalen fyller i några vanliga fält i Sanity och trycker på Publicera. Ungefär en minut senare syns kampanjen som en roterande banner och en popup på varje sida, på svenska och engelska.",
-  "ex3_k": "03 · Klubben",
-  "ex3_t": "Sköta schemat",
-  "ex3_d": "Det gamla schemat var ett foto av en affisch. Nu redigerar klubben ett enda Google-ark: hemsidan, nivåfiltren och medlemmarnas kalenderprenumerationer följer med av sig själva, och nästa termin kan läggas in i förväg.",
-  "before": "Före",
-  "after": "Efter",
-  "alt_old_trial": "Gamla sajten: säsongsbanner för provveckor",
-  "alt_new_trial": "Nya sajten: formulär för provpass",
-  "alt_campaign": "Nya sajten: kampanjpopup publicerad från Sanity",
-  "alt_old_sched": "Gamla sajten: schemat som affischbild",
-  "alt_new_sched": "Nya sajten: levande veckoschema med nivåfilter",
-  "tt_label": "Schemat från början till slut",
-  "tt_title": "Ett Google-ark. <em>Resten sköter sig självt.</em>",
-  "tt_intro": "Klubben skriver in sina pass i ett Google-ark, precis som förut. Hemsidan, medlemmarnas kalendrar och ett utskrivbart schema byggs från det arket, som kollas var 30:e minut. Ingen på gymmet behöver exportera något eller göra om en affisch.",
-  "tt_stat1": "från en ändring i arket till hemsidan, kalendrarna och PDF:en",
-  "tt_stat2": "kalenderflöden som medlemmarna kan prenumerera på, per nivå",
-  "tt_stat3": "affischer, exporter eller uppladdningar för personalen",
-  "tt_video_alt": "Skärminspelning: Masters Gyms schema i mobilen",
-  "tt_note": "Inspelat på en iPhone före lansering.",
-  "tt_new": "Nytt",
-  "tt1_t": "Filtrera på nivå",
-  "tt1_d": "Nybörjare, Fortsättning, Barn &amp; Junior eller Alla nivåer. Varje pass har en färg, och resten av veckan tonas ner så att man bara ser det som gäller en själv.",
-  "tt2_t": "Hela veckan, eller en dag i taget",
-  "tt2_d": "En veckoöversikt för att planera, och en vy dag för dag med flikar man sveper mellan, som passar bättre i mobilen.",
-  "tt3_t": "Prenumerera en gång, kolla aldrig igen",
-  "tt3_d": "Medlemmarna lägger in schemat i Apple-, Google- eller Outlook-kalendern, hela schemat eller bara sin nivå. En ny tid, ett nytt pass eller ett inställt pass dyker upp i kalendern av sig självt.",
-  "tt4_t": "Veckoschema som PDF, som de är vana vid",
-  "tt4_d": "Medlemmarna var vana vid ett utskrivet veckoschema, så sajten gör ett: en A4-sida, vit med klubbens logga, redo att spara i mobilen eller skriva ut till väggen. När schemat ändras byggs och publiceras en ny PDF av sig själv.",
-  "tt5_t": "Helger fixas i förväg",
-  "tt5_d": "När ett annat schema är på väg, som julen, dyker en knapp till upp med de kommande veckorna: en sida per vecka, med datum, ändrade tider och stängda dagar utmärkta. När perioden är slut försvinner knappen.",
-  "cta_title": "Vill du ha en hemsida som tar in kunder?",
-  "cta_desc": "Vi planerar, skriver, designar och sköter hemsidor som gör besökare till bokningar, och som din personal kan hålla uppdaterade själva.",
-  "cta_btn": "Diskutera ett projekt",
-  "cms_title": "Klubben styr sajten. <em>Inte tvärtom.</em>",
-  "cms_intro": "Nästan allt en besökare ser redigerar gymmet själva i Sanity Studio: vanliga textfält, ingen kod, inga formateringsregler att komma ihåg. Sajten sköter designen: den gör om det de skriver till stycken, meritlistor, roterande banners och färdigskrivna sms.",
-  "cms_stat1": "innehållstyper som gymmet redigerar själva",
-  "cms_stat2": "språk i varje fält, svenska och engelska",
-  "cms_stat3": "från Publicera till live på sajten",
-  "cms_tour_label": "Se hur det funkar",
-  "cms_note": "En illustration av det riktiga redigeringsflödet, byggd på klubbens faktiska innehåll. Allt som visas fungerar på sajten i dag.",
-  "alt_phone": "Masters Gyms startsida i mobilen",
-  "val_label": "Före och efter",
-  "val_title": "Från broschyr <em>till säljtratt.</em>",
-  "val_intro": "Den gamla sajten berättade att klubben fanns. För att prova ett pass fick man leta upp rätt sida och skicka ett mejl. Den nya sajten är byggd kring ett mål: att få en nyfiken besökare till ett första pass, och därifrån till ett medlemskap.",
-  "val_stat1": "ställen att boka provpass, på 8 sidor. Förut: en mejllänk på en sida.",
-  "val_stat2": "sidor byggda för en viss målgrupp: föräldrar, företag, PT-kunder och den som väljer tränare.",
-  "val_stat3": "snabbhjälp om schema, priser och aktuella erbjudanden, även utanför öppettiderna.",
-  "val_h_area": "",
-  "val_h_old": "Gamla sajten",
-  "val_h_new": "Nya sajten",
-  "v1_k": "Boka provpass",
-  "v1_o": "En mejllänk på provpassidan. Inget pris, inga tider, inget formulär.",
-  "v1_n": "Boka provpass på varje sida. Ett formulär med fyra fält som berättar priset, att handskar finns att låna och att klubben svarar inom 24 timmar. I mobilen öppnar erbjudanden ett färdigskrivet sms.",
-  "v2_k": "Priser",
-  "v2_o": "Inga priser på sajten. Besökaren skickades till en extern butik för att ta reda på dem.",
-  "v2_n": "Medlemskap och priser visas öppet, och Bli medlem går direkt till klubbens anmälan.",
-  "v3_k": "Schema",
-  "v3_o": "Ett foto av en affisch.",
-  "v3_n": "Ett levande schema som går att filtrera på nivå, nästa pass på startsidan och kalendrar som medlemmarna kan prenumerera på.",
-  "v4_k": "Förtroende",
-  "v4_o": "Två citat utan namn.",
-  "v4_n": "Klubbens betyg 4,9 från 83 recensioner på Google, riktiga recensioner, tränare med sina meriter och aktuella nyheter.",
-  "v5_k": "Språk",
-  "v5_o": "Bara svenska.",
-  "v5_n": "Svenska och engelska på varje sida, så att Stockholms internationella invånare och studenter också kan anmäla sig.",
-  "v6_k": "Målgrupper",
-  "v6_o": "En och samma väg för alla.",
-  "v6_n": "Egna sidor för barn och juniorer, företag, personlig träning och tränarna, var och en med egen bokningsknapp och egen chans att synas i lokala sökningar.",
-  "v7_k": "Kampanjer",
-  "v7_o": "En säsongsbanner som byttes för hand.",
-  "v7_n": "Klubben publicerar erbjudanden själv. De syns som banner och popup på varje sida, och varje provpassförfrågan visar vilket erbjudande den kom från.",
-  "fn_label": "Besökarens väg",
-  "fn_title": "Från nyfiken <em>till medlem.</em>",
-  "fn1_t": "Hitta klubben",
-  "fn1_d": "Sidor för varje målgrupp och träningsform, så att en förälder som söker kickboxning för barn på Kungsholmen hamnar på en sida skriven för just dem.",
-  "fn2_t": "Lita på den",
-  "fn2_d": "Googlebetyg, riktiga recensioner, tränare med namn och meriter, och en klubb som syns vara aktiv: nyheter, event och bilder från gymmet.",
-  "fn3_t": "Hitta rätt pass",
-  "fn3_d": "En passfinnare efter nivå och mål, nästa pass på startsidan och ett schema som tonar ner det som inte gäller en själv.",
-  "fn4_t": "Boka ett första pass",
-  "fn4_d": "En knapp, överallt. Ett kort formulär utan överraskningar, eller ett sms i mobilen. Klubben får förfrågan med pass och kampanj bifogade.",
-  "fn5_t": "Bli medlem",
-  "fn5_d": "Priserna synliga och ett klick till klubbens anmälan, på sidan där besökaren redan har bestämt sig.",
-  "fn6_t": "Fortsätta komma tillbaka",
-  "fn6_d": "Kalenderprenumerationer, veckoschema som PDF och helgscheman klara i förväg, så att medlemmarna alltid vet när de kan träna.",
-  "xp_label": "Vad som krävs",
-  "xp_title": "Kunskapen <em>bakom.</em>",
-  "xp1_t": "Konvertering först",
-  "xp1_d": "Varje sida planeras kring ett nästa steg. Vi tar bort hindren mellan intresse och bokat pass: färre klick, tydliga priser, inga återvändsgränder.",
-  "xp2_t": "Lokal sökning",
-  "xp2_d": "En struktur som ger varje målgrupp och träningsform en egen sida, skriven så som folk i Stockholm faktiskt söker.",
-  "xp3_t": "Text på två språk",
-  "xp3_d": "Tydlig och ärlig svenska och engelska, skriven för den som aldrig har stått på en matta, inte översatta menyer.",
-  "xp4_t": "Kunden sköter den",
-  "xp4_d": "Personalen uppdaterar erbjudanden, nyheter, priser och schema själva, i verktyg de redan förstår. Ingen utvecklare behövs i vardagen.",
-  "xp5_t": "Medlemmar, inte bara besökare",
-  "xp5_d": "Sajten fortsätter jobba efter anmälan: kalendrar, scheman och helgplaner som sparar receptionen frågor varje vecka.",
-  "xp6_t": "Integritet och säkerhet",
-  "xp6_d": "Integritetsinformation vid varje formulär, en samtyckesruta för statistik och en uppsättning som klubbens egen IT-kontakt har granskat före lansering.",
-  "res_note": "Sajten gick live på mastersgym.se den 3 december 2026. När det finns tillräckligt med data jämför vi provpassförfrågningar och anmälningar med den gamla sajten och publicerar siffrorna här."
- },
- "th": {
-  "page_title": "Masters Gym case study",
-  "hero_eyebrow": "Case study · Kickboxing &amp; Muay Thai club, Stockholm",
-  "status": "Live",
-  "hero_desc": "A new website for a Stockholm kickboxing club, built to turn visitors into trial bookings and members, in Swedish and English, and run by the club itself.",
-  "hero_link": "Visit mastersgym.se",
-  "hero_meta1_k": "Client",
-  "hero_meta1_v": "Masters Gym Stockholm",
-  "hero_meta2_k": "Our role",
-  "hero_meta2_v": "Strategy, design, copy, build and ongoing care",
-  "hero_meta3_k": "Languages",
-  "hero_meta3_v": "Swedish and English",
-  "cms_label": "Inside the content system",
-  "ex_label": "Three everyday jobs",
-  "ex_title": "What the site does for the club",
-  "ex1_k": "01 · Visitors",
-  "ex1_t": "Booking a trial",
-  "ex1_d": "The old site advertised trials as a seasonal banner. Now every page has a Book a trial button that opens a short form, and on phones a campaign offer opens a text message that is already written.",
-  "ex2_k": "02 · Staff",
-  "ex2_t": "Updating content",
-  "ex2_d": "Staff fill in a few plain fields in Sanity and press Publish. The campaign shows up as a rotating banner and a full popup on every page, in Swedish and English, about a minute later.",
-  "ex3_k": "03 · The club",
-  "ex3_t": "Managing the timetable",
-  "ex3_d": "The old timetable was a photo of a poster. Now the club edits one Google Sheet: the website, the level filters and members’ calendar subscriptions follow by themselves, and next term can be entered in advance.",
-  "before": "Before",
-  "after": "After",
-  "alt_old_trial": "Old site: seasonal trial-week banner",
-  "alt_new_trial": "New site: trial booking form",
-  "alt_campaign": "New site: campaign popup published from Sanity",
-  "alt_old_sched": "Old site: timetable as a poster image",
-  "alt_new_sched": "New site: live weekly timetable with level filters",
-  "tt_label": "The timetable, start to finish",
-  "tt_title": "One Google Sheet. <em>Everything else follows.</em>",
-  "tt_intro": "The club types its classes into a Google Sheet, like they always have. The website, members' calendars and a printable schedule are all built from that sheet, checked every 30 minutes. Nobody at the gym exports anything or redoes a poster.",
-  "tt_stat1": "from a change in the sheet to the site, calendars and PDF",
-  "tt_stat2": "calendar feeds members can subscribe to, by level",
-  "tt_stat3": "posters, exports or uploads for the staff",
-  "tt_video_alt": "Screen recording: the Masters Gym timetable on a phone",
-  "tt_note": "Recorded on an iPhone before launch.",
-  "tt_new": "New",
-  "tt1_t": "Filter by level",
-  "tt1_d": "Beginner, Intermediate, Kids &amp; Junior or Open level. Each class has a colour, and the rest of the week fades back so you only see what's for you.",
-  "tt2_t": "The whole week, or one day at a time",
-  "tt2_d": "A week overview for planning, and a day-by-day view with swipeable tabs that works better on a phone.",
-  "tt3_t": "Subscribe once, never check again",
-  "tt3_d": "Members add the schedule to Apple, Google or Outlook Calendar, all of it or just their level. A new time, a new class or a cancelled one shows up in their calendar by itself.",
-  "tt4_t": "A weekly PDF, like they're used to",
-  "tt4_d": "Members at the club were used to a printed weekly schedule, so the site makes one: one A4 page, white with the club's logo, ready to save to a phone or print for the wall. When the schedule changes, a new PDF is built and published on its own.",
-  "tt5_t": "Holidays handled ahead of time",
-  "tt5_d": "When a different schedule is coming up, like Christmas, a second button appears with the coming weeks: one page per week, with dates, special times and closed days marked. Once the period is over, the button goes away.",
-  "cta_title": "Want a website that brings in customers?",
-  "cta_desc": "We plan, write, design and run websites that turn visitors into bookings, and that your staff can keep up to date themselves.",
-  "cta_btn": "Discuss a project",
-  "cms_title": "The club runs the site. <em>Not the other way around.</em>",
-  "cms_intro": "Almost everything a visitor sees is edited by the gym itself in Sanity Studio: plain text fields, no code, no formatting rules to remember. The site does the design work: it turns what they type into paragraphs, merit lists, rotating banners and ready-to-send text messages.",
-  "cms_stat1": "content types the gym edits itself",
-  "cms_stat2": "languages on every field, Swedish and English",
-  "cms_stat3": "from Publish to live on the site",
-  "cms_tour_label": "Watch it work",
-  "cms_note": "An illustration of the real editing flow, built from the club's actual content. Every behaviour shown is live on the site today.",
-  "alt_phone": "The Masters Gym homepage on a phone",
-  "val_label": "Before and after",
-  "val_title": "From a brochure <em>to a sales funnel.</em>",
-  "val_intro": "The old site told people the club existed. To try a class, you had to find the right page and write an email. The new site is built around one goal: getting a curious visitor onto the mat for a first class, and from there to a membership.",
-  "val_stat1": "places to book a trial, on 8 pages. Before: one email link on one page.",
-  "val_stat2": "pages built for a specific audience: parents, companies, PT clients and people choosing a coach.",
-  "val_stat3": "quick help on schedule, prices and current offers, outside opening hours too.",
-  "val_h_area": "",
-  "val_h_old": "Old site",
-  "val_h_new": "New site",
-  "v1_k": "Booking a trial",
-  "v1_o": "An email link on the trial page. No price, no times, no form.",
-  "v1_n": "Book a trial on every page. A four-field form that says the price, that gloves are on loan and that the club answers within 24 hours. On phones, offers open a ready-written text message.",
-  "v2_k": "Prices",
-  "v2_o": "No prices on the site. Visitors were sent to an external shop to find out.",
-  "v2_n": "Memberships and prices shown openly, with Become a member going straight to the club's sign-up.",
-  "v3_k": "Timetable",
-  "v3_o": "A photo of a poster.",
-  "v3_n": "A live timetable filtered by level, the next classes on the homepage, and calendars members can subscribe to.",
-  "v4_k": "Trust",
-  "v4_o": "Two unnamed quotes.",
-  "v4_n": "The club's 4.9 rating from 83 Google reviews, real reviews, coaches with their merits and recent news.",
-  "v5_k": "Languages",
-  "v5_o": "Swedish only.",
-  "v5_n": "Swedish and English on every page, so Stockholm's international residents and students can sign up too.",
-  "v6_k": "Audiences",
-  "v6_o": "One general path for everyone.",
-  "v6_n": "Own pages for kids and juniors, companies, personal training and the coaches, each with its own booking button and its own chance to show up in local search.",
-  "v7_k": "Campaigns",
-  "v7_o": "A seasonal banner, changed by hand.",
-  "v7_n": "The club publishes offers itself. They appear as a banner and a popup on every page, and each trial request records which offer it came from.",
-  "fn_label": "The visitor's path",
-  "fn_title": "From curious <em>to member.</em>",
-  "fn1_t": "Find the club",
-  "fn1_d": "Pages for each audience and each kind of training, so a parent searching for kids' kickboxing on Kungsholmen lands on a page written for them.",
-  "fn2_t": "Trust it",
-  "fn2_d": "Google rating, real reviews, coaches with names and merits, and a club that looks active: news, events and photos from the gym.",
-  "fn3_t": "Find the right class",
-  "fn3_d": "A class finder by level and goal, the next classes on the homepage and a timetable that hides what isn't for you.",
-  "fn4_t": "Book a first class",
-  "fn4_d": "One button, everywhere. A short form with no surprises, or a text message on the phone. The club gets the lead with the class and the campaign attached.",
-  "fn5_t": "Become a member",
-  "fn5_d": "Prices out in the open and one tap to the club's sign-up, on the page where the visitor already decided.",
-  "fn6_t": "Keep coming back",
-  "fn6_d": "Calendar subscriptions, a weekly PDF and holiday schedules ready in advance, so members always know when to train.",
-  "xp_label": "What it takes",
-  "xp_title": "The expertise <em>behind it.</em>",
-  "xp1_t": "Conversion first",
-  "xp1_d": "Every page is planned around one next step. We remove the friction between interest and a booked class: fewer clicks, clear prices, no dead ends.",
-  "xp2_t": "Local search",
-  "xp2_d": "A structure that gives each audience and each kind of training its own page, written the way people in Stockholm actually search.",
-  "xp3_t": "Copy in two languages",
-  "xp3_d": "Clear, honest Swedish and English written for people who have never stood on a mat, not translated menus.",
-  "xp4_t": "Run by the client",
-  "xp4_d": "Staff update offers, news, prices and the timetable themselves, in tools they already understand. No developer needed for daily work.",
-  "xp5_t": "Members, not just visitors",
-  "xp5_d": "The site keeps working after the sign-up: calendars, schedules and holiday plans that save the front desk questions every week.",
-  "xp6_t": "Privacy and security",
-  "xp6_d": "Privacy notices on every form, a consent banner for analytics and a setup reviewed by the club's own IT contact before launch.",
-  "res_note": "The site went live on mastersgym.se on 3 December 2026. Once there is enough data, we will compare trial requests and sign-ups with the old site and publish the numbers here."
- }
+  "en": {
+    "hero_desc": "A new website for a Stockholm kickboxing club, built to turn visitors into members. Live since 3 December 2026.",
+    "hero_link": "Visit mastersgym.se",
+    "c_t": "Old against new",
+    "c1": "Classes",
+    "c2": "News",
+    "c3": "Timetable",
+    "new": "New site",
+    "old": "Old site",
+    "n1": "places to book a first class. The old site had one email link.",
+    "n2": "seconds from Publish until it is live on the site.",
+    "n3": "languages on every page, Swedish and English.",
+    "h_t": "See it work",
+    "h1": "A visitor books a class",
+    "h1p": "The button is on every page.",
+    "h2": "The club posts an offer",
+    "h2p": "Banner and popup, without any code.",
+    "h3": "Members check the timetable",
+    "h3p": "The club edits a Google Sheet. The site follows.",
+    "cta_title": "Your business<br>next?",
+    "cta_btn": "Get a free first draft"
+  },
+  "sv": {
+    "hero_desc": "En ny hemsida för en kickboxningsklubb i Stockholm, byggd för att göra besökare till medlemmar. Live sedan 3 december 2026.",
+    "hero_link": "Besök mastersgym.se",
+    "c_t": "Gammalt mot nytt",
+    "c1": "Pass",
+    "c2": "Nyheter",
+    "c3": "Schema",
+    "new": "Nya sajten",
+    "old": "Gamla sajten",
+    "n1": "ställen att boka ett första pass på. Gamla sajten hade en enda mejllänk.",
+    "n2": "sekunder från Publicera tills det syns på sajten.",
+    "n3": "språk på varje sida, svenska och engelska.",
+    "h_t": "Se hur det funkar",
+    "h1": "En besökare bokar ett pass",
+    "h1p": "Knappen finns på varje sida.",
+    "h2": "Klubben lägger ut ett erbjudande",
+    "h2p": "Banner och popup, helt utan kod.",
+    "h3": "Medlemmar kollar schemat",
+    "h3p": "Klubben ändrar i ett Google Sheet. Sajten hänger med.",
+    "cta_title": "Ert företag<br>härnäst?",
+    "cta_btn": "Få ett gratis första utkast"
+  }
 };
-
-// Language-dependent links and alt text (nav.js applies data-i18n, then calls this).
-window.onLangChange = function (lang) {
-  var dict = (window.PAGE_I18N[lang] || window.PAGE_I18N.en);
-  document.querySelectorAll('[data-i18n-alt]').forEach(function (img) {
-    var v = dict[img.getAttribute('data-i18n-alt')]; if (v) img.alt = v;
-  });
-  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
-    var v = dict[el.getAttribute('data-i18n-aria')]; if (v) el.setAttribute('aria-label', v);
-  });
-  var cta = document.getElementById('ctaLink');
-  if (cta) cta.href = lang === 'sv' ? 'sv/#contact' : 'index.html#contact';
-  document.title = (dict.page_title || 'Masters Gym case study') + ' | Stormie Studios';
-};
-
-// Timetable recording: plays only while on screen, and not at all for reduced motion.
-(function () {
-  var v = document.getElementById('ttVideo');
-  if (!v) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
-  if (!('IntersectionObserver' in window)) { v.autoplay = true; v.play().catch(function () {}); return; }
-  new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) v.play().catch(function () { v.controls = true; }); else v.pause(); });
-  }, { threshold: 0.35 }).observe(v);
-})();
-
-// Before / after switches.
-document.querySelectorAll('[data-ba]').forEach(function (box) {
-  box.querySelectorAll('[data-ba-show]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var want = btn.getAttribute('data-ba-show');
-      box.querySelectorAll('[data-ba-show]').forEach(function (b) { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn); });
-      box.querySelectorAll('[data-ba-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-ba-pane') !== want; });
-    });
-  });
-});
-
-/* CMS tour: editor on the left types real content, the phone on the right shows what the live site does with it. */
-function initCmsTour() {
-  const root = document.getElementById('cmsTour');
-  if (!root) return;
-  const $ = id => document.getElementById(id);
-  const tabsEl = $('cmsTabs'), docEl = $('cmsDoc'), fieldsEl = $('cmsFields'), screen = $('cmsScreen');
-  const capEl = $('cmsCaption'), progEl = $('cmsProgress'), playBtn = $('cmsPlay'), pubBtn = $('cmsPublish'), savedEl = $('cmsSaved');
-  const arrow = root.querySelector('.cms-arrow');
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const L = () => (document.documentElement.lang === 'sv' ? 'sv' : 'en');
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-  let runId = 0, paused = reduce, inView = false, current = 0, stepNow = 0, stepTotal = 0;
-
-  // Sleep that respects pause, visibility and scenario switches.
-  function sleep(ms, id) {
-    return new Promise((resolve, reject) => {
-      let left = reduce ? Math.min(ms, 2500) : ms, last = performance.now();
-      (function tick(now) {
-        if (id !== runId) return reject('abort');
-        if (!paused && inView && !document.hidden) left -= now - last;
-        last = now;
-        if (left <= 0) resolve(); else requestAnimationFrame(tick);
-      })(last);
-    });
-  }
-  async function type(el, text, id, speed) {
-    el.classList.add('is-focus');
-    if (reduce) { el.textContent = text; await sleep(200, id); el.classList.remove('is-focus'); return; }
-    el.textContent = '';
-    for (const ch of text) { el.textContent += ch; await sleep(ch === '\n' ? 160 : (speed || 32), id); }
-    await sleep(250, id);
-    el.classList.remove('is-focus');
-  }
-  function caption(t, n) {
-    capEl.classList.add('fade');
-    setTimeout(() => { capEl.textContent = t[L()]; capEl.classList.remove('fade'); }, reduce ? 0 : 200);
-    stepNow = n; progEl.textContent = String(n).padStart(2, '0') + ' / ' + String(stepTotal).padStart(2, '0');
-  }
-  async function publish(id) {
-    pubBtn.classList.add('is-press');
-    await sleep(220, id);
-    pubBtn.classList.remove('is-press');
-    savedEl.textContent = L() === 'sv' ? '✓ Publicerad' : '✓ Published';
-    savedEl.classList.add('on');
-    arrow.classList.remove('is-pulse'); void arrow.offsetWidth; arrow.classList.add('is-pulse');
-    await sleep(600, id);
-  }
-  async function tap(sel, id) {
-    const target = screen.querySelector(sel); if (!target) return;
-    const s = screen.getBoundingClientRect(), r = target.getBoundingClientRect();
-    const dot = screen.querySelector('.mg-tap');
-    dot.style.left = (r.left - s.left + r.width / 2) + 'px'; dot.style.top = (r.top - s.top + r.height / 2) + 'px';
-    dot.classList.remove('go'); void dot.offsetWidth; dot.classList.add('go');
-    await sleep(380, id);
-  }
-
-  function field(label, opts) {
-    opts = opts || {};
-    const f = document.createElement('div'); f.className = 'cms-field';
-    f.innerHTML = '<label>' + label + (opts.hint ? ' <em>' + opts.hint + '</em>' : '') + '</label><div class="cms-input' + (opts.area ? ' is-area' : '') + (opts.image ? ' is-image' : '') + '"></div>';
-    fieldsEl.appendChild(f);
-    const inp = f.querySelector('.cms-input');
-    if (opts.value) inp.textContent = opts.value;
-    return inp;
-  }
-  function setDoc(type, title) { docEl.innerHTML = '<span>' + type + ' /</span><b>' + esc(title) + '</b>'; }
-  function phoneSite() {
-    screen.innerHTML =
-      '<div class="mg">' +
-        '<div class="mg-banner" id="mgBanner"><span class="mg-banner-text" id="mgBannerText"></span><span class="mg-banner-more" id="mgMore"></span><span class="mg-dots" id="mgDots"></span></div>' +
-        '<div class="mg-nav"><span class="mg-logo">MASTERS <b>GYM</b></span><span style="display:flex;align-items:center"><span class="mg-lang" id="mgLang">SV</span><span class="mg-burger"></span></span></div>' +
-        '<div class="mg-hero"><h4>Where<br><span>everyone</span><br>is equal</h4><p id="mgHeroP">Kick- och thaiboxning för alla nivåer. Från nybörjare till världsmästare.</p><span class="mg-cta" id="mgHeroCta">BOKA PROVPASS</span></div>' +
-      '</div>' +
-      '<div class="mg-modal" id="mgModal"><div class="mg-modal-box"><div class="mg-modal-img" id="mgModalImg"></div><div class="mg-modal-body"><h5 id="mgModalTitle"></h5><p id="mgModalText"></p><span class="mg-sms-btn" id="mgSmsBtn"></span></div></div></div>' +
-      '<div class="mg-sms" id="mgSms"><div class="mg-sms-head">Masters Gym<b>070 942 72 80</b></div><div class="mg-sms-body"></div><div class="mg-sms-compose"><span id="mgSmsText"></span><i></i></div></div>' +
-      '<span class="mg-tap"></span>';
-  }
-  const q = id => screen.querySelector('#' + id);
-  function banner(text, more, dots, on) {
-    q('mgBannerText').textContent = text; q('mgMore').textContent = more;
-    q('mgDots').innerHTML = dots ? dots.map(d => '<i' + (d ? ' class="on"' : '') + '></i>').join('') : '';
-    q('mgBanner').classList.toggle('on', on !== false);
-  }
-  function modal(o) {
-    q('mgModalImg').innerHTML = o.img;
-    q('mgModalTitle').textContent = o.title; q('mgModalText').textContent = o.text; q('mgSmsBtn').textContent = o.btn;
-    q('mgModal').classList.add('on');
-  }
-  function reset() { fieldsEl.innerHTML = ''; savedEl.classList.remove('on'); savedEl.textContent = ''; }
-
-  const OFFER1 = { banner: 'Morgon & lunch: 350 kr/mån', details: 'Tis & tor kl. 07.00\nMån, ons & fre kl. 12.00\n6 mån avtal för nya medlemmar.' };
-  const OFFER2 = { banner: 'Prova gratis v.3–4 + upp till 2 mån gratis', details: 'Barn, ungdom och vuxna.\nSms:a ditt namn och din ålder.' };
-  const IMG1 = '<b>Träna före jobbet <span>350 KR</span></b>', IMG2 = '<b>Prova gratis <span>+2 MÅN</span></b>';
-
-  const SCENARIOS = [
-    { tab: { en: 'Launch a campaign', sv: 'Starta en kampanj' }, steps: 8, run: async id => {
-      reset(); setDoc('Offer / Kampanj', 'Morgon & lunch HT26'); phoneSite();
-      const b = field('Banner text'), d = field('Details', { area: true }), img = field('Image', { image: true }), end = field('End date');
-      caption({ en: 'Type a short headline for the banner.', sv: 'Skriv en kort rubrik till bannern.' }, 1); await sleep(500, id);
-      await type(b, OFFER1.banner, id);
-      caption({ en: 'Add the details. Line breaks are kept exactly as written.', sv: 'Lägg till detaljerna. Radbrytningar behålls som de skrivs.' }, 2);
-      await type(d, OFFER1.details, id, 24);
-      caption({ en: 'Drop in an image and pick an end date.', sv: 'Lägg in en bild och välj ett slutdatum.' }, 3);
-      img.innerHTML = '<i></i>Erbjudande-morgon-lunch.jpg'; await sleep(500, id);
-      await type(end, '31 jan 2027', id, 60);
-      caption({ en: 'Hit Publish.', sv: 'Tryck på Publicera.' }, 4); await sleep(500, id);
-      await publish(id); banner(OFFER1.banner, 'LÄS MER →');
-      caption({ en: 'It is live: a banner across every page of the site.', sv: 'Den är live: en banner överst på varje sida.' }, 5); await sleep(2200, id);
-      caption({ en: 'Tap it and the campaign opens with its own image and text.', sv: 'Ett tryck öppnar kampanjen med egen bild och text.' }, 6);
-      await tap('#mgBanner', id);
-      modal({ img: IMG1, title: OFFER1.banner, text: OFFER1.details, btn: 'SMS:A OSS, TEXTEN ÄR KLAR' }); await sleep(2400, id);
-      caption({ en: 'On a phone, the button opens a text message that is already written.', sv: 'På mobilen öppnar knappen ett sms som redan är skrivet.' }, 7);
-      await tap('#mgSmsBtn', id);
-      q('mgSmsText').textContent = 'Hej! Jag vill boka en gratis provträning. Jag såg erbjudandet på hemsidan: ' + OFFER1.banner + '\nMitt namn är: ';
-      q('mgSms').classList.add('on'); await sleep(3200, id);
-      caption({ en: 'When the end date passes, the campaign takes itself down.', sv: 'När slutdatumet passerat plockar kampanjen ner sig själv.' }, 8);
-      q('mgSms').classList.remove('on'); q('mgModal').classList.remove('on'); await sleep(700, id);
-      q('mgBanner').classList.remove('on'); await sleep(2400, id);
-    } },
-    { tab: { en: 'Two at once', sv: 'Två samtidigt' }, steps: 5, run: async id => {
-      reset(); setDoc('Offer / Kampanj', 'Vinter 2027'); phoneSite(); banner(OFFER1.banner, 'LÄS MER →');
-      const b = field('Banner text'), d = field('Details', { area: true }), end = field('End date');
-      caption({ en: 'A second campaign? Just create another one.', sv: 'En kampanj till? Skapa bara en till.' }, 1); await sleep(600, id);
-      await type(b, OFFER2.banner, id); await type(d, OFFER2.details, id, 24); await type(end, '31 jan 2027', id, 60);
-      caption({ en: 'Publish, and nothing on the site needs rearranging.', sv: 'Publicera, inget på sajten behöver flyttas om.' }, 2); await sleep(400, id);
-      await publish(id); banner(OFFER2.banner, 'LÄS MER →', [1, 0]);
-      caption({ en: 'Both run at once. The banner rotates between them, without the page jumping.', sv: 'Båda körs samtidigt. Bannern växlar mellan dem utan att sidan hoppar.' }, 3);
-      for (let i = 0; i < 3; i++) {
-        await sleep(1900, id);
-        q('mgBannerText').classList.add('fade'); await sleep(250, id);
-        const two = i % 2 === 0; banner(two ? OFFER1.banner : OFFER2.banner, 'LÄS MER →', two ? [0, 1] : [1, 0]);
-        q('mgBannerText').classList.remove('fade');
-      }
-      await sleep(1200, id);
-      caption({ en: 'Each opens its own offer. This one asks for age, so the message asks too.', sv: 'Var och en öppnar sitt erbjudande. Det här vill veta åldern, så sms:et frågar också.' }, 4);
-      await tap('#mgBanner', id);
-      modal({ img: IMG2, title: OFFER2.banner, text: OFFER2.details, btn: 'SMS:A OSS, TEXTEN ÄR KLAR' }); await sleep(1800, id);
-      await tap('#mgSmsBtn', id);
-      q('mgSmsText').textContent = 'Hej! Jag vill boka en gratis provträning. Jag såg erbjudandet på hemsidan: ' + OFFER2.banner + '\nMitt namn är: \nMin ålder: ';
-      q('mgSms').classList.add('on'); await sleep(3000, id);
-      caption({ en: 'On a computer it opens a booking form instead, tagged with the campaign name.', sv: 'På datorn öppnas ett bokningsformulär i stället, märkt med kampanjens namn.' }, 5);
-      await sleep(3000, id);
-    } },
-    { tab: { en: 'Write a coach bio', sv: 'Skriv en coachtext' }, steps: 5, run: async id => {
-      reset(); setDoc('Coach', 'Thamer');
-      field('Name', { value: 'Thamer' });
-      const bio = field('Bio (Svenska)', { area: true });
-      screen.innerHTML = '<div class="mg-coach"><div class="mg-coach-photo"></div><div class="mg-coach-info"><span class="mg-coach-pill">Head coach · Grundare</span><div class="mg-coach-name">Thamer</div><div class="mg-coach-bio" id="mgBio"></div></div></div><span class="mg-tap"></span>';
-      const raw = 'Thamer är huvudtränaren på Masters Gym, med stora internationella framgångar.\n“Jag älskar kickboxning. Det ger självförtroende och vänner för livet!”\nIRAQ CHAMPION\n1985-1994\nWORLD CUP CHAMPION\n2003\nMaster of Muay Thai\n2009(Ajarn)';
-      caption({ en: 'Coaches paste their bio exactly as they would write it. No formatting, no rules.', sv: 'Coacherna klistrar in sin text precis som de skriver den. Ingen formatering, inga regler.' }, 1);
-      await sleep(400, id); await type(bio, raw, id, 14);
-      caption({ en: 'Publish.', sv: 'Publicera.' }, 2); await sleep(400, id); await publish(id);
-      const out = q('mgBio');
-      out.innerHTML = '<p class="lead">Thamer är huvudtränaren på Masters Gym, med stora internationella framgångar.</p>' +
-        '<blockquote>“Jag älskar kickboxning. Det ger självförtroende och vänner för livet!”</blockquote>' +
-        '<ul><li><b>IRAQ CHAMPION</b><span>1985-1994</span></li><li><b>WORLD CUP CHAMPION</b><span>2003</span></li><li><b>MASTER OF MUAY THAI</b><span>2009 (Ajarn)</span></li></ul>';
-      const parts = out.children;
-      caption({ en: 'The site reads it. The first line becomes the intro…', sv: 'Sajten läser texten. Första raden blir ingress…' }, 3);
-      parts[0].classList.add('in'); await sleep(1700, id);
-      caption({ en: '…anything in quotation marks is styled as a quote…', sv: '…allt inom citattecken blir ett citat…' }, 4);
-      parts[1].classList.add('in'); await sleep(1700, id);
-      caption({ en: '…and titles followed by a year turn into a merit list.', sv: '…och titlar följda av ett årtal blir en meritlista.' }, 5);
-      parts[2].classList.add('in'); await sleep(3600, id);
-    } },
-    { tab: { en: 'Add English', sv: 'Lägg till engelska' }, steps: 4, run: async id => {
-      reset(); setDoc('Offer / Kampanj', 'Morgon & lunch HT26'); phoneSite(); banner(OFFER1.banner, 'LÄS MER →');
-      field('Banner text', { value: OFFER1.banner });
-      const en = field('Banner text', { hint: '(English, optional)' });
-      caption({ en: 'Every field has an optional English twin.', sv: 'Varje fält har en valfri engelsk tvilling.' }, 1); await sleep(600, id);
-      await type(en, 'Morning & lunch: 350 SEK/month', id);
-      await publish(id);
-      caption({ en: 'Visitors who switch to English get the English version.', sv: 'Besökare som byter till engelska får den engelska versionen.' }, 2);
-      await tap('#mgLang', id);
-      q('mgLang').textContent = 'EN'; q('mgLang').classList.add('on');
-      q('mgBannerText').classList.add('fade'); await sleep(250, id);
-      banner('Morning & lunch: 350 SEK/month', 'READ MORE →'); q('mgBannerText').classList.remove('fade');
-      q('mgHeroP').textContent = 'Kickboxing and Muay Thai for all levels. From beginners to world champions.'; q('mgHeroCta').textContent = 'BOOK A TRIAL';
-      await sleep(2000, id);
-      caption({ en: 'Buttons and the prefilled text message switch language too.', sv: 'Knappar och det förskrivna sms:et byter också språk.' }, 3);
-      await tap('#mgBanner', id);
-      modal({ img: IMG1, title: 'Morning & lunch: 350 SEK/month', text: 'Tue & Thu at 07.00\nMon, Wed & Fri at 12.00\n6-month agreement for new members.', btn: 'TEXT US, MESSAGE IS READY' });
-      await sleep(1800, id); await tap('#mgSmsBtn', id);
-      q('mgSmsText').textContent = 'Hi! I would like to book a free trial class. I saw this offer on your website: Morning & lunch: 350 SEK/month\nMy name is: ';
-      q('mgSms').classList.add('on'); await sleep(2800, id);
-      caption({ en: 'Leave the English field empty and the Swedish text is shown instead. Nothing breaks.', sv: 'Lämnas det engelska fältet tomt visas den svenska texten. Inget går sönder.' }, 4);
-      await sleep(3200, id);
-    } }
-  ];
-
-  function renderTabs() {
-    tabsEl.innerHTML = SCENARIOS.map((s, i) => '<button type="button" role="tab" class="cms-tab' + (i === current ? ' active' : '') + '" aria-selected="' + (i === current) + '" data-i="' + i + '">' + s.tab[L()] + '</button>').join('');
-    tabsEl.querySelectorAll('.cms-tab').forEach(b => b.addEventListener('click', () => { paused = false; syncPlay(); start(Number(b.dataset.i)); }));
-  }
-  function syncPlay() {
-    playBtn.classList.toggle('is-paused', paused);
-    playBtn.setAttribute('aria-label', paused ? (L() === 'sv' ? 'Spela' : 'Play') : (L() === 'sv' ? 'Pausa' : 'Pause'));
-  }
-  async function start(i) {
-    const id = ++runId; current = i; stepTotal = SCENARIOS[i].steps; renderTabs();
-    try {
-      await SCENARIOS[i].run(id);
-      await sleep(800, id);
-      if (id === runId) start((i + 1) % SCENARIOS.length);
-    } catch (e) { /* switched scenario */ }
-  }
-  playBtn.addEventListener('click', () => { paused = !paused; syncPlay(); });
-  new MutationObserver(() => { renderTabs(); syncPlay(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; }), { threshold: 0.25 }).observe(root);
-  } else inView = true;
-  syncPlay();
-  start(0);
-}
-
-initCmsTour();
+window.onLangChange = window.pagesLang;
 </script>
 <script src="nav.js?v=20261229c"></script>
 </body>
