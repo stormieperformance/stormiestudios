@@ -86,307 +86,158 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=20261229">
 <style>
-  .hero { position: relative; text-align: center; padding: 140px 24px 60px; }
-  .hero-content { position: relative; z-index: 2; }
-  .hero-grid { display: flex; flex-direction: column; gap: 0; text-align: center; align-items: center; }
-  .hero-grid .btn { margin-top: 28px; }
+  /* ============ HERO: the old site and the new one, split by the logo's bolt ============ */
+  .hero { padding: clamp(36px, 4vw, 60px) 48px 0; border: 0; }
+  .hero-copy { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); gap: 32px 64px; align-items: end; max-width: 1344px; margin: 0 auto clamp(32px, 3.2vw, 48px); }
+  .hero h1 { font-size: clamp(38px, 5.5vw, 88px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 750; margin: 0; text-wrap: balance; }
+  .hero-side p { font-size: 18px; line-height: 1.5; color: var(--muted); max-width: 30em; margin-bottom: 24px; }
+  .hero-side strong { color: var(--text); font-weight: 650; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+  .link { color: inherit; font-size: 16px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+  .link:hover { text-decoration-color: currentColor; }
 
-  /* ============ HERO 2: diagonal split, new brand system ============ */
-  .hero2 { position: relative; background: var(--bg); padding: 130px 48px 160px; overflow: hidden; border-bottom: none; }
-  .hero2-shape {
-    position: absolute; inset: 0; z-index: 0;
-    background: #0b0b0b;
-    clip-path: polygon(50% 0%, 100% 0%, 100% 100%, 33% 100%);
-  }
-  .hero2-inner { position: relative; z-index: 1; max-width: 500px; }
-  .eyebrow2 { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
-  .eyebrow2.on-dark { color: rgba(255,255,255,0.55); }
-  .eyebrow2-slash { color: var(--accent); }
-  .hero2-title { font-size: clamp(36px, 5vw, 58px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.06; color: var(--text); margin-bottom: 14px; }
-  .hero2-tag { font-size: clamp(15px, 1.8vw, 19px); font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
-  .hero2-sub { font-size: 16px; color: var(--muted); line-height: 1.6; max-width: 420px; margin-bottom: 32px; }
-  .sweep-in-left { display: inline-block; opacity: 0; transform: translateX(-40px); animation: sweepInLeft 0.7s cubic-bezier(0.16, 0.8, 0.24, 1) forwards; }
-  @keyframes sweepInLeft {
-    0% { opacity: 0; transform: translateX(-40px); }
-    100% { opacity: 1; transform: translateX(0); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .sweep-in-left { opacity: 1 !important; transform: none !important; animation: none !important; }
-  }
-  .hero2-btn { padding: 15px 26px; font-size: 13px; }
-  .hero2-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .hero2-secondary { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 980px; border: 1px solid var(--line); color: var(--text); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; transition: border-color .2s ease, background .2s ease; }
-  .hero2-secondary:hover { border-color: var(--text); background: var(--bg2); }
+  @property --x { syntax: '<number>'; inherits: true; initial-value: 56; }
+  .stage { --x: 56; --bw: 43.4cqh; --l: calc(var(--x) * 1cqw - var(--bw) / 2); position: relative; container-type: size; height: clamp(420px, min(58vw, 76vh), 860px); margin: 0 -48px; overflow: hidden; background: #0b0b0b; }
+  .stage.strike { animation: strike 1.15s cubic-bezier(0.75, 0, 0.12, 1) 0.45s backwards; }
+  @keyframes strike { from { --x: -22; } }
+  .stage-in { position: absolute; inset: 0; --l: calc(var(--x) * 1cqw - var(--bw) / 2); }
+  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .stage .stage-new { clip-path: polygon(0 0, calc(var(--l) + var(--bw)) 0, calc(var(--l) + var(--bw) * 0.36) 52.8%, calc(var(--l) + var(--bw) * 0.5) 53.5%, var(--l) 100%, 0 100%); }
+  .stage-bolt { position: absolute; top: 0; left: var(--l); height: 100%; width: var(--bw); fill: var(--accent); pointer-events: none; }
+  .stage-tag { position: absolute; bottom: 24px; padding: 9px 14px; background: #0b0b0b; color: #fff; font-size: 14px; font-weight: 600; border-radius: 4px; pointer-events: none; }
+  .stage-tag-new { left: 48px; }
+  .stage-tag-old { right: 48px; background: #fff; color: #111; }
+  .stage-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .stage-grip { position: absolute; top: 50%; left: calc(var(--x) * 1cqw); width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: #fff; color: #111; display: grid; place-items: center; pointer-events: none; }
+  .stage:has(.stage-range:focus-visible) .stage-grip { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-  /* ---- Hero CTA: circle-arrow "rolls out" into full pill + label on load ---- */
-  .cta-knob {
-    padding: 6px 22px 6px 6px; gap: 0;
-    animation: ctaPulse 2.8s ease-in-out infinite, ctaRollOut 0.85s cubic-bezier(0.65, 0, 0.35, 1) 0.4s both;
-  }
-  .cta-knob-circle {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%;
-    background: var(--accent-text); color: var(--accent);
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, color 0.25s ease;
-  }
-  .cta-knob-circle svg { transition: transform 0.3s ease; }
-  .cta-knob-label {
-    padding-left: 14px;
-    display: inline-block;
-    animation: ctaLabelReveal 0.5s ease 1.05s both;
-  }
-  .cta-knob:hover .cta-knob-circle { transform: translateX(3px) scale(1.08); }
-  .cta-knob:hover .cta-knob-circle svg { transform: translateX(1px); }
-  .cta-knob:active .cta-knob-circle { transform: scale(0.94); }
-  @keyframes ctaRollOut {
-    0% { clip-path: circle(17px at 23px 50%); }
-    100% { clip-path: circle(150% at 23px 50%); }
-  }
-  @keyframes ctaLabelReveal {
-    from { opacity: 0; transform: translateX(-6px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-  @media (max-width: 900px) {
-    .hero2-btn.cta-knob { padding: 4px 16px 4px 4px; gap: 0; }
-    .cta-knob-circle { width: 28px; height: 28px; }
-    .cta-knob-label { padding-left: 10px; }
-    @keyframes ctaRollOut {
-      0% { clip-path: circle(14px at 18px 50%); }
-      100% { clip-path: circle(150% at 18px 50%); }
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cta-knob-circle, .cta-knob-circle svg { transition: none; }
-    .cta-knob { animation: ctaPulse 2.8s ease-in-out infinite; clip-path: none; }
-    .cta-knob-label { animation: none; opacity: 1; transform: none; }
-  }
+  /* ============ WORK ============ */
+  .wrap { max-width: 1344px; margin: 0 auto; }
+  .home h2 { font-size: clamp(30px, 4.4vw, 64px); line-height: 1.03; letter-spacing: -0.03em; font-weight: 720; text-wrap: balance; margin: 0; }
+  .home section { border: 0; }
+  .work { padding-top: clamp(80px, 10vw, 150px); padding-bottom: clamp(72px, 9vw, 130px); }
+  .work-head { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); gap: 28px 64px; align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+  .work-head p { font-size: 17px; line-height: 1.6; color: var(--muted); margin-bottom: 18px; }
+  .cmp { width: 100%; border-collapse: collapse; text-align: left; }
+  .cmp th, .cmp td { padding: 24px 32px 24px 0; vertical-align: baseline; border-top: 1px solid var(--line); }
+  .cmp thead td { border: 0; }
+  .cmp thead th { border: 0; padding-bottom: 14px; font-size: 15px; font-weight: 600; color: var(--muted); }
+  .cmp tbody th { width: 17%; font-size: 17px; font-weight: 600; }
+  .cmp .was { width: 30%; font-size: 17px; line-height: 1.45; color: var(--muted); }
+  .cmp .now { font-size: clamp(20px, 2vw, 28px); line-height: 1.25; letter-spacing: -0.015em; font-weight: 620; padding-right: 0; }
+  .yours { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 40px; margin-top: clamp(56px, 7vw, 100px); padding-top: 28px; border-top: 3px solid var(--text); color: var(--text); text-decoration: none; }
+  .yours-t { font-size: clamp(38px, 7.4vw, 112px); line-height: 1; letter-spacing: -0.04em; font-weight: 750; font-stretch: 118%; transition: color 0.2s; }
+  .yours:hover .yours-t { color: var(--accent); }
 
-  /* ============ FEATURED WORK ============ */
-  .featured-work { position: relative; background: #0b0b0b; color: #fff; padding: 90px 48px 220px; margin-top: -1px; border-bottom: none; overflow: hidden; }
-  .featured-work-shape {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 220px; z-index: 0;
-    background: var(--bg);
-    clip-path: polygon(0% 100%, 100% 30%, 100% 100%);
-  }
-  .fw-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; max-width: 1180px; margin: 0 auto 40px; flex-wrap: wrap; }
-  .fw-head h2 { color: #fff; font-size: clamp(24px, 3vw, 34px); margin-bottom: 0; }
-  .fw-arrows { display: none; gap: 12px; } /* only needed when the cards become a swipe carousel */
-  .fw-arrows button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; font-size: 18px; }
-  .fw-arrows button:hover { background: var(--accent); color: #0b0b0b; }
+  /* ============ CMS TOUR ============ */
+  .tour { background: #0b0b0b; color: #fff; padding-top: clamp(72px, 9vw, 130px); padding-bottom: clamp(72px, 9vw, 130px); }
+  .tour h2 { color: #fff; }
+  .tour-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 390px); gap: 56px 96px; align-items: center; }
+  .tour-lead { font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.72); max-width: 34em; margin: 28px 0 36px; }
+  .tour ul { list-style: none; max-width: 640px; margin-bottom: 38px; }
+  .tour li { padding: 17px 0; border-top: 1px solid rgba(255,255,255,0.2); font-size: 18px; line-height: 1.45; }
+  .tour-video { aspect-ratio: 9 / 16; overflow: hidden; border-radius: 10px; background: #15110d; }
+  .tour-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-  .fw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; max-width: 860px; margin: 0 auto; }
-  .fw-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; cursor: pointer; }
-  .fw-grid { perspective: 1400px; }
-  .fw-float {
-    animation: fwDrift3d 15s ease-in-out infinite;
-    transform-style: preserve-3d;
-  }
-  .fw-float:nth-child(1) { --drift-x: -10px; --drift-rot: -4deg; animation-duration: 14s; }
-  .fw-float:nth-child(2) { --drift-x: 10px; --drift-rot: 4deg; animation-duration: 15.5s; animation-delay: -6s; }
-  .fw-float:nth-child(3) { --drift-x: 10px; --drift-rot: 4deg; animation-duration: 15.5s; animation-delay: -8s; }
-  @keyframes fwDrift3d {
-    0%, 100% { transform: translateX(0) translateZ(0) rotateY(0deg); }
-    50% { transform: translateX(var(--drift-x, 8px)) translateZ(14px) rotateY(var(--drift-rot, 3deg)); }
-  }
-  @media (hover: none), (pointer: coarse) {
-    .fw-float { animation: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .fw-float { animation: none; }
-  }
-  .fw-shot-link { display: block; text-decoration: none; color: inherit; }
-  .fw-shot img { transition: transform 0.4s ease; }
-  .fw-card:hover .fw-shot img { transform: scale(1.04); }
-  .fw-card-static { cursor: default; }
-  .fw-card-static:hover .fw-shot img { transform: none; }
-  .fw-shot { aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; background: #16171a; border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; }
-  .fw-shot-1 { background: linear-gradient(155deg, #1a1a1a, #262626); }
-  .fw-shot-2 { background: linear-gradient(155deg, #1c1712, #2b2015); }
-  .fw-shot-3 { background: linear-gradient(155deg, #14181c, #1e2429); }
-  .fw-shot-placeholder { font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 0.05em; text-transform: uppercase; }
-  .fw-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .fw-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
-  .fw-name { font-size: 16px; font-weight: 700; color: #fff; }
-  .fw-cat { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px; }
-  .fw-arrow-link { color: var(--accent); flex-shrink: 0; display: flex; }
+  /* ============ WHO DOES WHAT ============ */
+  .split { padding-top: clamp(80px, 10vw, 150px); padding-bottom: clamp(80px, 10vw, 150px); }
+  .split-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 64px; margin-top: clamp(40px, 5vw, 72px); }
+  .split h3 { font-size: 17px; font-weight: 600; color: var(--muted); margin-bottom: 14px; }
+  .split ul { list-style: none; }
+  .split li { padding: 13px 0; border-top: 1px solid var(--line); font-size: clamp(20px, 2vw, 28px); line-height: 1.25; letter-spacing: -0.015em; font-weight: 620; }
 
-  .fw-status-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 11px; }
-  .fw-badge { display: inline-flex; align-items: center; gap: 6px; height: 27px; padding: 0 10px; border-radius: 980px; border: 1px solid rgba(255,255,255,0.18); background: #0b0b0b; font-size: 12px; color: rgba(255,255,255,0.65); white-space: nowrap; }
-  .fw-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-  .fw-preview-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: none; padding: 4px 2px; border-radius: 6px; }
-  .fw-preview-link svg { width: 13px; height: 13px; flex-shrink: 0; }
-  .fw-preview-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  /* ============ FREE FIRST DRAFT ============ */
+  .draft { background: #ff4d1c; color: #0b0b0b; padding-top: clamp(72px, 9vw, 130px); padding-bottom: clamp(72px, 9vw, 130px); }
+  .draft h2 { color: #0b0b0b; font-size: clamp(34px, 5.2vw, 78px); }
+  .draft-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px 80px; align-items: start; }
+  .draft-lead { font-size: 18px; line-height: 1.55; max-width: 32em; margin: 28px 0 32px; }
+  .draft ol { list-style: none; counter-reset: s; max-width: 32em; }
+  .draft ol li { counter-increment: s; display: flex; gap: 20px; padding: 15px 0; border-top: 1px solid rgba(0,0,0,0.35); font-size: 18px; font-weight: 600; }
+  .draft ol li::before { content: counter(s); min-width: 1ch; }
+  .draft-box { background: #fff; color: #111; padding: 32px; border-radius: 6px; --muted: #57575c; --line: #b9b9bd; --card: #fff; --text: #111; }
+  .btn-dark { background: #0b0b0b; color: #fff; }
+  .btn-dark:hover { background: #2b2b2b; }
 
-  .fw-grid.fw-grid-single { grid-template-columns: minmax(0, 400px); justify-content: center; }
-  @media (max-width: 900px) { .fw-grid.fw-grid-single { grid-auto-flow: row; grid-template-columns: minmax(0, 340px); overflow: visible; } }
-  /* Work section: featured project with a typographic index; unnamed upcoming projects fade into the dark (li.fw-next) */
-  .fw-feature { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 80px; align-items: center; max-width: 1180px; margin: 0 auto; perspective: 1400px; }
-  .fw-feature .fw-shot-link:hover .fw-shot img { transform: scale(1.04); }
-  .fw-shot-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
-  .fw-index { list-style: none; margin: 0; padding: 0; }
-  .fw-index li { padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.14); }
-  .fw-index li:first-child { border-top: 0; padding-top: 0; }
-  .fw-index .fw-name { font-size: clamp(38px, 5.4vw, 72px); font-weight: 600; line-height: 1.02; letter-spacing: -0.035em; }
-  .fw-index .fw-cat { font-size: 16px; color: rgba(255,255,255,0.62); margin-top: 14px; }
-  .fw-index .fw-status-row { margin-top: 20px; }
-  .fw-index .fw-next { border-top-color: rgba(255,255,255,0.1); }
-  .fw-index .fw-next .fw-name { color: rgba(255,255,255,0.36); }
-  .fw-index .fw-next + .fw-next { border-top-color: rgba(255,255,255,0.06); padding-bottom: 0; }
-  .fw-index .fw-next + .fw-next .fw-name { color: rgba(255,255,255,0.15); }
-  .fw-next .fw-name { white-space: nowrap; overflow: hidden; transition: color 0.5s ease; }
-  .fw-index .fw-next.is-teasing .fw-name { color: var(--accent); transition-duration: 0.1s; }
-  .fw-feature .fw-shot img { transition: transform 0.4s ease, filter 0.7s ease; }
-  .fw-yours a { display: block; text-decoration: none; color: inherit; }
-  .fw-index .fw-yours .fw-name { color: rgba(255,255,255,0.4); }
-  .fw-yours a:hover .fw-name, .fw-yours a:focus-visible .fw-name { color: #fff; }
-  .fw-yours a:hover .fw-cat { color: var(--accent); }
-  .fw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  @media (hover: hover) { .fw-feature:has(.fw-next:hover) .fw-shot img { filter: brightness(0.14) grayscale(1); } }
-  @media (max-width: 900px) {
-    .fw-feature { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 440px; }
-    .fw-index li { padding: 22px 0; }
-  }
-  .fw-tour { display: grid; grid-template-columns: 1fr 340px; gap: 72px; align-items: center; max-width: 980px; margin: 110px auto 0; }
-  .fw-tour h3 { color: #fff; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; margin: 14px 0 18px; }
-  .fw-tour-text > p { color: rgba(255,255,255,0.62); font-size: 16px; line-height: 1.7; margin: 0; }
-  .fw-tour-list { list-style: none; padding: 0; margin: 26px 0 30px; display: flex; flex-direction: column; gap: 12px; }
-  .fw-tour-list li { position: relative; padding-left: 26px; color: rgba(255,255,255,0.82); font-size: 15px; line-height: 1.55; }
-  .fw-tour-list li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-  .fw-tour-phone { position: relative; aspect-ratio: 9 / 16; border-radius: 34px; overflow: hidden; background: #111214; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 40px 80px -30px rgba(0,0,0,0.8), 0 0 0 6px #0b0b0b, 0 0 0 7px rgba(255,255,255,0.08); }
-  .fw-tour-phone video { display: block; width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 900px) {
-    .fw-tour { grid-template-columns: 1fr; gap: 40px; margin-top: 80px; }
-    .fw-tour-phone { width: min(320px, 82vw); margin: 0 auto; }
-  }
-  .fw-notice { max-width: 640px; margin: 56px auto 0; text-align: center; padding: 56px 32px; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; background: #111214; }
-  .fw-notice-title { color: #fff; font-size: clamp(20px, 2.4vw, 26px); margin: 20px 0 10px; }
-  .fw-notice-text { color: rgba(255,255,255,0.55); font-size: 15px; line-height: 1.6; margin: 0; }
-  .fw-dots { display: none; gap: 6px; justify-content: center; margin-top: 24px; }
-  .fw-dots button { width: 6px; height: 6px; border-radius: 50%; border: none; background: rgba(255,255,255,0.25); padding: 0; cursor: pointer; }
-  .fw-dots button.active { background: var(--accent); width: 18px; border-radius: 3px; }
-
-  .feature-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1180px; margin: 64px auto 0; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); }
-  .feature-item { display: flex; align-items: flex-start; gap: 12px; }
-  .feature-item svg { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
-  .feature-title { font-size: 14px; font-weight: 700; color: #fff; }
-  .feature-desc { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; line-height: 1.4; }
-
-  @media (max-width: 900px) {
-    .hero2 { padding: 60px 20px 110px; }
-    .hero2-btn { display: flex; width: fit-content; padding: 12px 18px; font-size: 11px; gap: 6px; }
-    .hero2-shape { clip-path: polygon(0% 96%, 100% 80%, 100% 100%, 0% 100%); }
-    .featured-work { padding: 60px 20px 130px; }
-    .featured-work-shape { height: 130px; clip-path: polygon(0% 100%, 100% 45%, 100% 100%); }
-    #care, .contact, #faq { padding-bottom: 130px; }
-    .care-shape, .contact-shape, .faq-shape { height: 130px; clip-path: polygon(0% 100%, 100% 45%, 100% 100%); }
-    #care { padding-bottom: 90px; }
-    .care-shape { height: 90px; }
-    .fw-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; scrollbar-width: none; }
-    .fw-grid::-webkit-scrollbar { display: none; }
-    .fw-card { scroll-snap-align: center; }
-    .fw-dots { display: flex; }
-    .fw-arrows { display: flex; }
-    .feature-strip { grid-template-columns: 1fr 1fr; }
-  }
-
-  .faq-item { border-bottom: 1px solid var(--line); padding: 22px 0; cursor: pointer; }
-  .faq-q { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 500; }
-  .faq-toggle { font-size: 20px; color: var(--muted); transition: transform 0.25s; }
-  .faq-item.open .faq-toggle { transform: rotate(45deg); }
-  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; font-size: 14px; color: var(--muted); line-height: 1.7; }
-  .faq-item.open .faq-a { max-height: 240px; padding-top: 12px; }
-
-  .bullets { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; text-align: center; }
-  .bullet { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-  .bullet::before { content: '\2713'; color: var(--accent); font-weight: 700; }
-
-  .care-title { font-size: clamp(30px, 4vw, 46px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
-  .care-sub { font-size: 16px; color: var(--muted); line-height: 1.65; max-width: 560px; margin-bottom: 0; }
-
-  .care-columns { margin-top: 56px; }
-  .care-group-title { font-size: clamp(21px, 2.4vw, 26px); font-weight: 800; letter-spacing: -0.01em; margin-bottom: 12px; }
-  .care-group-body { font-size: 15px; color: var(--muted); line-height: 1.65; max-width: 460px; }
-  .care-divider { height: 1px; background: var(--line); margin: 36px 0; }
-
-  @media (min-width: 900px) {
-    .care-columns { display: grid; grid-template-columns: 1fr 1fr; }
-    .care-columns .care-group:first-child { padding-right: 50px; }
-    .care-columns .care-group:last-child { padding-left: 50px; border-left: 1px solid var(--line); }
-    .care-columns .care-divider { display: none; }
-  }
-
-  .contact { position: relative; text-align: center; background: #0b0b0b; color: #fff; padding-bottom: 220px; border-bottom: none; overflow: hidden; }
-  .contact .eyebrow { color: rgba(255,255,255,0.55); }
-  .contact h2 { color: #fff; }
-  .contact-shape { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; z-index: 0; background: var(--bg); clip-path: polygon(0% 100%, 100% 30%, 100% 100%); }
-  #care { position: relative; overflow: hidden; padding-bottom: 220px; border-bottom: none; }
-  .care-shape { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; z-index: 0; background: #0b0b0b; clip-path: polygon(0% 100%, 100% 30%, 100% 100%); }
-  #faq { position: relative; overflow: hidden; padding-bottom: 220px; border-bottom: none; }
-  .faq-shape { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; z-index: 0; background: #0b0b0b; clip-path: polygon(0% 100%, 100% 30%, 100% 100%); }
-  .contact-box { max-width: 640px; margin: 0 auto; }
-  .need-subtext { font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.6; margin: 12px auto 0; max-width: 440px; }
-  .need-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 36px; text-align: left; }
-  .need-btn { display: flex; align-items: center; gap: 14px; padding: 22px 20px; border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; background: rgba(255,255,255,0.02); color: #fff; font-size: 15px; font-weight: 500; font-family: inherit; cursor: pointer; text-align: left; transition: var(--transition); }
-  .need-btn svg { flex-shrink: 0; color: rgba(255,255,255,0.7); transition: color 0.2s ease; }
-  .need-btn:hover, .need-btn.is-selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 24px rgba(255,77,28,0.25); }
-  .need-btn:hover svg, .need-btn.is-selected svg { color: var(--accent); }
-  .need-response { max-width: 620px; margin: 0 auto; text-align: left; }
-  .need-back { border: none; background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; font-family: inherit; margin-bottom: 24px; padding: 0; }
-  .need-answer h3 { font-size: 22px; font-weight: 600; margin-bottom: 10px; }
-  .need-answer p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 28px; }
-  .contact form { display: flex; flex-direction: column; gap: 20px; }
-  .field label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
-  .field input, .field select, .field textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-family: inherit; font-size: 14px; }
-  .field textarea { min-height: 80px; resize: vertical; }
+  /* ============ FORMS ============ */
+  .home form { display: flex; flex-direction: column; gap: 20px; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .no-website-toggle { display: flex !important; align-items: center; gap: 8px; font-size: 12px !important; font-weight: 400 !important; color: var(--muted) !important; margin-top: 8px; }
-  .no-website-toggle input { width: auto !important; }
-  .field-label-text { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 10px; }
+  .field label, .field-label-text { display: block; font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .field input, .field select, .field textarea { width: 100%; padding: 13px 14px; border-radius: 4px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 16px; }
+  .field textarea { min-height: 96px; resize: vertical; }
+  .field :is(input, select, textarea):focus-visible { outline: 2px solid var(--text); outline-offset: 0; border-color: var(--text); }
+  .field label.no-website-toggle { display: flex; align-items: center; gap: 8px; font-weight: 400; margin-top: 10px; }
+  .no-website-toggle input { width: auto; }
   .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { padding: 8px 14px; border-radius: 980px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 12px; font-family: inherit; cursor: pointer; transition: var(--transition); }
-  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-  .form-privacy-note { font-size: 12px; color: var(--muted2); margin-top: 4px; }
+  .chip { padding: 10px 14px; border-radius: 4px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+  .chip:hover { border-color: var(--text); }
+  .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .form-privacy-note { font-size: 14px; }
   .form-privacy-note a { color: var(--muted); }
-  .form-success { display: none; text-align: center; padding: 40px 0; }
-  .form-success h3 { font-size: 22px; margin-bottom: 10px; }
-  .form-success p { font-size: 14px; color: var(--muted); max-width: 420px; margin: 0 auto; line-height: 1.6; }
-
-  /* ---- Free first draft ---- */
-  .hero2-draft { display: inline-block; margin-top: 18px; font-size: 13.5px; font-weight: 600; color: var(--muted); text-decoration: none; }
-  .hero2-draft:hover { color: var(--text); }
-  .draft { background: #0b0b0b; color: #fff; padding-top: 40px; padding-bottom: 110px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-  .draft-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-  .draft h2 { color: #fff; margin-bottom: 18px; }
-  .draft-lead { font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.68); max-width: 30em; margin-bottom: 28px; }
-  .draft-steps { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 14px; }
-  .draft-steps li { display: flex; align-items: center; gap: 14px; font-size: 15px; color: #fff; }
-  .draft-num { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
-  .draft-limit { font-size: 13px; color: rgba(255,255,255,0.45); }
-  .draft-box { background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 28px; }
-  .draft-box form { display: flex; flex-direction: column; gap: 18px; }
-  .draft .field label { color: rgba(255,255,255,0.6); }
-  .draft .field input, .draft .field textarea { background: #0b0b0b; border-color: rgba(255,255,255,0.14); color: #fff; }
-  .draft .field input:focus, .draft .field textarea:focus { outline: none; border-color: var(--accent); }
-  .draft-send { align-self: flex-start; }
-  .draft .form-success h3 { color: #fff; }
-  .draft .form-success p { color: rgba(255,255,255,0.6); }
-  .form-error { display: none; font-size: 13px; color: #ff8a70; }
+  .form-success { display: none; padding: 24px 0; }
+  .form-success h3 { font-size: 26px; margin-bottom: 10px; }
+  .form-success p { font-size: 16px; line-height: 1.6; color: var(--muted); }
+  .form-error { display: none; font-size: 15px; color: #b3260a; }
   .form-error.show { display: block; }
+  .home form .btn { align-self: flex-start; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   button[aria-busy="true"] { opacity: .6; pointer-events: none; }
-  @media (max-width: 860px) { .draft-inner { grid-template-columns: 1fr; gap: 36px; } .draft { padding-bottom: 80px; } .draft-box { padding: 20px; } }
 
-  @media (max-width: 768px) {
-    .need-grid, .row2 { grid-template-columns: 1fr; }
+  /* ============ CONTACT + FAQ ============ */
+  .contact { padding-top: clamp(80px, 10vw, 150px); padding-bottom: clamp(48px, 6vw, 80px); }
+  .contact-grid, .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 36px 80px; align-items: start; }
+  .contact-side p { font-size: 17px; line-height: 1.6; color: var(--muted); margin-top: 22px; max-width: 26em; }
+  .need-btn { display: flex; justify-content: space-between; align-items: baseline; width: 100%; padding: 18px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: clamp(20px, 2vw, 28px); font-weight: 620; letter-spacing: -0.015em; text-align: left; cursor: pointer; }
+  .need-btn:last-child { border-bottom: 1px solid var(--line); }
+  .need-btn:hover { color: var(--accent); }
+  .need-back { border: 0; background: none; color: var(--muted); font: inherit; font-size: 16px; padding: 8px 0; margin-bottom: 18px; cursor: pointer; }
+  .need-answer h3 { font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .need-answer p { font-size: 17px; line-height: 1.6; color: var(--muted); margin-bottom: 32px; }
+  .faq { padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(80px, 10vw, 150px); }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; justify-content: space-between; gap: 24px; padding: 20px 0; font-size: 19px; font-weight: 600; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; font-weight: 400; font-size: 24px; line-height: 1; }
+  .faq details[open] summary::after { content: '\2212'; }
+  .faq details p { font-size: 17px; line-height: 1.6; color: var(--muted); max-width: 38em; padding-bottom: 24px; }
+
+  .home :is(a, button, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+  .draft :is(a, button):focus-visible { outline-color: #0b0b0b; }
+  .home [id] { scroll-margin-top: 90px; }
+  .lang-th .hero h1, .lang-th.home h2, .lang-th .yours-t { line-height: 1.3; letter-spacing: 0; }
+
+  @media (min-width: 901px) { :lang(sv) .hero h1 { font-size: clamp(38px, 4.5vw, 72px); } }
+  @media (max-width: 900px) {
+    .hero { padding: 40px 20px 0; }
+    .hero-copy, .work-head, .tour-grid, .draft-grid, .contact-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero-copy { gap: 22px; }
+    .hero h1 { font-size: clamp(34px, 10.4vw, 72px); }
+    .stage { height: clamp(380px, 56svh, 560px); margin: 0 -20px; }
+    .stage .stage-new { object-position: 3% 0; }
+    .stage .stage-old { object-position: 74% 0; }
+    .stage-tag { bottom: 16px; font-size: 13px; padding: 8px 11px; }
+    .stage-tag-new { left: 20px; } .stage-tag-old { right: 20px; }
+    .tour-video { max-width: 340px; width: 100%; margin: 0 auto; }
+    .draft-box { padding: 22px; margin: 0 -4px; }
   }
-
+  @media (max-width: 700px) {
+    .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto !important; }
+    .cmp tr { border-top: 1px solid var(--line); padding: 20px 0; }
+    .cmp tbody :is(th, td) { border: 0; padding: 0; }
+    .cmp tbody th { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+    .cmp .was { font-size: 16px; margin-bottom: 8px; }
+    .cmp .was::before { content: 'Before: '; } :lang(sv) .cmp .was::before { content: 'Före: '; } :lang(th) .cmp .was::before { content: 'ก่อน: '; }
+    .cmp .now { font-size: 22px; }
+    .split-cols, .row2 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { .stage.strike { animation: none; } }
 </style>
 </head>
-<body data-theme="c">
+<body class="home" data-theme="c">
 
 <header>
   <a class="logo" href="index.html"><img src="/logo.png" alt="Stormie Studios" class="logo-img"></a>
@@ -402,6 +253,7 @@
       <button data-lang="sv">SV</button><span style="color:var(--line)">/</span>
       <button data-lang="th">TH</button>
     </div>
+    <a class="btn btn-head" href="#draft" data-i18n="nav_draft">Få ett gratis utkast</a>
     <button class="icon-toggle" data-mode-toggle aria-label="Toggle dark mode">
       <svg data-mode-icon viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
     </button>
@@ -427,76 +279,69 @@
   </div>
 </div>
 
-<section class="hero2">
-  <div class="hero2-shape" aria-hidden="true"></div>
-  <div class="hero2-inner">
-    <p class="eyebrow2" data-i18n="hero_eyebrow"><span class="eyebrow2-slash">/</span> Webbstudio för etablerade företag <span class="eyebrow2-slash">/</span></p>
-    <h1 class="hero2-title"><span class="sweep-in-left" style="animation-delay: 0.05s;" data-i18n="hero_h1_1">Skräddarsydda webbplatser.</span><br><span class="sweep-in-left" style="animation-delay: 0.18s;" data-i18n="hero_h1_2">Byggda för resultat.</span></h1>
-    <p class="hero2-tag sweep-in-left" style="animation-delay: 0.32s;" data-i18n="hero_tag">Professionellt förvaltade.</p>
-    <p class="hero2-sub" data-i18n="hero_sub">Webbdesign, utveckling och löpande support för ditt företag.</p>
-    <div class="hero2-actions">
-    <a class="hero2-secondary" href="#work" data-i18n="hero_work">Se vårt arbete</a>
-    <a class="btn-nav-cta hero2-btn cta-knob" href="#contact">
-      <span class="cta-knob-circle" aria-hidden="true">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </span>
-      <span class="cta-knob-label" data-i18n="hero_cta">Diskutera ett projekt</span>
-    </a>
+<section class="hero">
+  <div class="hero-copy">
+    <h1><span data-i18n="hero_h1_1">Skräddarsydda webbplatser.</span><br><span data-i18n="hero_h1_2">Byggda för resultat.</span></h1>
+    <div class="hero-side">
+      <p><strong data-i18n="hero_tag">Professionellt förvaltade.</strong> <span data-i18n="hero_sub">Webbdesign, utveckling och löpande support för ditt företag.</span></p>
+      <div class="actions">
+        <a class="btn" href="#draft"><span data-i18n="hero_go">Få ett gratis första utkast</span></a>
+        <a class="link" href="#contact"><span data-i18n="hero_cta">Diskutera ett projekt</span></a>
+      </div>
     </div>
-    <a class="hero2-draft" href="#draft"><span data-i18n="hero_draft">Eller få ett gratis första utkast av er nya startsida</span> &rarr;</a>
+  </div>
+  <div class="stage strike" id="stage">
+    <div class="stage-in">
+      <img class="stage-old" src="/hero-old.jpg" width="1600" height="886" alt="The old Masters Gym website: a full-screen team photo with a menu on top of it">
+      <img class="stage-new" src="/hero-new.jpg" width="2000" height="1250" fetchpriority="high" alt="The new Masters Gym website: a large headline, Where everyone is equal, with buttons to book a trial and become a member">
+      <svg class="stage-bolt" viewBox="0 0 92 212" preserveAspectRatio="none" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg>
+      <span class="stage-grip" aria-hidden="true"><svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 2 8l6 6M18 2l6 6-6 6"/></svg></span>
+      <span class="stage-tag stage-tag-new" data-i18n="st_new">Nya sajten</span>
+      <span class="stage-tag stage-tag-old" data-i18n="st_old">Gamla sajten</span>
+      <input class="stage-range" type="range" min="0" max="100" value="56" aria-label="Compare the old and new Masters Gym website">
+    </div>
   </div>
 </section>
 
-<section id="work" class="featured-work">
-  <div class="fw-head">
-    <div>
-      <p class="eyebrow2 on-dark" data-i18n="fw_eyebrow"><span class="eyebrow2-slash">/</span> Portfolio <span class="eyebrow2-slash">/</span></p>
-      <h2 data-i18n="fw_h2">Utvalda projekt</h2>
-    </div>
-  </div>
-
-  <div class="fw-feature">
-    <a class="fw-shot-link fw-float" href="/masters-gym-case.html">
-      <div class="fw-shot fw-shot-1">
-        <img src="/shot-masters-gym.jpg?v=20261127b" alt="Masters Gym website" loading="lazy">
-      </div>
-    </a>
-    <ul class="fw-index">
-      <li>
-        <p class="fw-name">Masters Gym</p>
-        <p class="fw-cat" data-i18n="fw_cat_mg">Hemsida byggd för att göra besökare till medlemmar</p>
-        <div class="fw-status-row">
-          <span class="fw-badge"><span class="fw-badge-dot" aria-hidden="true"></span><span data-i18n="fw_status_prelaunch">Live</span></span>
-          <a class="fw-preview-link" href="/masters-gym-case.html#value">
-            <span data-i18n="fw_case_link">Se före och efter</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-          <a class="fw-preview-link" href="https://mastersgym.se/" target="_blank" rel="noopener noreferrer">
-            <span data-i18n="fw_preview_link">Besök mastersgym.se</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-          </a>
+<section id="work" class="work">
+  <div class="wrap">
+    <div class="work-head">
+      <h2 data-i18n="wk_h2">Den gamla sajten sa att klubben fanns. Den nya är byggd för att få in folk genom dörren.</h2>
+      <div>
+        <p data-i18n="wk_p">Masters Gym är en klubb för kickboxning och thaiboxning i Stockholm. Den nya sajten lanserades i december 2026.</p>
+        <div class="actions">
+          <a class="link" href="/masters-gym-case.html"><span data-i18n="wk_case">Se hela caset</span></a>
+          <a class="link" href="https://mastersgym.se/" target="_blank" rel="noopener noreferrer"><span data-i18n="fw_preview_link">Besök mastersgym.se</span></a>
         </div>
-      </li>
-      <li class="fw-next fw-yours"><a href="#draft"><p class="fw-name" data-i18n="fw_yours">Ert företag?</p><p class="fw-cat"><span data-i18n="fw_yours_cta">Få ett gratis första utkast av er nya startsida</span> &rarr;</p></a></li>
-    </ul>
+      </div>
+    </div>
+    <table class="cmp">
+      <thead><tr><td></td><th data-i18n="c_was">Före</th><th data-i18n="c_now">Nu</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-i18n="c1">Boka provpass</th><td class="was" data-i18n="c1a">En mejllänk, på en sida</td><td class="now" data-i18n="c1b">Ett kort formulär, nåbart från 27 ställen på sajten</td></tr>
+        <tr><th scope="row" data-i18n="c2">Priser</th><td class="was" data-i18n="c2a">Fanns inte på sajten</td><td class="now" data-i18n="c2b">Visas öppet, ett tryck från att bli medlem</td></tr>
+        <tr><th scope="row" data-i18n="c3">Schema</th><td class="was" data-i18n="c3a">Ett foto av en affisch</td><td class="now" data-i18n="c3b">Alltid aktuellt, sorterat på nivå och synkat till medlemmarnas egna kalendrar</td></tr>
+        <tr><th scope="row" data-i18n="c4">Erbjudanden</th><td class="was" data-i18n="c4a">En säsongsbanner som byttes för hand</td><td class="now" data-i18n="c4b">Publiceras av klubben själv, ute på ungefär en minut</td></tr>
+        <tr><th scope="row" data-i18n="c5">Språk</th><td class="was" data-i18n="c5a">Bara svenska</td><td class="now" data-i18n="c5b">Svenska och engelska, på varje sida</td></tr>
+        </tbody>
+    </table>
+    <a class="yours" href="#draft"><span class="yours-t" data-i18n="fw_yours">Ert företag?</span><span class="link" data-i18n="fw_yours_cta">Få ett gratis första utkast av er nya startsida</span></a>
   </div>
+</section>
 
-
-  <div class="fw-tour reveal">
-    <div class="fw-tour-text">
-      <p class="eyebrow2 on-dark"><span class="eyebrow2-slash">/</span> <span data-i18n="ft_eyebrow">Se hur det funkar</span> <span class="eyebrow2-slash">/</span></p>
-      <h3 data-i18n="ft_h">Klubben styr sajten. Inte tvärtom.</h3>
-      <p data-i18n="ft_p">Masters Gym redigerar sin egen hemsida i vanliga textfält. Ingen kod, ingen utvecklare, inga formateringsregler. Sajten sköter designen.</p>
-      <ul class="fw-tour-list">
+<section class="tour">
+  <div class="wrap tour-grid">
+    <div>
+      <h2 data-i18n="ft_h">Klubben styr sajten. Inte tvärtom.</h2>
+      <p class="tour-lead" data-i18n="ft_p">Masters Gym redigerar sin egen hemsida i vanliga textfält. Ingen kod, ingen utvecklare, inga formateringsregler. Sajten sköter designen.</p>
+      <ul>
         <li data-i18n="ft_l1">Kampanjer går live på en minut och plockar ner sig själva på slutdatumet</li>
         <li data-i18n="ft_l2">Besökare bokar provpass med ett sms som redan är skrivet</li>
         <li data-i18n="ft_l3">Coachtexter, priser, nyheter och schemat, på svenska och engelska</li>
       </ul>
-      <a class="fw-preview-link" href="/masters-gym-case.html#cms"><span data-i18n="ft_link">Testa den interaktiva genomgången</span>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
+      <a class="link" href="/masters-gym-case.html#cms"><span data-i18n="ft_link">Testa den interaktiva genomgången</span></a>
     </div>
-    <div class="fw-tour-phone">
+    <div class="tour-video">
       <video id="cmsTourVideo" muted loop playsinline preload="none" poster="/cms-tour-en-poster.jpg" aria-label="Video: Masters Gym publishing a campaign and a coach bio in their content system, and the website updating on a phone"></video>
     </div>
   </div>
@@ -523,65 +368,26 @@
     } else { v.autoplay = true; }
   })();
   </script>
-
-  <div class="feature-strip reveal-group">
-    <div class="feature-item reveal">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      <div><p class="feature-title" data-i18n="feat_1_t">Skräddarsydd design</p><p class="feature-desc" data-i18n="feat_1_d">Byggd kring ert varumärke</p></div>
-    </div>
-    <div class="feature-item reveal">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
-      <div><p class="feature-title" data-i18n="feat_2_t">Byggd för konvertering</p><p class="feature-desc" data-i18n="feat_2_d">Tydliga vägar från besökare till förfrågan</p></div>
-    </div>
-    <div class="feature-item reveal">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <div><p class="feature-title" data-i18n="feat_3_t">Lätt att sköta</p><p class="feature-desc" data-i18n="feat_3_d">Enkelt för er att driva</p></div>
-    </div>
-    <div class="feature-item reveal">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-      <div><p class="feature-title" data-i18n="feat_4_t">Löpande support</p><p class="feature-desc" data-i18n="feat_4_d">Vi finns med hela vägen</p></div>
-    </div>
-  </div>
-  <div class="featured-work-shape" aria-hidden="true"></div>
 </section>
 
-
-<section id="care">
-  <div class="inner">
-    <p class="eyebrow2 reveal" data-i18n="care_eyebrow"><span class="eyebrow2-slash">/</span> Enkelt för er. Professionellt förvaltat. <span class="eyebrow2-slash">/</span></p>
-    <h2 class="care-title reveal" data-i18n="care_h2">Du driver ditt företag.<br>Vi sköter <span style="color: var(--accent);">tekniken.</span></h2>
-    <p class="care-sub reveal" data-i18n="care_sub">Uppdatera ert innehåll när ni behöver. Vi sköter hosting, underhåll och det tekniska.</p>
-
-    <div class="care-columns reveal-group">
-      <div class="care-group reveal">
-        <p class="eyebrow2" data-i18n="care_your_eyebrow"><span class="eyebrow2-slash">/</span> Er sida <span class="eyebrow2-slash">/</span></p>
-        <h3 class="care-group-title" data-i18n="care_your_t">Ert innehåll. Er kontroll.</h3>
-        <p class="care-group-body" data-i18n="care_your_d">Ändra texter, bilder, priser och öppettider i en enkel redigerare.</p>
-      </div>
-      <div class="care-divider" aria-hidden="true"></div>
-      <div class="care-group reveal">
-        <p class="eyebrow2" data-i18n="care_our_eyebrow"><span class="eyebrow2-slash">/</span> Vår sida <span class="eyebrow2-slash">/</span></p>
-        <h3 class="care-group-title" data-i18n="care_our_t">Det tekniska arbetet, skött.</h3>
-        <p class="care-group-body" data-i18n="care_our_d">Skräddarsydd design med tydliga vägar till förfrågningar och bokningar. Hosting, säkerhet, backuper och underhåll ingår.</p>
-      </div>
+<section id="care" class="split">
+  <div class="wrap">
+    <h2 data-i18n="care_h2">Ni driver företaget.<br>Vi sköter sajten.</h2>
+    <div class="split-cols">
+      <div><h3 data-i18n="sp_you">Det ni gör</h3><ul><li data-i18n="y1">Ändra texter och bilder</li><li data-i18n="y2">Uppdatera priser och öppettider</li><li data-i18n="y3">Publicera nyheter och erbjudanden</li></ul></div>
+      <div><h3 data-i18n="sp_we">Det vi gör</h3><ul><li data-i18n="w1">Designa och bygga sajten</li><li data-i18n="w2">Drifta den och hålla den säker</li><li data-i18n="w3">Backuper, uppdateringar och underhåll</li></ul></div>
     </div>
   </div>
-  <div class="care-shape" aria-hidden="true"></div>
 </section>
 
 <section id="draft" class="draft">
-  <div class="inner draft-inner">
-    <div class="draft-copy reveal">
-      <p class="eyebrow2 on-dark" data-i18n="fd_eyebrow"><span class="eyebrow2-slash">/</span> Gratis första utkast <span class="eyebrow2-slash">/</span></p>
+  <div class="wrap draft-grid">
+    <div>
       <h2 data-i18n="fd_h2">Se er nya hemsida innan ni bestämmer er.</h2>
       <p class="draft-lead" data-i18n="fd_p">Berätta om ert företag så designar vi ett första utkast av er nya startsida, med ert namn, ert innehåll och era färger. Ni får det som en privat länk. Det kostar ingenting och ni binder er inte till något. Erbjuds utvalda företag efter en kort genomgång.</p>
-      <ul class="draft-steps">
-        <li><span class="draft-num">1</span><span data-i18n="fd_s1">Skicka en kort förfrågan</span></li>
-        <li><span class="draft-num">2</span><span data-i18n="fd_s2">Få en privat länk till ert utkast</span></li>
-        <li><span class="draft-num">3</span><span data-i18n="fd_s3">Boka ett samtal om ni gillar det ni ser</span></li>
-      </ul>
+      <ol><li data-i18n="fd_s1">Skicka en kort förfrågan</li><li data-i18n="fd_s2">Få en privat länk till ert utkast</li><li data-i18n="fd_s3">Boka ett samtal om ni gillar det ni ser</li></ol>
     </div>
-    <div class="draft-box reveal">
+    <div class="draft-box">
       <form id="draftForm" novalidate>
         <div class="row2">
           <div class="field"><label for="fdName" data-i18n="f_name">Namn</label><input id="fdName" name="name" type="text" autocomplete="name" required /></div>
@@ -592,7 +398,7 @@
         <div class="field"><label for="fdSocial" data-i18n="fd_social">Sociala medier (om ni använder det)</label><input id="fdSocial" name="social" type="text" placeholder="Instagram, Facebook, TikTok..." /></div>
         <div class="field"><label for="fdGoal" data-i18n="fd_goal">Vad ska er nya hemsida göra för er?</label><textarea id="fdGoal" name="goal" required></textarea></div>
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn draft-send" type="submit" data-i18n="fd_send">Beställ mitt utkast &rarr;</button>
+        <button class="btn btn-dark" type="submit" data-i18n="fd_send">Beställ mitt utkast</button>
         <p class="form-error" role="alert" data-i18n="f_error">Något gick fel. Mejla oss gärna på hello@stormiestudios.com.</p>
         <p class="form-privacy-note"><a href="/privacy.html" data-i18n="f_privacy">Integritetspolicy</a></p>
       </form>
@@ -605,54 +411,32 @@
 </section>
 
 <section id="contact" class="contact">
-  <div class="inner">
-    <div class="contact-box reveal" id="needPicker">
-      <p class="eyebrow2 on-dark" data-i18n="contact_eyebrow"><span class="eyebrow2-slash">/</span> Hör av er <span class="eyebrow2-slash">/</span></p>
-      <h2 data-i18n="contact_h2">Vad behöver ni <span style="color: var(--accent);">hjälp</span> med?</h2>
-      <p class="need-subtext" data-i18n="contact_sub">Berätta vad som är viktigast just nu så visar vi hur vi kan hjälpa till.</p>
-      <div class="need-grid">
-        <button class="need-btn" data-need="members">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span data-i18n="need_members">Fler förfrågningar</span>
-        </button>
-        <button class="need-btn" data-need="impression">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span data-i18n="need_impression">Ett starkare första intryck</span>
-        </button>
-        <button class="need-btn" data-need="admin">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span data-i18n="need_admin">Enklare innehållsuppdateringar</span>
-        </button>
-        <button class="need-btn" data-need="outdated">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-          <span data-i18n="need_outdated">Ersätta en föråldrad webbplats</span>
-        </button>
-        <button class="need-btn" data-need="new">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-          <span data-i18n="need_new">Lansera något nytt</span>
-        </button>
-        <button class="need-btn" data-need="other">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
-          <span data-i18n="need_other">Något annat</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="need-response" id="needResponse" style="display:none">
+  <div class="wrap contact-grid">
+    <div class="contact-side"><h2 data-i18n="contact_h2">Vill ni hellre prata om ett projekt först?</h2><p data-i18n="contact_sub">Välj det som är viktigast just nu så visar vi hur vi kan hjälpa till.</p></div>
+    <div>
+      <div id="needPicker">
+        <button type="button" class="need-btn" data-need="outdated"><span data-i18n="need_outdated">Ersätta en föråldrad webbplats</span></button>
+        <button type="button" class="need-btn" data-need="members"><span data-i18n="need_members">Fler förfrågningar</span></button>
+        <button type="button" class="need-btn" data-need="impression"><span data-i18n="need_impression">Ett starkare första intryck</span></button>
+        <button type="button" class="need-btn" data-need="admin"><span data-i18n="need_admin">Enklare innehållsuppdateringar</span></button>
+        <button type="button" class="need-btn" data-need="new"><span data-i18n="need_new">Lansera något nytt</span></button>
+        <button type="button" class="need-btn" data-need="other"><span data-i18n="need_other">Något annat</span></button>
+        </div>
+      <div class="need-response" id="needResponse" style="display:none">
       <button class="need-back" id="needBack" data-i18n="need_back">&larr; Tillbaka</button>
       <div class="need-answer" id="needAnswer"></div>
       <form id="contactForm" novalidate>
         <div class="row2">
-          <div class="field"><label data-i18n="f_name">Namn</label><input type="text" required /></div>
-          <div class="field"><label data-i18n="f_email">E-post</label><input type="email" required /></div>
+          <div class="field"><label for="cf1" data-i18n="f_name">Namn</label><input id="cf1" type="text" required /></div>
+          <div class="field"><label for="cf2" data-i18n="f_email">E-post</label><input id="cf2" type="email" required /></div>
         </div>
-        <div class="field"><label data-i18n="f_company">Företag / organisation</label><input type="text" required /></div>
+        <div class="field"><label for="cf3" data-i18n="f_company">Företag / organisation</label><input id="cf3" type="text" required /></div>
         <div class="field">
-          <label data-i18n="f_website">Befintlig webbplats</label>
-          <input type="url" placeholder="https://" />
+          <label for="cf4" data-i18n="f_website">Befintlig webbplats</label>
+          <input id="cf4" type="url" placeholder="https://" />
           <label class="no-website-toggle"><input type="checkbox" /><span data-i18n="f_no_website">Ingen nuvarande webbplats</span></label>
         </div>
-        <div class="field"><label data-i18n="f_goal">Vad vill ni förbättra, bygga eller lösa?</label><textarea required></textarea></div>
+        <div class="field"><label for="cf5" data-i18n="f_goal">Vad vill ni förbättra, bygga eller lösa?</label><textarea id="cf5" required></textarea></div>
         <div class="field-block">
           <span class="field-label-text" data-i18n="f_features_label">Funktioner</span>
           <div class="chip-group">
@@ -687,14 +471,14 @@
           </div>
         </div>
         <div class="field">
-          <label data-i18n="f_found">Hur hittade ni Stormie Studios?</label>
-          <select>
+          <label for="cf6" data-i18n="f_found">Hur hittade ni Stormie Studios?</label>
+          <select id="cf6">
             <option data-i18n="opt_referral">Rekommendation</option><option data-i18n="opt_instagram">Instagram</option><option data-i18n="opt_google">Google</option>
             <option data-i18n="opt_sawsite">Sett en annan Stormie Studios-webbplats</option><option data-i18n="opt_outreach">Direktkontakt</option><option data-i18n="opt_other">Annat</option>
           </select>
         </div>
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit" style="align-self: flex-start;" data-i18n="f_send">Skicka &rarr;</button>
+        <button class="btn" type="submit" data-i18n="f_send">Skicka</button>
         <p class="form-error" role="alert" data-i18n="f_error">Något gick fel. Mejla oss gärna på hello@stormiestudios.com.</p>
         <p class="form-privacy-note"><a href="/privacy.html" data-i18n="f_privacy">Integritetspolicy</a></p>
       </form>
@@ -703,17 +487,23 @@
         <p data-i18n="f_success_p">Vi går igenom era uppgifter och återkommer inom en arbetsdag. Om det verkar passa får ni en länk för att boka ett samtal.</p>
       </div>
     </div>
+    </div>
   </div>
-  <div class="contact-shape" aria-hidden="true"></div>
 </section>
 
-<section id="faq">
-  <div class="inner">
-    <p class="eyebrow2 reveal" data-i18n="faq_eyebrow"><span class="eyebrow2-slash">/</span> Frågor <span class="eyebrow2-slash">/</span></p>
-    <h2 class="reveal" style="margin-bottom: 40px;" data-i18n="faq_h2">Vanliga frågor</h2>
-    <div id="faqList"></div>
+<section id="faq" class="faq">
+  <div class="wrap faq-grid">
+    <h2 data-i18n="faq_h2">Vanliga frågor</h2>
+    <div id="faqList">
+        <details name="faq"><summary>Hur lång tid tar ett projekt?</summary><p>Det beror på omfattningen och hur snabbt ert innehåll är klart. Ni får en tidsplan tillsammans med offerten, innan ni bestämmer något.</p></details>
+        <details name="faq"><summary>Ingår hosting?</summary><p>Ja, alltid. Hosting, säkerhet, backuper och uppdateringar sköts av oss för en fast månadsavgift, så håller sidan sig snabb, säker och tillgänglig.</p></details>
+        <details name="faq"><summary>Kan ni använda min befintliga domän?</summary><p>Ja, vi kopplar er befintliga domän och ordnar HTTPS som en del av bygget.</p></details>
+        <details name="faq"><summary>Kan jag uppdatera webbplatsen själv?</summary><p>Ja. Bilder, texter, priser, personalprofiler, tjänster, nyheter och kampanjbanners. Nästan varje bild och textblock på sidan kan ni uppdatera direkt, ingen utvecklare behövs.</p></details>
+        <details name="faq"><summary>Jobbar ni utanför Stockholm?</summary><p>Absolut. De flesta av våra kunder finns i Stockholm idag, men vi jobbar lika enkelt med kunder på andra håll, via videosamtal och mejl.</p></details>
+        <details name="faq"><summary>Varför inte bara använda en AI-hemsidebyggare?</summary><p>En AI-byggare kan skapa en sida på några minuter, men den vet inte hur ert företag faktiskt fungerar. Vi bygger sidor, kontaktvägar och innehållssystem kring ert riktiga arbetssätt, inte en generisk mall.</p></details>
+        <details name="faq"><summary>Vem äger webbplatsen och koden?</summary><p>Din domän, ditt varumärke, texter, bilder, videor och affärsinnehåll är alltid dina. Stormie Studios behåller och underhåller den underliggande källkoden, utvecklingssystemet och produktionsmiljön.</p></details>
+    </div>
   </div>
-  <div class="faq-shape" aria-hidden="true"></div>
 </section>
 
 <footer>
@@ -727,17 +517,6 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
       hello@stormiestudios.com
     </a>
-    <div class="footer-social">
-      <a class="footer-social-icon" href="#" aria-label="Instagram">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-      </a>
-      <a class="footer-social-icon" href="#" aria-label="X">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
-      </a>
-      <a class="footer-social-icon" href="#" aria-label="LinkedIn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.11 20.45H3.56V9h3.55v11.45z"/></svg>
-      </a>
-    </div>
   </div>
 
   <div class="footer-divider">
@@ -779,7 +558,7 @@
 <script>
   const FAQS_I18N = {
     en: [
-      ["How long does a project take?", "Most projects launch within a few weeks of our first call, depending on scope and how quickly content comes together."],
+      ["How long does a project take?", "It depends on the scope and on how quickly your content is ready. You get a timeline together with your quote, before you decide anything."],
       ["Do you provide hosting?", "Yes, always. Hosting, security, backups and updates are handled by us for one flat monthly fee, that's how every site stays fast, secure and online."],
       ["Can you use my existing domain?", "Yes, we connect your existing domain and set up HTTPS as part of the build."],
       ["Can I update the website myself?", "Yes. Photos, text, prices, team profiles, services, news and campaign banners. Nearly every image and text block across the site is yours to update directly, no developer needed."],
@@ -788,7 +567,7 @@
       ["Who owns the website and the code?", "Your domain, brand, copy, images, videos and business content are always yours. Stormie Studios retains and maintains the underlying source code, development system and production setup."],
     ],
     sv: [
-      ["Hur lång tid tar ett projekt?", "De flesta projekt lanseras inom några veckor efter vårt första samtal, beroende på omfattning och hur snabbt innehållet kommer på plats."],
+      ["Hur lång tid tar ett projekt?", "Det beror på omfattningen och hur snabbt ert innehåll är klart. Ni får en tidsplan tillsammans med offerten, innan ni bestämmer något."],
       ["Ingår hosting?", "Ja, alltid. Hosting, säkerhet, backuper och uppdateringar sköts av oss för en fast månadsavgift, så håller sidan sig snabb, säker och tillgänglig."],
       ["Kan ni använda min befintliga domän?", "Ja, vi kopplar er befintliga domän och ordnar HTTPS som en del av bygget."],
       ["Kan jag uppdatera webbplatsen själv?", "Ja. Bilder, texter, priser, personalprofiler, tjänster, nyheter och kampanjbanners. Nästan varje bild och textblock på sidan kan ni uppdatera direkt, ingen utvecklare behövs."],
@@ -797,7 +576,7 @@
       ["Vem äger webbplatsen och koden?", "Din domän, ditt varumärke, texter, bilder, videor och affärsinnehåll är alltid dina. Stormie Studios behåller och underhåller den underliggande källkoden, utvecklingssystemet och produktionsmiljön."],
     ],
     th: [
-      ["โปรเจกต์ใช้เวลานานแค่ไหน?", "โปรเจกต์ส่วนใหญ่เปิดตัวภายในไม่กี่สัปดาห์หลังการพูดคุยครั้งแรก ขึ้นอยู่กับขอบเขตงานและความเร็วในการเตรียมเนื้อหา"],
+      ["โปรเจกต์ใช้เวลานานแค่ไหน?", "ขึ้นอยู่กับขอบเขตงานและความพร้อมของเนื้อหา คุณจะได้รับกำหนดเวลาพร้อมใบเสนอราคาก่อนตัดสินใจ"],
       ["มีบริการโฮสติ้งไหม?", "มีเสมอ การโฮสติ้ง ความปลอดภัย การสำรองข้อมูล และการอัปเดตดูแลโดยเราในค่าธรรมเนียมรายเดือนคงที่ เว็บไซต์จึงเร็ว ปลอดภัย และออนไลน์อยู่เสมอ"],
       ["ใช้โดเมนเดิมของฉันได้ไหม?", "ได้ เราจะเชื่อมต่อโดเมนเดิมของคุณและตั้งค่า HTTPS ให้เป็นส่วนหนึ่งของการสร้างเว็บไซต์"],
       ["ฉันสามารถอัปเดตเว็บไซต์เองได้ไหม?", "ได้ รูปภาพ ข้อความ ราคา โปรไฟล์ทีมงาน บริการ ข่าวสาร และแบนเนอร์แคมเปญ เกือบทุกรูปภาพและข้อความบนเว็บไซต์คุณสามารถอัปเดตได้เอง ไม่ต้องใช้นักพัฒนา"],
@@ -808,59 +587,14 @@
   };
   const faqList = document.getElementById('faqList');
   function renderFaqs(lang) {
-    faqList.innerHTML = '';
-    (FAQS_I18N[lang] || FAQS_I18N.en).forEach(([q, a]) => {
-      const item = document.createElement('div');
-      item.className = 'faq-item';
-      item.innerHTML = `<div class="faq-q">${q}<span class="faq-toggle">+</span></div><div class="faq-a">${a}</div>`;
-      item.addEventListener('click', () => item.classList.toggle('open'));
-      faqList.appendChild(item);
-    });
+    faqList.innerHTML = (FAQS_I18N[lang] || FAQS_I18N.en).map(([q, a]) => `<details name="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
   }
-  renderFaqs('en');
 
-  // Featured work grid: on mobile it's a horizontal scroll-snap row (one
-  // card per view), on desktop all cards sit side by side already.
-  const fwGrid = document.getElementById('fwGrid');
-  if (fwGrid) {
-  const fwDots = document.getElementById('fwDots');
-  const fwCards = [...fwGrid.children];
-  fwCards.forEach((_, i) => {
-    const dot = document.createElement('button');
-    if (i === 0) dot.classList.add('active');
-    dot.addEventListener('click', () => {
-      fwCards[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    });
-    fwDots.appendChild(dot);
-  });
-  function fwUpdateDots() {
-    const center = fwGrid.scrollLeft + fwGrid.clientWidth / 2;
-    let closest = 0, minDist = Infinity;
-    fwCards.forEach((el, i) => {
-      const dist = Math.abs((el.offsetLeft + el.offsetWidth / 2) - center);
-      if (dist < minDist) { minDist = dist; closest = i; }
-    });
-    [...fwDots.children].forEach((d, i) => d.classList.toggle('active', i === closest));
-  }
-  fwGrid.addEventListener('scroll', () => window.requestAnimationFrame(fwUpdateDots), { passive: true });
-  function fwCurrentIndex() {
-    const center = fwGrid.scrollLeft + fwGrid.clientWidth / 2;
-    let closest = 0, minDist = Infinity;
-    fwCards.forEach((el, i) => {
-      const dist = Math.abs((el.offsetLeft + el.offsetWidth / 2) - center);
-      if (dist < minDist) { minDist = dist; closest = i; }
-    });
-    return closest;
-  }
-  document.getElementById('fwPrev').addEventListener('click', () => {
-    const i = Math.max(0, fwCurrentIndex() - 1);
-    fwCards[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  });
-  document.getElementById('fwNext').addEventListener('click', () => {
-    const i = Math.min(fwCards.length - 1, fwCurrentIndex() + 1);
-    fwCards[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  });
-  }
+  // Before/after stage: the slider moves the bolt; the first touch takes over from the intro animation.
+  (function () {
+    const stage = document.getElementById('stage'), range = stage.querySelector('.stage-range');
+    range.addEventListener('input', () => { stage.classList.remove('strike'); stage.style.setProperty('--x', range.value); });
+  })();
 
   const NEEDS_I18N = {
     en: {
@@ -900,6 +634,7 @@
   document.querySelectorAll('.need-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       currentNeedKey = btn.dataset.need;
+      document.querySelectorAll('.need-btn').forEach(b => b.classList.toggle('is-selected', b === btn));
       renderNeedAnswer(currentNeedKey);
       needPicker.style.display = 'none';
       needResponse.style.display = 'block';
@@ -969,57 +704,23 @@
   // ---------- Page-specific translations (merged with shared nav/footer strings in nav.js) ----------
   window.PAGE_I18N = {
   "en": {
-    "hero_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Web studio for established businesses <span class=\"eyebrow2-slash\">/</span>",
     "hero_h1_1": "Custom websites.",
     "hero_h1_2": "Built to perform.",
     "hero_tag": "Professionally managed.",
     "hero_sub": "Website design, development and ongoing support for your business.",
     "hero_cta": "Discuss a project",
-    "fw_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Portfolio <span class=\"eyebrow2-slash\">/</span>",
-    "fw_h2": "Selected work",
-    "fw_cat_website": "Website",
-    "fw_cat_ecom": "E-commerce",
-    "fw_status_dev": "In development",
     "fw_preview_link": "Visit mastersgym.se",
-    "fw_cat_mg": "Website built to turn visitors into members",
-    "fw_case_link": "See the before and after",
     "fw_yours": "Your business?",
     "fw_yours_cta": "Get a free first draft of your new homepage",
-    "ft_eyebrow": "See it in action",
     "ft_h": "The club runs the site. Not the other way around.",
     "ft_p": "Masters Gym edits their own website in plain text fields. No code, no developer, no formatting rules. The site handles the design.",
     "ft_l1": "Campaigns go live in a minute and take themselves down on their end date",
     "ft_l2": "Visitors book a trial with a text message that is already written",
     "ft_l3": "Coach bios, prices, news and the schedule, in Swedish and English",
     "ft_link": "Try the interactive tour",
-    "fw_uc_badge": "Under construction",
-    "fw_uc_title": "Stormie Studios is under construction.",
-    "fw_uc_text": "The portfolio is being rebuilt. New work will be shown here soon.",
-    "fw_status_prelaunch": "Live",
-    "fw_preview_store": "Preview the store",
-    "fw_status_concept": "Brand concept",
-    "fw_cat_ecomdesign": "E-commerce design",
-    "fw_preview_concept": "View the concept",
-    "feat_1_t": "Custom design",
-    "feat_1_d": "Built around your brand",
-    "feat_2_t": "Built to convert",
-    "feat_2_d": "Clear routes from visitor to enquiry",
-    "feat_3_t": "Easy to manage",
-    "feat_3_d": "Effortless for you to run",
-    "feat_4_t": "Ongoing support",
-    "feat_4_d": "We're with you all the way",
-    "care_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Easy for you. Professionally managed. <span class=\"eyebrow2-slash\">/</span>",
-    "care_h2": "You run your business.<br>We run the <span style=\"color: var(--accent);\">tech.</span>",
-    "care_sub": "Update your content when you need to. We handle the hosting, maintenance and technical upkeep.",
-    "care_your_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Your side <span class=\"eyebrow2-slash\">/</span>",
-    "care_your_t": "Your content. Your control.",
-    "care_your_d": "Change text, images, prices and opening hours through a simple content editor.",
-    "care_our_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Our side <span class=\"eyebrow2-slash\">/</span>",
-    "care_our_t": "The technical work, handled.",
-    "care_our_d": "Custom design with clear routes to enquiries and bookings. Hosting, security, backups and maintenance included.",
-    "contact_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Get in touch <span class=\"eyebrow2-slash\">/</span>",
-    "contact_h2": "What do you need <span style=\"color: var(--accent);\">help</span> with?",
-    "contact_sub": "Tell us what matters most right now and we'll show you how we can help.",
+    "care_h2": "You run your business.<br>We run the website.",
+    "contact_h2": "Rather talk about a project first?",
+    "contact_sub": "Pick what matters most right now, and we'll show you how we can help.",
     "need_members": "More enquiries",
     "need_impression": "A stronger first impression",
     "need_admin": "Easier content updates",
@@ -1061,15 +762,11 @@
     "opt_sawsite": "Saw another Stormie Studios website",
     "opt_outreach": "Direct outreach",
     "opt_other": "Other",
-    "f_send": "Send &rarr;",
+    "f_send": "Send",
     "f_privacy": "Privacy policy",
     "f_success_h": "Request received.",
     "f_success_p": "We'll review your project details and get back to you within one business day. If it looks like a good fit, you'll get a link to book a call.",
-    "faq_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Questions <span class=\"eyebrow2-slash\">/</span>",
     "faq_h2": "Frequently asked questions",
-    "hero_work": "View our work",
-    "hero_draft": "Or get a free first draft of your new homepage",
-    "fd_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Free first draft <span class=\"eyebrow2-slash\">/</span>",
     "fd_h2": "See your new website before you decide.",
     "fd_p": "Tell us about your business and we design a first draft of your new homepage, with your name, your content and your colours. You get it as a private link. No cost and no commitment. Offered to selected businesses after a short review.",
     "fd_s1": "Send a short request",
@@ -1078,63 +775,61 @@
     "fd_site": "Current website (if you have one)",
     "fd_social": "Social media (if you use it)",
     "fd_goal": "What should your new website do for you?",
-    "fd_send": "Request my draft &rarr;",
+    "fd_send": "Request my draft",
     "fd_success_h": "Request received.",
     "fd_success_p": "We review your request and reply within one business day.",
-    "f_error": "Something went wrong. Please email us at hello@stormiestudios.com."
+    "f_error": "Something went wrong. Please email us at hello@stormiestudios.com.",
+    "nav_draft": "Get a free draft",
+    "hero_go": "Get a free first draft",
+    "st_new": "New site",
+    "st_old": "Old site",
+    "wk_h2": "The old site said the club existed. The new one is built to get people through the door.",
+    "wk_p": "Masters Gym is a kickboxing and Thai boxing club in Stockholm. The new site went live in December 2026.",
+    "wk_case": "See the full case",
+    "c_was": "Before",
+    "c_now": "Now",
+    "c1": "Booking a trial",
+    "c1a": "One email link, on one page",
+    "c1b": "A short form, within reach from 27 places on the site",
+    "c2": "Prices",
+    "c2a": "Not on the site",
+    "c2b": "Shown openly, one tap from signing up",
+    "c3": "Timetable",
+    "c3a": "A photo of a poster",
+    "c3b": "Live, sorted by level, and synced to members' own calendars",
+    "c4": "Offers",
+    "c4a": "A seasonal banner, changed by hand",
+    "c4b": "Published by the club itself, live in about a minute",
+    "c5": "Languages",
+    "c5a": "Swedish only",
+    "c5b": "Swedish and English, on every page",
+    "sp_you": "What you do",
+    "sp_we": "What we do",
+    "y1": "Change text and images",
+    "y2": "Update prices and opening hours",
+    "y3": "Publish news and offers",
+    "w1": "Design and build the site",
+    "w2": "Host it and keep it secure",
+    "w3": "Backups, updates and maintenance"
   },
   "sv": {
-    "hero_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Webbstudio för etablerade företag <span class=\"eyebrow2-slash\">/</span>",
     "hero_h1_1": "Skräddarsydda webbplatser.",
     "hero_h1_2": "Byggda för resultat.",
     "hero_tag": "Professionellt förvaltade.",
     "hero_sub": "Webbdesign, utveckling och löpande support för ditt företag.",
     "hero_cta": "Diskutera ett projekt",
-    "fw_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Portfolio <span class=\"eyebrow2-slash\">/</span>",
-    "fw_h2": "Utvalda projekt",
-    "fw_cat_website": "Webbplats",
-    "fw_cat_ecom": "E-handel",
-    "fw_status_dev": "Under utveckling",
     "fw_preview_link": "Besök mastersgym.se",
-    "fw_cat_mg": "Hemsida byggd för att göra besökare till medlemmar",
-    "fw_case_link": "Se före och efter",
     "fw_yours": "Ert företag?",
     "fw_yours_cta": "Få ett gratis första utkast av er nya startsida",
-    "ft_eyebrow": "Se hur det funkar",
     "ft_h": "Klubben styr sajten. Inte tvärtom.",
     "ft_p": "Masters Gym redigerar sin egen hemsida i vanliga textfält. Ingen kod, ingen utvecklare, inga formateringsregler. Sajten sköter designen.",
     "ft_l1": "Kampanjer går live på en minut och plockar ner sig själva på slutdatumet",
     "ft_l2": "Besökare bokar provpass med ett sms som redan är skrivet",
     "ft_l3": "Coachtexter, priser, nyheter och schemat, på svenska och engelska",
     "ft_link": "Testa den interaktiva genomgången",
-    "fw_uc_badge": "Under uppbyggnad",
-    "fw_uc_title": "Stormie Studios är under uppbyggnad.",
-    "fw_uc_text": "Portfolion byggs om. Nya projekt visas här snart.",
-    "fw_status_prelaunch": "Live",
-    "fw_preview_store": "Se butiken",
-    "fw_status_concept": "Varumärkeskoncept",
-    "fw_cat_ecomdesign": "E-handelsdesign",
-    "fw_preview_concept": "Se konceptet",
-    "feat_1_t": "Skräddarsydd design",
-    "feat_1_d": "Byggd kring ert varumärke",
-    "feat_2_t": "Byggd för konvertering",
-    "feat_2_d": "Tydliga vägar från besökare till förfrågan",
-    "feat_3_t": "Lätt att sköta",
-    "feat_3_d": "Enkelt för er att driva",
-    "feat_4_t": "Löpande support",
-    "feat_4_d": "Vi finns med hela vägen",
-    "care_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Enkelt för er. Professionellt förvaltat. <span class=\"eyebrow2-slash\">/</span>",
-    "care_h2": "Du driver ditt företag.<br>Vi sköter <span style=\"color: var(--accent);\">tekniken.</span>",
-    "care_sub": "Uppdatera ert innehåll när ni behöver. Vi sköter hosting, underhåll och det tekniska.",
-    "care_your_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Er sida <span class=\"eyebrow2-slash\">/</span>",
-    "care_your_t": "Ert innehåll. Er kontroll.",
-    "care_your_d": "Ändra texter, bilder, priser och öppettider i en enkel redigerare.",
-    "care_our_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Vår sida <span class=\"eyebrow2-slash\">/</span>",
-    "care_our_t": "Det tekniska arbetet, skött.",
-    "care_our_d": "Skräddarsydd design med tydliga vägar till förfrågningar och bokningar. Hosting, säkerhet, backuper och underhåll ingår.",
-    "contact_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Hör av er <span class=\"eyebrow2-slash\">/</span>",
-    "contact_h2": "Vad behöver ni <span style=\"color: var(--accent);\">hjälp</span> med?",
-    "contact_sub": "Berätta vad som är viktigast just nu så visar vi hur vi kan hjälpa till.",
+    "care_h2": "Ni driver företaget.<br>Vi sköter sajten.",
+    "contact_h2": "Vill ni hellre prata om ett projekt först?",
+    "contact_sub": "Välj det som är viktigast just nu så visar vi hur vi kan hjälpa till.",
     "need_members": "Fler förfrågningar",
     "need_impression": "Ett starkare första intryck",
     "need_admin": "Enklare innehållsuppdateringar",
@@ -1176,15 +871,11 @@
     "opt_sawsite": "Sett en annan Stormie Studios-webbplats",
     "opt_outreach": "Direktkontakt",
     "opt_other": "Annat",
-    "f_send": "Skicka &rarr;",
+    "f_send": "Skicka",
     "f_privacy": "Integritetspolicy",
     "f_success_h": "Förfrågan mottagen.",
     "f_success_p": "Vi går igenom era uppgifter och återkommer inom en arbetsdag. Om det verkar passa får ni en länk för att boka ett samtal.",
-    "faq_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Frågor <span class=\"eyebrow2-slash\">/</span>",
     "faq_h2": "Vanliga frågor",
-    "hero_work": "Se vårt arbete",
-    "hero_draft": "Eller få ett gratis första utkast av er nya startsida",
-    "fd_eyebrow": "<span class=\"eyebrow2-slash\">/</span> Gratis första utkast <span class=\"eyebrow2-slash\">/</span>",
     "fd_h2": "Se er nya hemsida innan ni bestämmer er.",
     "fd_p": "Berätta om ert företag så designar vi ett första utkast av er nya startsida, med ert namn, ert innehåll och era färger. Ni får det som en privat länk. Det kostar ingenting och ni binder er inte till något. Erbjuds utvalda företag efter en kort genomgång.",
     "fd_s1": "Skicka en kort förfrågan",
@@ -1193,63 +884,61 @@
     "fd_site": "Nuvarande hemsida (om ni har en)",
     "fd_social": "Sociala medier (om ni använder det)",
     "fd_goal": "Vad ska er nya hemsida göra för er?",
-    "fd_send": "Beställ mitt utkast &rarr;",
+    "fd_send": "Beställ mitt utkast",
     "fd_success_h": "Förfrågan mottagen.",
     "fd_success_p": "Vi går igenom er förfrågan och svarar inom en arbetsdag.",
-    "f_error": "Något gick fel. Mejla oss gärna på hello@stormiestudios.com."
+    "f_error": "Något gick fel. Mejla oss gärna på hello@stormiestudios.com.",
+    "nav_draft": "Få ett gratis utkast",
+    "hero_go": "Få ett gratis första utkast",
+    "st_new": "Nya sajten",
+    "st_old": "Gamla sajten",
+    "wk_h2": "Den gamla sajten sa att klubben fanns. Den nya är byggd för att få in folk genom dörren.",
+    "wk_p": "Masters Gym är en klubb för kickboxning och thaiboxning i Stockholm. Den nya sajten lanserades i december 2026.",
+    "wk_case": "Se hela caset",
+    "c_was": "Före",
+    "c_now": "Nu",
+    "c1": "Boka provpass",
+    "c1a": "En mejllänk, på en sida",
+    "c1b": "Ett kort formulär, nåbart från 27 ställen på sajten",
+    "c2": "Priser",
+    "c2a": "Fanns inte på sajten",
+    "c2b": "Visas öppet, ett tryck från att bli medlem",
+    "c3": "Schema",
+    "c3a": "Ett foto av en affisch",
+    "c3b": "Alltid aktuellt, sorterat på nivå och synkat till medlemmarnas egna kalendrar",
+    "c4": "Erbjudanden",
+    "c4a": "En säsongsbanner som byttes för hand",
+    "c4b": "Publiceras av klubben själv, ute på ungefär en minut",
+    "c5": "Språk",
+    "c5a": "Bara svenska",
+    "c5b": "Svenska och engelska, på varje sida",
+    "sp_you": "Det ni gör",
+    "sp_we": "Det vi gör",
+    "y1": "Ändra texter och bilder",
+    "y2": "Uppdatera priser och öppettider",
+    "y3": "Publicera nyheter och erbjudanden",
+    "w1": "Designa och bygga sajten",
+    "w2": "Drifta den och hålla den säker",
+    "w3": "Backuper, uppdateringar och underhåll"
   },
   "th": {
-    "hero_eyebrow": "<span class=\"eyebrow2-slash\">/</span> เว็บสตูดิโอสำหรับธุรกิจที่ก่อตั้งแล้ว <span class=\"eyebrow2-slash\">/</span>",
     "hero_h1_1": "เว็บไซต์ที่ออกแบบเฉพาะ",
     "hero_h1_2": "สร้างมาเพื่อให้ผลลัพธ์",
     "hero_tag": "ดูแลอย่างมืออาชีพ",
     "hero_sub": "ออกแบบเว็บไซต์ พัฒนา และดูแลต่อเนื่องสำหรับธุรกิจของคุณ",
     "hero_cta": "คุยเรื่องโปรเจกต์",
-    "fw_eyebrow": "<span class=\"eyebrow2-slash\">/</span> ผลงาน <span class=\"eyebrow2-slash\">/</span>",
-    "fw_h2": "ผลงานที่คัดสรร",
-    "fw_cat_website": "เว็บไซต์",
-    "fw_cat_ecom": "อีคอมเมิร์ซ",
-    "fw_cat_mg": "เว็บไซต์ + ระบบจัดการเนื้อหาที่ลูกค้าดูแลเอง",
-    "fw_case_link": "ดูวิธีการทำงาน",
     "fw_yours": "ธุรกิจของคุณ?",
     "fw_yours_cta": "รับแบบร่างหน้าแรกเว็บไซต์ใหม่ของคุณฟรี",
-    "ft_eyebrow": "ดูการทำงานจริง",
     "ft_h": "ยิมเป็นผู้ดูแลเว็บไซต์เอง ไม่ใช่ในทางกลับกัน",
     "ft_p": "Masters Gym แก้ไขเว็บไซต์ของตัวเองผ่านช่องข้อความธรรมดา ไม่ต้องเขียนโค้ด ไม่ต้องพึ่งนักพัฒนา เว็บไซต์จัดการเรื่องดีไซน์ให้เอง",
     "ft_l1": "แคมเปญเผยแพร่ได้ในหนึ่งนาที และปิดตัวเองเมื่อถึงวันสิ้นสุด",
     "ft_l2": "ผู้เยี่ยมชมจองคลาสทดลองด้วยข้อความ SMS ที่เขียนไว้ให้แล้ว",
     "ft_l3": "ประวัติโค้ช ราคา ข่าวสาร และตารางเรียน ทั้งภาษาสวีเดนและอังกฤษ",
     "ft_link": "ลองทัวร์แบบอินเทอร์แอคทีฟ",
-    "fw_status_dev": "กำลังพัฒนา",
     "fw_preview_link": "เยี่ยมชม mastersgym.se",
-    "fw_uc_badge": "กำลังปรับปรุง",
-    "fw_uc_title": "Stormie Studios กำลังปรับปรุง",
-    "fw_uc_text": "ผลงานกำลังอัปเดต เร็วๆ นี้จะมีผลงานใหม่",
-    "fw_status_prelaunch": "ออนไลน์แล้ว",
-    "fw_preview_store": "ดูตัวอย่างร้านค้า",
-    "fw_status_concept": "แนวคิดแบรนด์",
-    "fw_cat_ecomdesign": "ออกแบบอีคอมเมิร์ซ",
-    "fw_preview_concept": "ดูคอนเซปต์",
-    "feat_1_t": "ดีไซน์เฉพาะ",
-    "feat_1_d": "ออกแบบตามแบรนด์ของคุณ",
-    "feat_2_t": "สร้างมาเพื่อเปลี่ยนผู้เข้าชม",
-    "feat_2_d": "เส้นทางที่ชัดเจนจากผู้เข้าชมสู่การติดต่อ",
-    "feat_3_t": "จัดการง่าย",
-    "feat_3_d": "ใช้งานง่ายสำหรับคุณ",
-    "feat_4_t": "การสนับสนุนอย่างต่อเนื่อง",
-    "feat_4_d": "เราอยู่เคียงข้างคุณเสมอ",
-    "care_eyebrow": "<span class=\"eyebrow2-slash\">/</span> ง่ายสำหรับคุณ ดูแลอย่างมืออาชีพ <span class=\"eyebrow2-slash\">/</span>",
-    "care_h2": "คุณบริหารธุรกิจ<br>เราดูแล<span style=\"color: var(--accent);\">ด้านเทคนิค</span>",
-    "care_sub": "อัปเดตเนื้อหาของคุณเมื่อต้องการ เราดูแลเรื่องโฮสติ้ง การบำรุงรักษา และงานด้านเทคนิคให้",
-    "care_your_eyebrow": "<span class=\"eyebrow2-slash\">/</span> ฝ่ายคุณ <span class=\"eyebrow2-slash\">/</span>",
-    "care_your_t": "เนื้อหาของคุณ การควบคุมของคุณ",
-    "care_your_d": "แก้ไขข้อความ รูปภาพ ราคา และเวลาทำการผ่านระบบจัดการเนื้อหาที่ใช้งานง่าย",
-    "care_our_eyebrow": "<span class=\"eyebrow2-slash\">/</span> ฝ่ายเรา <span class=\"eyebrow2-slash\">/</span>",
-    "care_our_t": "งานด้านเทคนิคที่ดูแลให้",
-    "care_our_d": "งานออกแบบเฉพาะพร้อมเส้นทางที่ชัดเจนสู่การติดต่อและการจอง รวมโฮสติ้ง ความปลอดภัย การสำรองข้อมูล และการดูแลระบบ",
-    "contact_eyebrow": "<span class=\"eyebrow2-slash\">/</span> ติดต่อเรา <span class=\"eyebrow2-slash\">/</span>",
-    "contact_h2": "คุณต้องการ<span style=\"color: var(--accent);\">ความช่วยเหลือ</span>ด้านไหน?",
-    "contact_sub": "บอกเราว่าตอนนี้อะไรสำคัญที่สุด แล้วเราจะแสดงให้เห็นว่าเราช่วยได้อย่างไร",
+    "care_h2": "คุณบริหารธุรกิจ<br>เราดูแลเว็บไซต์",
+    "contact_h2": "อยากคุยเรื่องโปรเจกต์ก่อนไหม?",
+    "contact_sub": "เลือกสิ่งที่สำคัญที่สุดตอนนี้ แล้วเราจะแสดงให้เห็นว่าเราช่วยได้อย่างไร",
     "need_members": "ได้รับการติดต่อมากขึ้น",
     "need_impression": "ความประทับใจแรกที่ดีขึ้น",
     "need_admin": "อัปเดตเนื้อหาได้ง่ายขึ้น",
@@ -1291,15 +980,11 @@
     "opt_sawsite": "เห็นเว็บไซต์ Stormie Studios อื่น",
     "opt_outreach": "ติดต่อโดยตรง",
     "opt_other": "อื่นๆ",
-    "f_send": "ส่ง &rarr;",
+    "f_send": "ส่ง",
     "f_privacy": "นโยบายความเป็นส่วนตัว",
     "f_success_h": "ได้รับคำขอแล้ว",
     "f_success_p": "เราจะตรวจสอบรายละเอียดโปรเจกต์และติดต่อกลับภายในหนึ่งวันทำการ หากเหมาะสม คุณจะได้รับลิงก์สำหรับนัดเวลาคุย",
-    "faq_eyebrow": "<span class=\"eyebrow2-slash\">/</span> คำถาม <span class=\"eyebrow2-slash\">/</span>",
     "faq_h2": "คำถามที่พบบ่อย",
-    "hero_work": "ดูผลงานของเรา",
-    "hero_draft": "หรือรับแบบร่างหน้าแรกเว็บไซต์ใหม่ของคุณฟรี",
-    "fd_eyebrow": "<span class=\"eyebrow2-slash\">/</span> แบบร่างแรกฟรี <span class=\"eyebrow2-slash\">/</span>",
     "fd_h2": "ดูเว็บไซต์ใหม่ของคุณก่อนตัดสินใจ",
     "fd_p": "เล่าเกี่ยวกับธุรกิจของคุณ แล้วเราจะออกแบบแบบร่างแรกของหน้าแรกเว็บไซต์ใหม่ พร้อมชื่อ เนื้อหา และสีของคุณ คุณจะได้รับเป็นลิงก์ส่วนตัว ไม่มีค่าใช้จ่ายและไม่มีข้อผูกมัด สำหรับธุรกิจที่ได้รับการคัดเลือกหลังการพิจารณาเบื้องต้น",
     "fd_s1": "ส่งคำขอสั้นๆ",
@@ -1308,10 +993,42 @@
     "fd_site": "เว็บไซต์ปัจจุบัน (ถ้ามี)",
     "fd_social": "โซเชียลมีเดีย (ถ้ามี)",
     "fd_goal": "คุณอยากให้เว็บไซต์ใหม่ช่วยอะไรคุณ?",
-    "fd_send": "ขอแบบร่างของฉัน &rarr;",
+    "fd_send": "ขอแบบร่างของฉัน",
     "fd_success_h": "ได้รับคำขอแล้ว",
     "fd_success_p": "เราจะพิจารณาคำขอของคุณและตอบกลับภายในหนึ่งวันทำการ",
-    "f_error": "เกิดข้อผิดพลาด กรุณาอีเมลถึงเราที่ hello@stormiestudios.com"
+    "f_error": "เกิดข้อผิดพลาด กรุณาอีเมลถึงเราที่ hello@stormiestudios.com",
+    "nav_draft": "รับแบบร่างฟรี",
+    "hero_go": "รับแบบร่างแรกฟรี",
+    "st_new": "เว็บไซต์ใหม่",
+    "st_old": "เว็บไซต์เก่า",
+    "wk_h2": "เว็บไซต์เก่าแค่บอกว่ามียิมอยู่ เว็บไซต์ใหม่สร้างมาเพื่อพาคนเข้ามาฝึก",
+    "wk_p": "Masters Gym คือยิมคิกบ็อกซิ่งและมวยไทยในสตอกโฮล์ม เว็บไซต์ใหม่เปิดตัวในเดือนธันวาคม 2026",
+    "wk_case": "ดูกรณีศึกษาฉบับเต็ม",
+    "c_was": "ก่อน",
+    "c_now": "ตอนนี้",
+    "c1": "จองคลาสทดลอง",
+    "c1a": "ลิงก์อีเมลเดียวในหน้าเดียว",
+    "c1b": "ฟอร์มสั้นๆ ที่เข้าถึงได้จาก 27 จุดบนเว็บไซต์",
+    "c2": "ราคา",
+    "c2a": "ไม่มีบนเว็บไซต์",
+    "c2b": "แสดงอย่างเปิดเผย แตะครั้งเดียวเพื่อสมัคร",
+    "c3": "ตารางเรียน",
+    "c3a": "รูปถ่ายโปสเตอร์",
+    "c3b": "อัปเดตสด แยกตามระดับ และซิงก์กับปฏิทินของสมาชิก",
+    "c4": "ข้อเสนอพิเศษ",
+    "c4a": "แบนเนอร์ตามฤดูกาลที่ต้องเปลี่ยนด้วยมือ",
+    "c4b": "ยิมเผยแพร่เอง ขึ้นเว็บภายในประมาณหนึ่งนาที",
+    "c5": "ภาษา",
+    "c5a": "ภาษาสวีเดนเท่านั้น",
+    "c5b": "ภาษาสวีเดนและอังกฤษทุกหน้า",
+    "sp_you": "สิ่งที่คุณทำ",
+    "sp_we": "สิ่งที่เราทำ",
+    "y1": "แก้ไขข้อความและรูปภาพ",
+    "y2": "อัปเดตราคาและเวลาทำการ",
+    "y3": "เผยแพร่ข่าวสารและข้อเสนอ",
+    "w1": "ออกแบบและสร้างเว็บไซต์",
+    "w2": "ดูแลโฮสติ้งและความปลอดภัย",
+    "w3": "สำรองข้อมูล อัปเดต และบำรุงรักษา"
   }
 };
 
@@ -1323,7 +1040,7 @@
     }
   };
 </script>
-<script src="/nav.js"></script>
+<script src="/nav.js?v=20261229"></script>
 
 </body>
 </html>

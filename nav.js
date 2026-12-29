@@ -90,6 +90,13 @@
       if (dict[key] !== undefined) el.innerHTML = dict[key];
     });
     document.documentElement.setAttribute('lang', lang);
+    // The Thai typeface is only downloaded when someone reads the site in Thai.
+    if (lang === 'th' && !document.getElementById('font-th')) {
+      var th = document.createElement('link');
+      th.id = 'font-th'; th.rel = 'stylesheet';
+      th.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap';
+      document.head.appendChild(th);
+    }
     document.body.classList.toggle('lang-th', lang === 'th');
     document.querySelectorAll('[data-lang]').forEach(function (b) {
       b.classList.toggle('active', b.dataset.lang === lang);
