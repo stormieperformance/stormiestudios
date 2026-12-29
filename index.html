@@ -128,7 +128,10 @@
   .draft { background: #ff4d1c; color: #0b0b0b; padding-top: clamp(72px, 9vw, 130px); padding-bottom: clamp(72px, 9vw, 130px); }
   .draft h2 { color: #0b0b0b; font-size: clamp(34px, 5.2vw, 78px); }
   .draft-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px 80px; align-items: start; }
-  .draft-lead { font-size: 18px; line-height: 1.55; max-width: 32em; margin: 28px 0 32px; }
+  .draft-lead { font-size: 18px; line-height: 1.55; max-width: 32em; margin: 28px 0 24px; }
+  .draft-sel { display: inline-flex; align-items: center; gap: 14px; max-width: 32em; margin-bottom: 32px; padding: 14px 22px 14px 18px; background: #0b0b0b; color: #fff; border-radius: 6px; font-size: 18px; line-height: 1.35; }
+  .draft-sel svg { flex: none; width: 13px; height: 30px; overflow: visible; fill: #ff4d1c; stroke: #ff4d1c; stroke-width: 10; }
+  .draft-sel strong { font-weight: 680; }
   .draft ol { list-style: none; counter-reset: s; max-width: 32em; }
   .draft ol li { counter-increment: s; display: flex; gap: 20px; padding: 15px 0; border-top: 1px solid rgba(0,0,0,0.35); font-size: 18px; font-weight: 600; }
   .draft ol li::before { content: counter(s); min-width: 1ch; }
@@ -409,7 +412,8 @@
   <div class="wrap draft-grid">
     <div>
       <h2 data-i18n="fd_h2">See your new website before you decide.</h2>
-      <p class="draft-lead" data-i18n="fd_p">Tell us about your business and we design a first draft of your new homepage, with your name, your content and your colours. You get it as a private link. No cost and no commitment. Offered to selected businesses after a short review.</p>
+      <p class="draft-lead" data-i18n="fd_p">Tell us about your business and we design a first draft of your new homepage, with your name, your content and your colours. You get it as a private link. No cost and no commitment.</p>
+      <p class="draft-sel"><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><strong data-i18n="fd_sel">Offered to selected businesses after a short review.</strong></p>
       <ol><li data-i18n="fd_s1">Send a short request</li><li data-i18n="fd_s2">Get a private link to your draft</li><li data-i18n="fd_s3">Book a call if you like what you see</li></ol>
     </div>
     <div class="draft-box">
@@ -695,7 +699,8 @@
     "f_success_p": "We'll review your project details and get back to you within one business day. If it looks like a good fit, you'll get a link to book a call.",
     "faq_h2": "Good to know",
     "fd_h2": "See your new website before you decide.",
-    "fd_p": "Tell us about your business and we design a first draft of your new homepage, with your name, your content and your colours. You get it as a private link. No cost and no commitment. Offered to selected businesses after a short review.",
+    "fd_p": "Tell us about your business and we design a first draft of your new homepage, with your name, your content and your colours. You get it as a private link. No cost and no commitment.",
+    "fd_sel": "Offered to selected businesses after a short review.",
     "fd_s1": "Send a short request",
     "fd_s2": "Get a private link to your draft",
     "fd_s3": "Book a call if you like what you see",
@@ -761,7 +766,8 @@
     "f_success_p": "Vi går igenom era uppgifter och återkommer inom en arbetsdag. Om det verkar passa får ni en länk för att boka ett samtal.",
     "faq_h2": "Bra att veta",
     "fd_h2": "Se er nya hemsida innan ni bestämmer er.",
-    "fd_p": "Berätta om ert företag så designar vi ett första utkast av er nya startsida, med ert namn, ert innehåll och era färger. Ni får det som en privat länk. Det kostar ingenting och ni binder er inte till något. Erbjuds utvalda företag efter en kort genomgång.",
+    "fd_p": "Berätta om ert företag så designar vi ett första utkast av er nya startsida, med ert namn, ert innehåll och era färger. Ni får det som en privat länk. Det kostar ingenting och ni binder er inte till något.",
+    "fd_sel": "Erbjuds utvalda företag efter en kort genomgång.",
     "fd_s1": "Skicka en kort förfrågan",
     "fd_s2": "Få en privat länk till ert utkast",
     "fd_s3": "Boka ett samtal om ni gillar det ni ser",
@@ -827,7 +833,8 @@
     "f_success_p": "เราจะตรวจสอบรายละเอียดโปรเจกต์และติดต่อกลับภายในหนึ่งวันทำการ หากเหมาะสม คุณจะได้รับลิงก์สำหรับนัดเวลาคุย",
     "faq_h2": "สิ่งที่ควรรู้",
     "fd_h2": "ดูเว็บไซต์ใหม่ของคุณก่อนตัดสินใจ",
-    "fd_p": "เล่าเกี่ยวกับธุรกิจของคุณ แล้วเราจะออกแบบแบบร่างแรกของหน้าแรกเว็บไซต์ใหม่ พร้อมชื่อ เนื้อหา และสีของคุณ คุณจะได้รับเป็นลิงก์ส่วนตัว ไม่มีค่าใช้จ่ายและไม่มีข้อผูกมัด สำหรับธุรกิจที่ได้รับการคัดเลือกหลังการพิจารณาเบื้องต้น",
+    "fd_p": "เล่าเกี่ยวกับธุรกิจของคุณ แล้วเราจะออกแบบแบบร่างแรกของหน้าแรกเว็บไซต์ใหม่ พร้อมชื่อ เนื้อหา และสีของคุณ คุณจะได้รับเป็นลิงก์ส่วนตัว ไม่มีค่าใช้จ่ายและไม่มีข้อผูกมัด",
+    "fd_sel": "สำหรับธุรกิจที่ได้รับการคัดเลือกหลังการพิจารณาเบื้องต้น",
     "fd_s1": "ส่งคำขอสั้นๆ",
     "fd_s2": "รับลิงก์ส่วนตัวไปยังแบบร่างของคุณ",
     "fd_s3": "นัดคุยหากคุณชอบสิ่งที่เห็น",
