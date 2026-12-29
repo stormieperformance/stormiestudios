@@ -200,7 +200,7 @@
   .hero-h > * { white-space: nowrap; }
   .hero-inv { position: absolute; inset: 0; clip-path: polygon(calc(var(--l) + var(--bw)) 0, 100% 0, 100% 100%, var(--l) 100%, calc(var(--l) + var(--bw) * 0.707) 43.9%, calc(var(--l) + var(--bw) * 0.576) 44.3%); }
   .hero-inv .hero-h { color: var(--bg); }
-  .hero-side { position: absolute; left: 48px; bottom: clamp(36px, 7vh, 64px); max-width: 480px; }
+  .hero-side { position: absolute; left: 48px; bottom: clamp(36px, 7vh, 64px); max-width: 520px; }
 
   /* ============ WORK: one project among more to come ============ */
   .work { padding-top: clamp(72px, 8vw, 120px); }
@@ -307,6 +307,24 @@
   .home .draft .go-dark .go-knob { background: #fff; }
   .band { height: calc(var(--slant) + clamp(16px, 1.6vw, 26px)); background: #ff4d1c; clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); }
   .home .faq { padding-top: clamp(40px, 5vw, 80px); }
+  /* ============ WORDS: a running strip that comes out of the bolt ============ */
+  .cut { --hf: clamp(40px, 9.1vw, 158px); --lh: 0.95; height: max(min(78vh, 800px), calc(var(--hf) * var(--lh) * 2 + 400px)); }
+  :lang(sv) .cut { --hf: clamp(34px, 5.9vw, 104px); }
+  :lang(th) .cut { --hf: clamp(34px, 7vw, 120px); --lh: 1.35; }
+  .words { position: absolute; left: -4px; right: 0; top: calc(clamp(44px, 11cqh, 96px) + var(--hf) * var(--lh) * 2 + clamp(22px, 4.6cqh, 44px)); height: 60px; display: flex; align-items: center; overflow: hidden; background: var(--bg); border: solid var(--accent); border-width: 3px 0; }
+  .words-run { display: flex; flex: none; animation: words 44s linear infinite; }
+  .words-set { display: flex; flex: none; align-items: center; }
+  .words-set span { padding: 0 24px; color: var(--text); font-size: 23px; line-height: 1; font-weight: 700; font-stretch: 118%; letter-spacing: -0.015em; white-space: nowrap; }
+  .words-set svg { flex: none; width: 11px; height: 26px; overflow: visible; fill: var(--accent); stroke: var(--accent); stroke-width: 12; }
+  .words:hover .words-run { animation-play-state: paused; }
+  @keyframes words { to { transform: translateX(-50%); } }
+  @media (max-width: 900px) {
+    .cut, :lang(sv) .cut, :lang(th) .cut { height: clamp(312px, 84vw, 600px); }
+    .words { top: auto; bottom: 14px; height: clamp(42px, 8vw, 58px); }
+    .words-set span { font-size: clamp(17px, 2.9vw, 23px); padding: 0 16px; }
+    .words-set svg { width: 8px; height: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .words-run { animation: none; } }
 </style>
 </head>
 <body class="home" data-theme="c">
@@ -354,6 +372,7 @@
 <section class="hero strike">
   <div class="cut">
     <div class="cut-in">
+      <div class="words"><div class="words-run"><div class="words-set"><span data-i18n="mw1">Design</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw2">Development</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw5">SEO</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw3">Hosting</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw4">Security</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw6">Support</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg></div><div class="words-set" aria-hidden="true"><span data-i18n="mw1">Design</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw2">Development</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw5">SEO</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw3">Hosting</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw4">Security</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw6">Support</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg></div><div class="words-set" aria-hidden="true"><span data-i18n="mw1">Design</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw2">Development</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw5">SEO</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw3">Hosting</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw4">Security</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw6">Support</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg></div><div class="words-set" aria-hidden="true"><span data-i18n="mw1">Design</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw2">Development</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw5">SEO</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw3">Hosting</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw4">Security</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><span data-i18n="mw6">Support</span><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg></div></div></div>
       <div class="cut-dark"></div>
       <svg class="cut-bolt" viewBox="0 0 92 212" preserveAspectRatio="none" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg>
       <h1 class="hero-h"><span data-i18n="hero_h1_1">Custom websites.</span><br><span data-i18n="hero_h1_2">Built to perform.</span></h1>
@@ -711,6 +730,12 @@
   // ---------- Page-specific translations (merged with shared nav/footer strings in nav.js) ----------
   window.PAGE_I18N = {
   "en": {
+    "mw1": "Design",
+    "mw2": "Development",
+    "mw3": "Hosting",
+    "mw4": "Security",
+    "mw5": "SEO",
+    "mw6": "Support",
     "cp_t1": "Classes",
     "cp_t2": "News",
     "cp_c1": "Before, one general text for everyone. Now, each class has its own card, and beginners can see where to start.",
@@ -782,6 +807,12 @@
     "f_more": "Add details (optional)"
   },
   "sv": {
+    "mw1": "Design",
+    "mw2": "Utveckling",
+    "mw3": "Hosting",
+    "mw4": "Säkerhet",
+    "mw5": "SEO",
+    "mw6": "Support",
     "cp_t1": "Pass",
     "cp_t2": "Nyheter",
     "cp_c1": "Förut en allmän text för alla. Nu har varje pass sitt eget kort, och nybörjare ser var de ska börja.",
@@ -853,6 +884,12 @@
     "f_more": "Lägg till detaljer (valfritt)"
   },
   "th": {
+    "mw1": "ออกแบบ",
+    "mw2": "พัฒนา",
+    "mw3": "โฮสติ้ง",
+    "mw4": "ความปลอดภัย",
+    "mw5": "SEO",
+    "mw6": "ซัพพอร์ต",
     "cp_t1": "คลาส",
     "cp_t2": "ข่าวสาร",
     "cp_c1": "เมื่อก่อนมีข้อความทั่วไปสำหรับทุกคน ตอนนี้แต่ละคลาสมีการ์ดของตัวเอง และผู้เริ่มต้นเห็นว่าควรเริ่มตรงไหน",
