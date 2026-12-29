@@ -333,6 +333,100 @@
   .title-tab svg { position: absolute; top: 0; right: 0; height: 100%; width: var(--tb); fill: var(--accent); }
   .home .title-tab .work-title { position: relative; margin: 0 !important; color: var(--bg); font-size: clamp(34px, 5.6vw, 84px); line-height: 1; white-space: nowrap; }
   @media (max-width: 900px) { .title-bar { margin-left: -20px; margin-right: -20px; } .title-tab { padding-left: 20px; } }
+  /* ============ FILMS ============ */
+  .shot video, .demo-screen video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .demo-screen { position: relative; }
+  .demo-screen video { height: auto; flex: none; }
+  .vp { position: absolute; right: 12px; bottom: 12px; z-index: 3; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(11,11,11,0.72); cursor: pointer; display: grid; place-items: center; transition: background 0.2s, scale 0.25s cubic-bezier(0.3, 1.45, 0.4, 1); }
+  .vp:hover { background: var(--accent); } .vp:active { scale: 0.88; }
+  .vp:focus-visible { border-radius: 50% !important; }
+  .vp svg { width: 20px; height: 20px; fill: #fff; } .vp-b, .vp.is-off .vp-a { display: none; } .vp.is-off .vp-b { display: block; }
+  .shot-tabs { flex-wrap: wrap; }
+  .shot-tabs button svg { width: 15px; height: 15px; margin-right: 8px; vertical-align: -2px; fill: var(--accent); }
+  .shot.is-film :is(.cut-bolt, .shot-grip, .shot-range) { display: none; }
+  .shot-cap[hidden] { display: none; }
+  .flip { overflow: clip; overflow-clip-margin: 0.1em; }
+  .flip.roll { animation: roll 0.5s cubic-bezier(0.2, 0.9, 0.2, 1); }
+  @keyframes roll { from { transform: translateY(0.45em) skewY(4deg); opacity: 0; } }
+
+  /* ============ THE WEBSITE THAT BUILDS ITSELF ============ */
+  .draft-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; margin-bottom: clamp(32px, 4vw, 60px); }
+  .draft-top .draft-lead { margin: 0 0 20px; } .draft-top .draft-sel { margin: 0; }
+  .home .draft-grid { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 40px 56px; }
+  .bld-win { border-radius: 12px; overflow: hidden; background: #0b0b0b; box-shadow: 0 0 0 3px #0b0b0b, 0 40px 70px -40px rgba(0,0,0,0.55); }
+  [data-mode="dark"] .bld-win { box-shadow: 0 0 0 3px #3a3a3e; }
+  .bld-bar { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; }
+  .bld-bar i { width: 11px; height: 11px; border-radius: 50%; background: #55555a; } .bld-bar i:first-child { background: var(--accent); }
+  .bld-bar span { margin-left: 12px; color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bld-view { --x: 128; --bw: 43.4cqh; position: relative; container-type: size; aspect-ratio: 1.6; overflow: hidden; background: #f3f3f4; --dk: #17181c; }
+  .bld-view > * { --l: calc(var(--x) * 1cqw - var(--bw) / 2); }
+  .bld-view[data-pal="1"] { --b: #ffd23f; --i: #1a1408; --pop: #f2542d; } .bld-view[data-pal="2"] { --b: #f8cfda; --i: #3f1026; --pop: #b3234f; } .bld-view[data-pal="3"] { --b: #123c34; --i: #eef7f0; --pop: #ffb454; }
+  .wire { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #8d8d94; stroke-width: 0.45; }
+  .site { position: absolute; inset: 0; background: var(--b); color: var(--i); clip-path: polygon(-20% 0, calc(var(--l) + var(--bw)) 0, calc(var(--l) + var(--bw) * 0.36) 52.8%, calc(var(--l) + var(--bw) * 0.5) 53.5%, var(--l) 100%, -20% 100%); }
+  .site-nav { position: absolute; inset: 4.4cqw 4.6cqw auto; display: flex; justify-content: space-between; align-items: center; font-size: 2.7cqw; line-height: 1.2; }
+  .site-nav b { font-weight: 750; max-width: 60cqw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .site-nav span { display: flex; gap: 2.6cqw; } .site-nav i { width: 6cqw; height: 0.7cqw; background: var(--i); }
+  .site-h { position: absolute; left: 4.6cqw; top: 15cqw; width: 49cqw; font-size: 7.6cqw; line-height: 1; }
+  .site-b { position: absolute; left: 4.6cqw; top: 42.5cqw; padding: 1.5cqw 3cqw; background: var(--i); color: var(--b); font-size: 2.2cqw; line-height: 1.2; font-weight: 700; border-radius: 9cqw; }
+  .art { position: absolute; right: 3cqw; top: 8cqw; width: 41cqw; height: 41cqw; display: none; overflow: visible; }
+  .site-cards { position: absolute; left: 4.6cqw; right: 4.6cqw; top: 53cqw; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; } .site-cards i { height: 20cqw; background: var(--i); opacity: 0.16; border-radius: 1cqw 1cqw 0 0; } .site-cards i:nth-child(2) { background: var(--pop); opacity: 1; }
+  [data-type="cafe"] .art-cafe, [data-type="salon"] .art-salon, [data-type="build"] .art-build { display: block; }
+  [data-type="cafe"] .site-h { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: -0.02em; }
+  [data-type="salon"] .site-h { left: 50cqw; width: 45cqw; font-weight: 320; font-stretch: 112%; letter-spacing: -0.04em; font-size: 8cqw; } [data-type="salon"] .site-b { left: 50cqw; border-radius: 0; } [data-type="salon"] .art { right: auto; left: 4.6cqw; }
+  [data-type="build"] .site-h { font-weight: 850; font-stretch: 100%; letter-spacing: -0.045em; font-size: 9.2cqw; line-height: 1.02; } [data-type="build"] .site-b { border-radius: 0.6cqw; background: var(--pop); color: #17181c; }
+  :lang(th) .site-h { line-height: 1.3 !important; font-size: 6cqw !important; letter-spacing: 0 !important; font-weight: 700 !important; font-family: inherit !important; }
+  .cut-a, .cut-b { transform-origin: 200px 200px; } .cut-a { transform: rotate(18deg); } .cut-b { transform: rotate(-18deg); }
+  .bld-ctl { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 22px; margin-top: 22px; }
+  .bld-f { flex: 1 1 200px; } .bld-f label { display: block; font-size: 15px; font-weight: 650; margin-bottom: 8px; }
+  .bld-f input { width: 100%; height: 48px; padding: 0 14px; border: 2px solid var(--text); border-radius: 4px; background: var(--bg); color: var(--text); font: inherit; font-size: 17px; }
+  .bld-f input::placeholder { color: var(--muted); opacity: 1; } .bld-f input:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; }
+  .bld-types, .bld-pals { display: flex; gap: 8px; align-items: center; min-height: 48px; } .bld-pals { gap: 16px; padding: 0 6px; }
+  .bld-types button { height: 46px; padding: 0 18px; border: 0; border-radius: 99px; background: transparent; box-shadow: inset 0 0 0 2px var(--line); color: var(--text); font: inherit; font-size: 16px; font-weight: 650; cursor: pointer; transition: box-shadow 0.2s, background 0.2s, scale 0.25s cubic-bezier(0.3, 1.45, 0.4, 1); }
+  .bld-types button:hover { box-shadow: inset 0 0 0 2px var(--text); } .bld-types button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .bld-pals button { width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer; transition: scale 0.25s cubic-bezier(0.3, 1.45, 0.4, 1); } .bld-pals button:hover { scale: 1.12; } .bld :is(.bld-types, .bld-pals) button:active { scale: 0.9; }
+  .bld-pals button:nth-child(1) { background: linear-gradient(115deg, #ffd23f 50%, #f2542d 50%); } .bld-pals button:nth-child(2) { background: linear-gradient(115deg, #f8cfda 50%, #b3234f 50%); } .bld-pals button:nth-child(3) { background: linear-gradient(115deg, #123c34 50%, #ffb454 50%); }
+  .bld-pals button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--text); } .bld :is(.bld-types, .bld-pals) button:focus-visible { border-radius: 99px; }
+  .bld-note { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+
+  /* ============ FAQ ROWS ============ */
+  .faq { interpolate-size: allow-keywords; }
+  .faq summary { position: relative; z-index: 0; font-size: clamp(19px, 1.7vw, 24px); padding: clamp(20px, 1.9vw, 28px) 0; letter-spacing: -0.01em; transition: padding 0.35s cubic-bezier(0.2, 0.9, 0.2, 1), color 0.2s; }
+  .faq summary::before { content: ''; position: absolute; inset: 0 -26px 0 -20px; z-index: -1; background: var(--text); clip-path: polygon(0 0, 0 0, -20px 100%, 0 100%); transition: clip-path 0.4s cubic-bezier(0.6, 0, 0.1, 1); }
+  .faq summary::after { color: var(--accent); font-weight: 700; }
+  .faq details::details-content { block-size: 0; overflow: clip; transition: block-size 0.4s cubic-bezier(0.2, 0.9, 0.2, 1), content-visibility 0.4s allow-discrete; }
+  .faq details[open]::details-content { block-size: auto; }
+  .faq details p { padding-top: 6px; }
+  @media (hover: hover) { .faq summary:hover { color: var(--bg); padding-left: 8px; } .faq summary:hover::before { clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); } }
+
+  /* ============ CONTACT: the bolt charges ============ */
+  .charge { --c: 0; display: block; width: auto; height: clamp(180px, 21vw, 300px); margin-top: 36px; overflow: visible; }
+  .charge-out { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+  .charge-in { fill: var(--accent); } #chg rect { transform-origin: 0 100%; transform: scaleY(var(--c)); transition: transform 0.7s cubic-bezier(0.3, 1.2, 0.4, 1); }
+  @media (max-width: 900px) { .charge { display: none; } .draft-top { grid-template-columns: minmax(0, 1fr); } .home .draft-grid { grid-template-columns: minmax(0, 1fr); } .bld-bar { height: 34px; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero.strike .cut-bolt { animation: glow 0.9s ease-out 1.2s backwards; }
+    @keyframes glow { 0% { fill: var(--accent); } 12% { fill: #ffe3b8; } 100% { fill: var(--accent); } }
+    .bld-view.run { animation: build 1.35s cubic-bezier(0.6, 0, 0.2, 1) 1.05s backwards; }
+    @keyframes build { from { --x: -28; } }
+    .run .wire path { stroke-dasharray: 1; animation: draw 0.7s ease-out backwards; } .run .wire path:nth-child(n+3) { animation-delay: 0.12s; } .run .wire path:nth-child(n+5) { animation-delay: 0.26s; } .run .wire path:nth-child(7) { animation-delay: 0.38s; }
+    @keyframes draw { from { stroke-dashoffset: 1; } }
+    .run .art { animation: pop 0.75s cubic-bezier(0.2, 1.5, 0.4, 1) 1.85s backwards; } @keyframes pop { from { transform: scale(0.72) rotate(-9deg); } }
+    .run .site-b { animation: popb 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) 2.2s backwards; } @keyframes popb { from { transform: scale(0); } }
+    .steam path { stroke-dasharray: 40 100; animation: steam 2.4s linear infinite; } .steam path:nth-child(2) { animation-delay: -0.8s; } .steam path:nth-child(3) { animation-delay: -1.6s; }
+    @keyframes steam { from { stroke-dashoffset: 40; } to { stroke-dashoffset: -100; } }
+    .run .cut-a { animation: sa 0.9s ease-in-out 2.3s 3; } .run .cut-b { animation: sb 0.9s ease-in-out 2.3s 3; } @keyframes sa { 50% { transform: rotate(31deg); } } @keyframes sb { 50% { transform: rotate(-31deg); } }
+    .run .roof { animation: roof 1.2s cubic-bezier(0.5, 0, 0.2, 1) 2s backwards; } @keyframes roof { from { transform: translateY(-130px); } }
+    .run .lamps { animation: lamps 0.5s steps(3) 3.2s backwards; } @keyframes lamps { from { fill: #c9c9cf; } }
+    .charge-out { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(0.6, 0, 0.2, 1); } .drawn .charge-out { stroke-dashoffset: 0; }
+    .charge.full { animation: zap 0.5s ease-out 0.5s; } @keyframes zap { 20% { transform: scale(1.08) rotate(3deg); filter: brightness(1.6); } 55% { transform: scale(0.98) rotate(-2deg); } }
+    @supports (animation-timeline: view()) {
+      .title-bar { overflow: clip; }
+      .title-tab { animation: tabin linear both; animation-timeline: view(); animation-range: cover 0% cover 26%; } @keyframes tabin { from { transform: translateX(-100%); } }
+      .band { animation: tabin linear both; animation-timeline: view(); animation-range: cover 0% cover 26%; }
+      .demo-phone { animation: phone linear both; animation-timeline: view(); animation-range: cover 0% cover 42%; } @keyframes phone { from { transform: translateY(110px) rotate(11deg); } }
+    }
+  }
 </style>
 </head>
 <body class="home" data-theme="c">
@@ -404,6 +498,7 @@
         <div class="shot-tabs" role="group" aria-label="Masters Gym">
           <button type="button" aria-pressed="true" data-show="1" data-i18n="cp_t1">Classes</button>
           <button type="button" aria-pressed="false" data-show="2" data-i18n="cp_t2">News</button>
+          <button type="button" aria-pressed="false" data-show="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span data-i18n="cp_t3">Watch the film</span></button>
         </div>
         <div class="shot" id="shot">
           <div class="shot-in">
@@ -415,6 +510,7 @@
               <img src="cmp-news-old.jpg" width="1417" height="886" loading="lazy" alt="The old news page: dates and headlines scattered on a plain background">
               <img class="shot-new" src="cmp-news-new.jpg" width="1130" height="706" loading="lazy" alt="The new news page: cards with pictures, categories and dates">
             </div>
+            <div class="pair" data-pair="3" hidden><video data-film="mg-film" src="mg-film-en.mp4" poster="mg-film-en.jpg" width="1120" height="700" muted loop playsinline preload="none" aria-label="Film: scrolling through the new Masters Gym website"></video><button type="button" class="vp" data-vp aria-label="Pause film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="vp-a" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="vp-b" d="M8 4.5v15l12-7.5z"/></svg></button></div>
             <svg class="cut-bolt" viewBox="0 0 92 212" preserveAspectRatio="none" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg>
             <span class="shot-grip" aria-hidden="true"><svg width="22" height="14" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 2 8l6 6M18 2l6 6-6 6"/></svg></span>
             <input class="shot-range" type="range" min="0" max="100" value="64" aria-label="Compare the old and new Masters Gym website">
@@ -422,6 +518,7 @@
         </div>
         <div class="shot-cap"><span data-i18n="st_new">New site</span><span data-i18n="st_old">Old site</span></div>
         <p class="shot-note" data-note="1" data-i18n="cp_c1">Before, one general text for everyone. Now, each class has its own card, and beginners can see where to start.</p>
+        <p class="shot-note" data-note="3" data-i18n="cp_c3" hidden>Filmed on the real site. This is what a visitor sees.</p>
         <p class="shot-note" data-note="2" data-i18n="cp_c2" hidden>Before, headlines scattered over the page. Now, pictures and categories, posted by the club itself.</p>
       </div>
       <ul class="names">
@@ -433,7 +530,7 @@
             <a class="link" href="https://mastersgym.se/" target="_blank" rel="noopener noreferrer"><span data-i18n="fw_preview_link">Visit mastersgym.se</span></a>
           </div>
         </li>
-        <li><a class="next" href="#draft"><p class="name" data-i18n="fw_yours">Your business?</p><span class="link" data-i18n="fw_yours_cta">Get a free first draft of your new homepage</span></a></li>
+        <li><a class="next" href="#draft"><p class="name flip" id="yours" data-i18n="fw_yours">Your business?</p><span class="link" data-i18n="fw_yours_cta">Get a free first draft of your new homepage</span></a></li>
       </ul>
     </div>
   </div>
@@ -461,21 +558,46 @@
       <div class="demo-phone" id="demoPhone">
         <div class="demo-screen">
           <div class="demo-banner" aria-hidden="true"><div><p><span id="demoOut"></span><b>&rarr;</b></p></div></div>
-          <img id="demoImg" src="mg-phone-en.jpg" width="780" height="1520" loading="lazy" alt="The Masters Gym website on a phone">
+          <video id="demoVid" data-film="mg-phone" src="mg-phone-en.mp4" poster="mg-phone-en.jpg" width="624" height="1168" muted loop playsinline preload="none" aria-label="The Masters Gym website on a phone"></video><button type="button" class="vp" data-vp aria-label="Pause film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="vp-a" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="vp-b" d="M8 4.5v15l12-7.5z"/></svg></button>
         </div>
       </div>
-      <figcaption><span data-i18n="dm_cap">The phone shows the real Masters Gym site. The editor is a simplified version of theirs.</span> <a class="link" href="masters-gym-case.html"><span data-i18n="wk_case">See the full case</span></a></figcaption>
+      <figcaption><span data-i18n="dm_cap">Filmed on the real Masters Gym site. The editor is a simplified version of theirs.</span> <a class="link" href="masters-gym-case.html"><span data-i18n="wk_case">See the full case</span></a></figcaption>
     </figure>
   </div>
 </section>
 
 <section id="draft" class="draft">
-  <div class="wrap draft-grid">
-    <div>
+  <div class="wrap">
+    <div class="draft-top">
       <h2 data-i18n="fd_h2">See your new website before you decide.</h2>
-      <p class="draft-lead" data-i18n="fd_p">Tell us about your business and we design a first draft of your new homepage, with your name, your content and your colours. You get it as a private link. No cost and no commitment.</p>
-      <p class="draft-sel"><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><strong data-i18n="fd_sel">Offered to selected businesses after a short review.</strong></p>
-      <ol><li data-i18n="fd_s1">Send a short request</li><li data-i18n="fd_s2">Get a private link to your draft</li><li data-i18n="fd_s3">Book a call if you like what you see</li></ol>
+      <div>
+        <p class="draft-lead" data-i18n="fd_p">We design a first draft of your homepage, with your name and your colours. You get a private link. No cost, no commitment.</p>
+        <p class="draft-sel"><svg viewBox="0 0 92 212" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg><strong data-i18n="fd_sel">Offered to selected businesses after a short review.</strong></p>
+      </div>
+    </div>
+    <div class="draft-grid">
+    <div class="bld" id="bld">
+      <div class="bld-win" aria-hidden="true">
+        <div class="bld-bar"><i></i><i></i><i></i><span class="bld-name"></span></div>
+        <div class="bld-view" data-type="cafe" data-pal="1">
+          <svg class="wire" viewBox="0 0 160 100" preserveAspectRatio="none"><path pathLength="1" d="M7 6h26v5H7z"/><path pathLength="1" d="M118 7h9M132 7h9M146 7h9"/><path pathLength="1" d="M7 26h66v9H7z"/><path pathLength="1" d="M7 40h50v9H7z"/><path pathLength="1" d="M7 58h24v9H7z"/><path pathLength="1" d="M88 18h64v54H88zM88 18l64 54M152 18 88 72"/><path pathLength="1" d="M7 82h46v24H7zM57 82h46v24H57zM107 82h46v24h-46z"/></svg>
+          <div class="site">
+            <div class="site-nav"><b class="bld-name"></b><span><i></i><i></i><i></i></span></div>
+            <p class="site-h"></p><span class="site-b"></span>
+            <svg class="art art-cafe" viewBox="0 0 400 400"><circle cx="200" cy="200" r="180" fill="var(--pop)"/><g class="steam" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"><path d="M150 128c-18-20 18-36 0-58"/><path d="M200 128c-18-24 18-44 0-72"/><path d="M250 128c-18-20 18-36 0-58"/></g><ellipse cx="200" cy="322" rx="158" ry="20" fill="var(--dk)"/><path d="M300 194h24a36 36 0 0 1 0 74h-36" fill="none" stroke="#fff" stroke-width="19"/><path d="M94 170h212v56c0 62-44 90-106 90S94 288 94 226z" fill="#fff"/><path d="M252 180h54v46c0 50-28 77-72 87 14-30 18-70 18-133z" fill="#000" opacity=".09"/><ellipse cx="200" cy="170" rx="106" ry="23" fill="#fff"/><ellipse cx="200" cy="172" rx="93" ry="17" fill="#4a2412"/><path d="M200 183c-26-6-36-12-28-17 8-4 22-2 28 4 6-6 20-8 28-4 8 5-2 11-28 17z" fill="#f3d9b8"/></svg>
+            <svg class="art art-salon" viewBox="0 0 400 400"><circle cx="200" cy="200" r="180" fill="var(--pop)"/><g transform="rotate(24 200 200)"><g class="cut-a"><path d="M187 206 193 34q7-22 14 0l6 172z" fill="#fff"/><path d="M190 200h20l-3 84h-14z" fill="var(--dk)"/><circle cx="200" cy="316" r="33" fill="none" stroke="var(--dk)" stroke-width="17"/></g><g class="cut-b"><path d="M187 206 193 34q7-22 14 0l6 172z" fill="#ffe9ef"/><path d="M190 200h20l-3 84h-14z" fill="var(--dk)"/><circle cx="200" cy="316" r="33" fill="none" stroke="var(--dk)" stroke-width="17"/></g><circle cx="200" cy="200" r="10" fill="var(--dk)"/></g></svg>
+            <svg class="art art-build" viewBox="0 0 400 400"><circle cx="200" cy="200" r="180" fill="var(--pop)"/><path d="M40 336h320v14H40z" fill="var(--dk)"/><path d="M104 198h192v138H104z" fill="#fff"/><path d="M240 198h56v138h-56z" fill="#000" opacity=".08"/><path d="M178 262h44v74h-44z" fill="var(--dk)"/><g class="lamps" fill="#ffd23f"><path d="M124 222h38v38h-38z"/><path d="M238 222h38v38h-38z"/></g><g class="roof"><path d="M200-120V84M200 84 120 190M200 84l80 106" fill="none" stroke="var(--dk)" stroke-width="5"/><circle cx="200" cy="84" r="10" fill="var(--dk)"/><path d="M200 104 78 204h244z" fill="var(--dk)"/></g></svg>
+            <div class="site-cards"><i></i><i></i><i></i></div>
+          </div>
+          <svg class="cut-bolt" viewBox="0 0 92 212" preserveAspectRatio="none"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg>
+        </div>
+      </div>
+      <div class="bld-ctl">
+        <div class="bld-f"><label for="bldName" data-i18n="bd_name">Try it with your name</label><input id="bldName" type="text" maxlength="26" autocomplete="off"></div>
+        <div class="bld-types" role="group" aria-label="Type of business"><button type="button" data-t="cafe" aria-pressed="true" data-i18n="bd_t1">Café</button><button type="button" data-t="salon" aria-pressed="false" data-i18n="bd_t2">Salon</button><button type="button" data-t="build" aria-pressed="false" data-i18n="bd_t3">Builder</button></div>
+        <div class="bld-pals" role="group" aria-label="Colours"><button type="button" data-p="1" aria-pressed="true" aria-label="Yellow and red"></button><button type="button" data-p="2" aria-pressed="false" aria-label="Pink and wine red"></button><button type="button" data-p="3" aria-pressed="false" aria-label="Green and amber"></button></div>
+      </div>
+      <p class="bld-note" data-i18n="bd_note">A quick illustration. Your real draft is designed by us, for your business.</p>
     </div>
     <div class="draft-box">
       <form id="draftForm" novalidate>
@@ -498,6 +620,7 @@
       </div>
     </div>
   </div>
+</div>
 </section>
 
 <div class="band" aria-hidden="true"></div>
@@ -521,6 +644,7 @@
       <h2 data-i18n="contact_h2">Rather talk first?</h2>
       <p data-i18n="contact_sub">Write a line or two about what you need. You get a reply within one business day.</p>
       <p><span data-i18n="contact_or">Or email</span> <a class="link" href="mailto:hello@stormiestudios.com">hello@stormiestudios.com</a></p>
+      <svg class="charge" id="charge" viewBox="-4 -6 100 224" aria-hidden="true"><defs><clipPath id="chg"><rect x="-4" y="-6" width="100" height="224"/></clipPath></defs><g clip-path="url(#chg)"><polygon class="charge-in" points="92,0 29,112 41,113 0,212 65,93 53,94"/></g><polygon class="charge-out" pathLength="1" points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg>
     </div>
     <div>
       <form id="contactForm" novalidate>
@@ -652,14 +776,26 @@
   // Before/after picture: the slider moves the bolt.
   (function () {
     const shot = document.querySelector('.shot-in'), range = shot.querySelector('.shot-range');
-    range.addEventListener('input', () => shot.style.setProperty('--x', range.value));
+    range.addEventListener('input', () => { sweepStop(); shot.style.setProperty('--x', range.value); });
+    // shows how it works once: the bolt sweeps over the picture by itself
+    let sweep = 0; function sweepStop() { cancelAnimationFrame(sweep); }
+    shot.addEventListener('pointerdown', sweepStop);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver((es, o) => {
+      if (!es[0].isIntersecting) return; o.disconnect(); const t0 = performance.now(), stops = [64, 18, 90, 64], ms = 1150;
+      (function step(t) {
+        const u = Math.max(0, t - t0 - 350) / ms, k = Math.min(2, Math.floor(u)), f = Math.min(1, u - k), e = f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
+        const v = stops[k] + (stops[k + 1] - stops[k]) * e; shot.style.setProperty('--x', v.toFixed(2)); range.value = v;
+        if (u < 3) sweep = requestAnimationFrame(step);
+      })(t0);
+    }, { threshold: 0.65 }).observe(shot);
     const box = document.getElementById('shot'), tabs = [...document.querySelectorAll('.shot-tabs button')];
     tabs.forEach(t => t.addEventListener('click', () => {
       const n = t.dataset.show;
       tabs.forEach(o => o.setAttribute('aria-pressed', o === t));
       document.querySelectorAll('[data-pair]').forEach(e => { e.hidden = e.dataset.pair !== n; });
       document.querySelectorAll('[data-note]').forEach(e => { e.hidden = e.dataset.note !== n; });
-      range.value = 64; shot.style.removeProperty('--x');
+      sweepStop(); range.value = 64; shot.style.removeProperty('--x');
+      box.classList.toggle('is-film', n === '3'); box.parentNode.querySelector('.shot-cap').hidden = n === '3';
       box.classList.remove('strike'); void box.offsetWidth; box.classList.add('strike');
     }));
   })();
@@ -675,13 +811,103 @@
   function demoLang(lang) {
     if (!demoTouched) demoText.value = DEMO[lang] || DEMO.en;
     if (demoPhone.classList.contains('is-live')) demoSet(true);
-    const img = document.getElementById('demoImg'), src = img.getAttribute('src').replace(/mg-phone-\w+/, 'mg-phone-' + (lang === 'sv' ? 'sv' : 'en'));
-    if (img.getAttribute('src') !== src) img.setAttribute('src', src);
   }
   demoForm.addEventListener('submit', e => { e.preventDefault(); demoTouched = true; demoSet(!demoForm.classList.contains('is-live')); });
   demoText.addEventListener('input', () => { demoTouched = true; if (demoForm.classList.contains('is-live')) demoSet(true); });
   // plays once by itself when it comes into view, unless the visitor got there first
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => { if (!demoTouched) demoSet(true); }, 1500); } }, { threshold: 0.6 }).observe(demoPhone);
+
+  // ---------- Things that move ----------
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = id => document.getElementById(id);
+  const inView = (el, fn, th) => new IntersectionObserver(es => es.forEach(e => fn(e.isIntersecting)), { threshold: th || 0.35 }).observe(el);
+
+  // Films: play only while visible, and can be paused.
+  document.querySelectorAll('video[data-film]').forEach(v => {
+    const b = v.parentNode.querySelector('[data-vp]'); let off = still, seen = false;
+    const go = () => { b.classList.toggle('is-off', off); if (seen && !off) v.play().catch(() => {}); else v.pause(); };
+    b.addEventListener('click', e => { e.preventDefault(); off = !off; go(); });
+    inView(v, s => { seen = s; go(); }, 0.25); go();
+  });
+  function filmLang(lang) {
+    const l = lang === 'sv' ? 'sv' : 'en';
+    document.querySelectorAll('video[data-film]').forEach(v => {
+      const src = v.getAttribute('src').replace(/-(en|sv)\.mp4/, '-' + l + '.mp4');
+      if (v.getAttribute('src') !== src) { v.poster = v.getAttribute('poster').replace(/-(en|sv)\.jpg/, '-' + l + '.jpg'); const p = !v.paused; v.src = src; if (p) v.play().catch(() => {}); }
+    });
+  }
+
+  // Hero: the bolt follows the pointer and cuts the headline where you are; scrolling pushes it aside.
+  (function () {
+    const cut = document.querySelector('.cut'), el = cut.querySelector('.cut-in'); if (still) return;
+    let base = 71, x = null, ptr = null, raf = 0, ready = false;
+    const rest = () => { el.style.removeProperty('--x'); base = parseFloat(getComputedStyle(el).getPropertyValue('--x')) || 71; x = base; };
+    const tick = () => {
+      const s = Math.min(1, scrollY / cut.offsetHeight), want = Math.max(24, (ptr === null ? base : ptr) - s * 26);
+      x += (want - x) * 0.1; el.style.setProperty('--x', x.toFixed(2));
+      raf = Math.abs(want - x) > 0.05 ? requestAnimationFrame(tick) : 0;
+    };
+    const wake = () => { if (ready && !raf) raf = requestAnimationFrame(tick); };
+    setTimeout(() => { rest(); ready = true; wake(); }, 1450);
+    addEventListener('resize', () => { if (ready) { rest(); wake(); } });
+    addEventListener('scroll', () => { if (scrollY < innerHeight * 1.2) wake(); }, { passive: true });
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      cut.addEventListener('pointermove', e => { const r = cut.getBoundingClientRect(); ptr = Math.max(20, Math.min(88, (e.clientX - r.left) / r.width * 100)); wake(); });
+      cut.addEventListener('pointerleave', () => { ptr = null; wake(); });
+    }
+  })();
+
+  // "Your business?" runs through a few trades when it comes into view.
+  const YOURS = { en: ['Your restaurant?', 'Your salon?', 'Your club?', 'Your shop?', 'Your business?'], sv: ['Er restaurang?', 'Er salong?', 'Er klubb?', 'Er butik?', 'Ert företag?'], th: ['ร้านอาหารของคุณ?', 'ร้านทำผมของคุณ?', 'สโมสรของคุณ?', 'ร้านค้าของคุณ?', 'ธุรกิจของคุณ?'] };
+  (function () {
+    const el = $('yours'); let t = 0; if (still) return;
+    inView(el, s => {
+      clearInterval(t); if (!s) return; let i = 0;
+      t = setInterval(() => { const w = YOURS[document.documentElement.lang] || YOURS.en; el.textContent = w[i++]; el.classList.remove('roll'); void el.offsetWidth; el.classList.add('roll'); if (i === w.length) clearInterval(t); }, 1300);
+    }, 0.9);
+  })();
+
+  // The website that builds itself: sketch first, then the bolt turns it into a finished page.
+  const BLD = {
+    en: { name: 'Your business', cafe: ['Coffee worth getting up for', 'See the menu'], salon: ['Good hair, every day', 'Book a time'], build: ['Built to last', 'Get a quote'] },
+    sv: { name: 'Ert företag', cafe: ['Kaffe värt att gå upp för', 'Se menyn'], salon: ['Bra hår, varje dag', 'Boka tid'], build: ['Byggt för att hålla', 'Begär offert'] },
+    th: { name: 'ธุรกิจของคุณ', cafe: ['กาแฟที่คุ้มกับการตื่นเช้า', 'ดูเมนู'], salon: ['ผมสวยทุกวัน', 'จองเวลา'], build: ['สร้างให้อยู่ทนนาน', 'ขอใบเสนอราคา'] }
+  };
+  const bld = $('bld'), bView = bld.querySelector('.bld-view'), bName = $('bldName'), KINDS = ['cafe', 'salon', 'build'];
+  let bTouched = false, bPal = 0;
+  function bText() {
+    const d = BLD[document.documentElement.lang] || BLD.en, k = bView.dataset.type;
+    bName.placeholder = d.name;
+    bld.querySelectorAll('.bld-name').forEach(e => { e.textContent = bName.value.trim() || d.name; });
+    bView.querySelector('.site-h').textContent = d[k][0]; bView.querySelector('.site-b').textContent = d[k][1];
+  }
+  function bBuild(kind) {
+    if (kind) bView.dataset.type = kind;
+    bView.dataset.pal = bPal || KINDS.indexOf(bView.dataset.type) + 1;
+    bld.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === bView.dataset.type));
+    bld.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === bView.dataset.pal));
+    bText(); bView.classList.remove('run'); void bView.offsetWidth; bView.classList.add('run');
+  }
+  bld.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { bTouched = true; bBuild(b.dataset.t); }));
+  bld.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { bTouched = true; bPal = +b.dataset.p; bBuild(); }));
+  bName.addEventListener('input', () => { bTouched = true; bText(); const c = $('fdCompany'); if (!c.dataset.own) c.value = bName.value; });
+  $('fdCompany').addEventListener('input', e => { e.target.dataset.own = 1; bTouched = true; bName.value = e.target.value.slice(0, 26); bText(); });
+  (function () {
+    let t = 0, n = 0;
+    inView(bView, s => {
+      clearInterval(t); if (!s) return;
+      if (!n) { n = 1; bBuild(); }
+      if (!still) t = setInterval(() => { if (bTouched || n > 5) return clearInterval(t); bBuild(KINDS[n++ % 3]); }, 5600);
+    }, 0.4);
+  })();
+
+  // Contact: the bolt charges as the three fields are filled in.
+  (function () {
+    const c = $('charge'), f = ['cf1', 'cf2', 'cf5'].map($);
+    const set = () => { const n = f.filter(e => e.value.trim() && e.checkValidity()).length; c.style.setProperty('--c', n / 3); c.classList.toggle('full', n === 3); };
+    f.forEach(e => e.addEventListener('input', set));
+    inView(c, s => { if (s) c.classList.add('drawn'); }, 0.3);
+  })();
+  function liveLang(lang) { filmLang(lang); bText(); }
 
   document.querySelectorAll('.chip').forEach(chip => {
     chip.addEventListener('click', () => {
@@ -744,6 +970,13 @@
     "mw4": "Security",
     "mw5": "SEO",
     "mw6": "Support",
+    "cp_t3": "Watch the film",
+    "cp_c3": "Filmed on the real site. This is what a visitor sees.",
+    "bd_name": "Try it with your name",
+    "bd_t1": "Café",
+    "bd_t2": "Salon",
+    "bd_t3": "Builder",
+    "bd_note": "A quick illustration. Your real draft is designed by us, for your business.",
     "cp_t1": "Classes",
     "cp_t2": "News",
     "cp_c1": "Before, one general text for everyone. Now, each class has its own card, and beginners can see where to start.",
@@ -781,11 +1014,8 @@
     "f_success_p": "We'll review your project details and get back to you within one business day. If it looks like a good fit, you'll get a link to book a call.",
     "faq_h2": "Good to know",
     "fd_h2": "See your new website before you decide.",
-    "fd_p": "Tell us about your business and we design a first draft of your new homepage, with your name, your content and your colours. You get it as a private link. No cost and no commitment.",
+    "fd_p": "We design a first draft of your homepage, with your name and your colours. You get a private link. No cost, no commitment.",
     "fd_sel": "Offered to selected businesses after a short review.",
-    "fd_s1": "Send a short request",
-    "fd_s2": "Get a private link to your draft",
-    "fd_s3": "Book a call if you like what you see",
     "fd_site": "Current website (if you have one)",
     "fd_social": "Social media (if you use it)",
     "fd_goal": "What should your new website do for you?",
@@ -809,7 +1039,7 @@
     "dm_on": "Publish",
     "dm_off": "Take it down",
     "dm_live": "Live on the site",
-    "dm_cap": "The phone shows the real Masters Gym site. The editor is a simplified version of theirs.",
+    "dm_cap": "Filmed on the real Masters Gym site. The editor is a simplified version of theirs.",
     "contact_or": "Or email",
     "f_msg": "What do you need help with?",
     "f_more": "Add details (optional)"
@@ -821,6 +1051,13 @@
     "mw4": "Säkerhet",
     "mw5": "SEO",
     "mw6": "Support",
+    "cp_t3": "Se filmen",
+    "cp_c3": "Filmat på den riktiga sajten. Det här möter besökaren.",
+    "bd_name": "Testa med ert namn",
+    "bd_t1": "Kafé",
+    "bd_t2": "Salong",
+    "bd_t3": "Byggfirma",
+    "bd_note": "En snabb illustration. Ert riktiga utkast designar vi själva, för just ert företag.",
     "cp_t1": "Pass",
     "cp_t2": "Nyheter",
     "cp_c1": "Förut en allmän text för alla. Nu har varje pass sitt eget kort, och nybörjare ser var de ska börja.",
@@ -858,11 +1095,8 @@
     "f_success_p": "Vi går igenom era uppgifter och återkommer inom en arbetsdag. Om det verkar passa får ni en länk för att boka ett samtal.",
     "faq_h2": "Bra att veta",
     "fd_h2": "Se er nya hemsida innan ni bestämmer er.",
-    "fd_p": "Berätta om ert företag så designar vi ett första utkast av er nya startsida, med ert namn, ert innehåll och era färger. Ni får det som en privat länk. Det kostar ingenting och ni binder er inte till något.",
+    "fd_p": "Vi designar ett första utkast av er startsida, med ert namn och era färger. Ni får en privat länk. Det kostar ingenting och ni binder er inte till något.",
     "fd_sel": "Erbjuds utvalda företag efter en kort genomgång.",
-    "fd_s1": "Skicka en kort förfrågan",
-    "fd_s2": "Få en privat länk till ert utkast",
-    "fd_s3": "Boka ett samtal om ni gillar det ni ser",
     "fd_site": "Nuvarande hemsida (om ni har en)",
     "fd_social": "Sociala medier (om ni använder det)",
     "fd_goal": "Vad ska er nya hemsida göra för er?",
@@ -886,7 +1120,7 @@
     "dm_on": "Publicera",
     "dm_off": "Ta ner det",
     "dm_live": "Ute på sajten",
-    "dm_cap": "Telefonen visar Masters Gyms riktiga sajt. Redigeraren är en förenklad version av deras.",
+    "dm_cap": "Filmat på Masters Gyms riktiga sajt. Redigeraren är en förenklad version av deras.",
     "contact_or": "Eller mejla",
     "f_msg": "Vad behöver ni hjälp med?",
     "f_more": "Lägg till detaljer (valfritt)"
@@ -898,6 +1132,13 @@
     "mw4": "ความปลอดภัย",
     "mw5": "SEO",
     "mw6": "ซัพพอร์ต",
+    "cp_t3": "ดูวิดีโอ",
+    "cp_c3": "ถ่ายจากเว็บไซต์จริง นี่คือสิ่งที่ผู้เยี่ยมชมเห็น",
+    "bd_name": "ลองใส่ชื่อธุรกิจของคุณ",
+    "bd_t1": "คาเฟ่",
+    "bd_t2": "ร้านทำผม",
+    "bd_t3": "รับเหมาก่อสร้าง",
+    "bd_note": "ภาพตัวอย่างอย่างรวดเร็ว แบบร่างจริงเราออกแบบเองเพื่อธุรกิจของคุณ",
     "cp_t1": "คลาส",
     "cp_t2": "ข่าวสาร",
     "cp_c1": "เมื่อก่อนมีข้อความทั่วไปสำหรับทุกคน ตอนนี้แต่ละคลาสมีการ์ดของตัวเอง และผู้เริ่มต้นเห็นว่าควรเริ่มตรงไหน",
@@ -935,11 +1176,8 @@
     "f_success_p": "เราจะตรวจสอบรายละเอียดโปรเจกต์และติดต่อกลับภายในหนึ่งวันทำการ หากเหมาะสม คุณจะได้รับลิงก์สำหรับนัดเวลาคุย",
     "faq_h2": "สิ่งที่ควรรู้",
     "fd_h2": "ดูเว็บไซต์ใหม่ของคุณก่อนตัดสินใจ",
-    "fd_p": "เล่าเกี่ยวกับธุรกิจของคุณ แล้วเราจะออกแบบแบบร่างแรกของหน้าแรกเว็บไซต์ใหม่ พร้อมชื่อ เนื้อหา และสีของคุณ คุณจะได้รับเป็นลิงก์ส่วนตัว ไม่มีค่าใช้จ่ายและไม่มีข้อผูกมัด",
+    "fd_p": "เราออกแบบแบบร่างแรกของหน้าแรก พร้อมชื่อและสีของคุณ คุณจะได้รับลิงก์ส่วนตัว ไม่มีค่าใช้จ่ายและไม่มีข้อผูกมัด",
     "fd_sel": "สำหรับธุรกิจที่ได้รับการคัดเลือกหลังการพิจารณาเบื้องต้น",
-    "fd_s1": "ส่งคำขอสั้นๆ",
-    "fd_s2": "รับลิงก์ส่วนตัวไปยังแบบร่างของคุณ",
-    "fd_s3": "นัดคุยหากคุณชอบสิ่งที่เห็น",
     "fd_site": "เว็บไซต์ปัจจุบัน (ถ้ามี)",
     "fd_social": "โซเชียลมีเดีย (ถ้ามี)",
     "fd_goal": "คุณอยากให้เว็บไซต์ใหม่ช่วยอะไรคุณ?",
@@ -963,14 +1201,14 @@
     "dm_on": "เผยแพร่",
     "dm_off": "นำออก",
     "dm_live": "ออนไลน์บนเว็บไซต์แล้ว",
-    "dm_cap": "โทรศัพท์แสดงเว็บไซต์จริงของ Masters Gym ส่วนตัวแก้ไขเป็นเวอร์ชันแบบย่อ",
+    "dm_cap": "ถ่ายจากเว็บไซต์จริงของ Masters Gym ส่วนตัวแก้ไขเป็นเวอร์ชันแบบย่อ",
     "contact_or": "หรืออีเมล",
     "f_msg": "คุณต้องการความช่วยเหลือเรื่องอะไร?",
     "f_more": "เพิ่มรายละเอียด (ไม่บังคับ)"
   }
 };
 
-  window.onLangChange = function (lang) { renderFaqs(lang); demoLang(lang); };
+  window.onLangChange = function (lang) { renderFaqs(lang); demoLang(lang); liveLang(lang); };
 </script>
 <script src="nav.js?v=20261229c"></script>
 
