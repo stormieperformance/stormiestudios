@@ -303,12 +303,12 @@
   @media (prefers-reduced-motion: reduce) { .words-run { animation: none; } }
   /* ============ TITLE BLOCK: marks the start of the work section ============ */
   .home .work { padding-top: clamp(56px, 6vw, 96px); }
-  .title-bar { margin: 0 -48px clamp(36px, 4vw, 60px); border-bottom: 4px solid var(--text); }
-  .title-tab { --th: clamp(92px, 10.5vw, 158px); --tb: calc(var(--th) * 0.434); position: relative; display: inline-flex; align-items: center; height: var(--th); padding: 0 calc(var(--tb) + clamp(16px, 2.4vw, 40px)) 0 max(48px, calc(50vw - 672px)); vertical-align: bottom; }
-  .title-bg { position: absolute; inset: 0; background: var(--text); clip-path: polygon(0 0, 100% 0, calc(100% - var(--tb) * 0.64) 52.8%, calc(100% - var(--tb) * 0.5) 53.5%, calc(100% - var(--tb)) 100%, 0 100%); }
-  .title-tab svg { position: absolute; top: 0; right: 0; height: 100%; width: var(--tb); fill: var(--accent); }
+  .title-bar { margin: 0 -48px clamp(36px, 4vw, 60px); overflow: clip; }
+  .title-tab { position: relative; display: flex; align-items: center; gap: clamp(16px, 2vw, 32px); height: clamp(92px, 10.5vw, 158px); padding: 0 48px 0 max(48px, calc(50vw - 672px)); }
+  .title-bg { position: absolute; inset: 0; background: var(--text); }
+  .title-tab svg { position: relative; flex: none; height: 66%; width: auto; aspect-ratio: 92 / 212; fill: var(--accent); }
   .home .title-tab .work-title { position: relative; margin: 0 !important; color: var(--bg); font-size: clamp(34px, 5.6vw, 84px); line-height: 1; white-space: nowrap; }
-  @media (max-width: 900px) { .title-bar { margin-left: -20px; margin-right: -20px; } .title-tab { padding-left: 20px; } }
+  @media (max-width: 900px) { .title-bar { margin-left: -20px; margin-right: -20px; } .title-tab { padding-left: 20px; padding-right: 20px; } }
   /* ============ FILMS ============ */
   .shot video, .demo-screen video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
   .demo-screen { position: relative; }
