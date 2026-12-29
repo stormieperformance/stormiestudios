@@ -130,7 +130,8 @@
   });
 
   window.ssApplyLang = applyLang;
-  var savedLang = localStorage.getItem('ss-lang') || pageLang;
+  // A link to a Swedish page always opens in Swedish, whatever was chosen earlier.
+  var savedLang = pageLang === 'sv' ? 'sv' : (localStorage.getItem('ss-lang') || pageLang);
   if ((savedLang === 'en' || savedLang === 'sv') && savedLang !== pageLang) {
     var redirect = altUrl(savedLang);
     if (redirect) { location.replace(redirect); return; }

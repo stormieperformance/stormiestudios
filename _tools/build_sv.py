@@ -14,10 +14,8 @@ PAGES = {  # file -> (sv title, sv meta description)
         "Stormie Studios är en webbyrå i Stockholm grundad av webbutvecklaren Storm Kolmodin. Skräddarsydda hemsidor för etablerade företag: webbdesign, utveckling och löpande support."),
     "about.html": ("Om oss | Stormie Studios",
         "Stormie Studios grundades av Storm Kolmodin, webbutvecklare i Stockholm. Skräddarsydda hemsidor för etablerade företag, med direktkontakt från första samtalet till lansering och vidare."),
-    "what-you-get.html": ("Vad ni får | Stormie Studios",
-        "En skräddarsydd hemsida som ni enkelt uppdaterar själva, med hosting, säkerhet, backup och underhåll för en fast månadsavgift. Er domän och ert innehåll är era."),
     "who-i-work-with.html": ("Tjänster | Stormie Studios",
-        "Webbdesign och utveckling, innehållshantering, hosting och löpande support för etablerade företag i alla branscher."),
+        "Webbdesign och utveckling, innehåll ni uppdaterar själva, SEO, hosting och support för en fast månadsavgift. Er domän och ert innehåll förblir ert."),
 }
 
 def en_url(f): return BASE + ("" if f == "index.html" else f)
