@@ -12,8 +12,6 @@ BASE = "https://stormiestudios.com/"
 PAGES = {  # file -> (sv title, sv meta description)
     "index.html": ("Stormie Studios | Skräddarsydda hemsidor, byggda för att prestera och professionellt förvaltade",
         "Stormie Studios är en webbyrå i Stockholm grundad av webbutvecklaren Storm Kolmodin. Skräddarsydda hemsidor för etablerade företag: webbdesign, utveckling och löpande support."),
-    "about.html": ("Om oss | Stormie Studios",
-        "Stormie Studios grundades av Storm Kolmodin, webbutvecklare i Stockholm. Skräddarsydda hemsidor för etablerade företag, med direktkontakt från första samtalet till lansering och vidare."),
     "who-i-work-with.html": ("Tjänster | Stormie Studios",
         "Webbdesign och utveckling, innehåll ni uppdaterar själva, SEO, hosting och support för en fast månadsavgift. Er domän och ert innehåll förblir ert."),
 }

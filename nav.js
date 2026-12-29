@@ -39,7 +39,7 @@
   var SHARED_I18N = {
     en: {
       nav_work: 'Work', nav_services: 'Services', nav_about: 'About', nav_process: 'What you get',
-      nav_cta: 'Discuss a project',
+      nav_cta: 'Discuss a project', nav_draft: 'Get a free draft',
       footer_tagline1: 'Web studio for established businesses.',
       footer_tagline2: 'Websites that perform.<br>Professionally managed.',
       footer_nav_title: 'Navigation', footer_nav_services: 'What you get', footer_nav_work: 'Work',
@@ -52,7 +52,7 @@
     },
     sv: {
       nav_work: 'Arbete', nav_services: 'Tjänster', nav_about: 'Om oss', nav_process: 'Vad ni får',
-      nav_cta: 'Diskutera ett projekt',
+      nav_cta: 'Diskutera ett projekt', nav_draft: 'Få ett gratis utkast',
       footer_tagline1: 'Webbstudio för etablerade företag.',
       footer_tagline2: 'Webbplatser som presterar.<br>Professionellt förvaltade.',
       footer_nav_title: 'Navigering', footer_nav_services: 'Vad ni får', footer_nav_work: 'Arbete',
@@ -65,7 +65,7 @@
     },
     th: {
       nav_work: 'ผลงาน', nav_services: 'บริการ', nav_about: 'เกี่ยวกับเรา', nav_process: 'สิ่งที่คุณจะได้รับ',
-      nav_cta: 'คุยเรื่องโปรเจกต์',
+      nav_cta: 'คุยเรื่องโปรเจกต์', nav_draft: 'รับแบบร่างฟรี',
       footer_tagline1: 'เว็บสตูดิโอสำหรับธุรกิจที่ก่อตั้งแล้ว',
       footer_tagline2: 'เว็บไซต์ที่ให้ผลลัพธ์<br>ดูแลอย่างมืออาชีพ',
       footer_nav_title: 'เมนู', footer_nav_services: 'สิ่งที่คุณจะได้รับ', footer_nav_work: 'ผลงาน',

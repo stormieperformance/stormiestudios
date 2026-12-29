@@ -282,7 +282,6 @@
   .home .draft-box .form-error { color: #0b0b0b; font-weight: 650; }
   .home .draft .go-dark .go-fill, .home .draft .go-dark:is(:focus-visible, .is-on) .go-fill { background: #fff; }
   .home .draft .go-dark .go-knob { background: #fff; }
-  .band { height: calc(var(--slant) + clamp(16px, 1.6vw, 26px)); background: #ff4d1c; clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); }
   .home .faq { padding-top: clamp(40px, 5vw, 80px); }
   /* ============ WORDS: a running strip that comes out of the bolt ============ */
   .cut { --hf: clamp(40px, 9.1vw, 158px); --lh: 0.95; --ht: clamp(48px, 5.6vw, 100px); --ws: 62px; height: calc(var(--ht) + var(--hf) * var(--lh) * 2 + clamp(40px, 4.6vw, 80px) + var(--ws)); }
@@ -406,9 +405,24 @@
     @supports (animation-timeline: view()) {
       .title-bar { overflow: clip; }
       .title-tab { animation: tabin linear both; animation-timeline: view(); animation-range: cover 0% cover 26%; } @keyframes tabin { from { transform: translateX(-100%); } }
-      .band { animation: tabin linear both; animation-timeline: view(); animation-range: cover 0% cover 26%; }
       .demo-phone { animation: phone linear both; animation-timeline: view(); animation-range: cover 0% cover 42%; } @keyframes phone { from { transform: translateY(110px) rotate(11deg); } }
     }
+  }
+
+  /* ============ HOW IT WORKS: orange, the bolt runs along the four steps ============ */
+  .home .how { background: #ff4d1c; color: #0b0b0b; clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); padding-top: calc(var(--slant) + clamp(36px, 5vw, 76px)); padding-bottom: calc(var(--slant) + clamp(40px, 5vw, 80px)); }
+  .home .how h2 { color: #0b0b0b; font-size: clamp(38px, 10.4vw, 168px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 790; font-stretch: 118%; }
+  :lang(sv) .home .how h2, .home:lang(sv) .how h2 { font-size: clamp(32px, 8.3vw, 134px); }
+  .how-p { margin: clamp(18px, 2vw, 30px) 0 0; max-width: 30em; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; font-weight: 560; }
+  .how-line { position: relative; height: 62px; margin-top: clamp(30px, 4vw, 60px); } .how-line::before, .how-line i { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 5px; margin-top: -2px; border-radius: 9px; background: rgba(11,11,11,0.22); } .how-line i { background: #0b0b0b; transform-origin: 0 50%; transform: scaleX(var(--p, 1)); }
+  .how-line svg { position: absolute; top: 0; left: calc(var(--p, 1) * 100%); height: 100%; margin-left: -14px; fill: #0b0b0b; stroke: #ff4d1c; stroke-width: 22; paint-order: stroke; overflow: visible; }
+  .how ol { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 18px; }
+  .how li { transition: opacity 0.35s; } .how li.off { opacity: 0.38; }
+  .how li b { font-size: 17px; font-weight: 700; } .home .how h3 { margin: 8px 0 8px; font-size: clamp(25px, 2.8vw, 44px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 740; font-stretch: 112%; color: #0b0b0b; } .how li p { font-size: 17px; line-height: 1.45; font-weight: 520; max-width: 17em; }
+  .home.lang-th .how :is(h2, h3) { line-height: 1.3; letter-spacing: 0; } .home.lang-th .how h2 { font-size: clamp(36px, 7vw, 110px); }
+  @media (max-width: 760px) {
+    .how .wrap { position: relative; } .how ol { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 34px; padding-left: 44px; }
+    .how-line { position: absolute; left: 0; bottom: 6px; top: auto; width: 30px; height: var(--lh2, 380px); margin: 0; } .how-line::before, .how-line i { left: 12px; right: auto; top: 0; margin: 0; width: 5px; height: 100%; } .how-line i { transform-origin: 50% 0; transform: scaleY(var(--p, 1)); } .how-line svg { left: 1px; top: calc(var(--p, 1) * 100%); height: 56px; margin: -28px 0 0; }
   }
 </style>
 </head>
@@ -419,7 +433,7 @@
   <nav class="main-nav">
     <a href="#work" data-i18n="nav_work">Arbete</a>
     <a href="who-i-work-with.html" data-i18n="nav_services">Tjänster</a>
-    <a href="about.html" data-i18n="nav_about">Om oss</a>
+    <a href="#contact" data-i18n="footer_nav_contact">Kontakt</a>
   </nav>
   <div class="nav-right">
     <div class="lang-select">
@@ -438,7 +452,6 @@
 <div class="mobile-menu" data-mobile-menu>
   <a href="#work" data-i18n="nav_work">Arbete</a>
   <a href="who-i-work-with.html" data-i18n="nav_services">Tjänster</a>
-  <a href="about.html" data-i18n="nav_about">Om oss</a>
   <a href="#contact" data-i18n="nav_cta">Diskutera ett projekt</a>
   <div class="mobile-menu-controls">
     <div class="lang-select">
@@ -523,7 +536,7 @@
       <h2 data-i18n="care_h2">Ni driver företaget.<br>Vi sköter sajten.</h2>
       <div class="care-cols">
         <div><h3 data-i18n="sp_you">Det ni gör</h3><p data-i18n="sp_you_p">Ändrar texter, bilder, priser och öppettider. Lägger ut nyheter och erbjudanden. Ingen kod.</p></div>
-        <div><h3 data-i18n="sp_we">Det vi gör</h3><p data-i18n="sp_we_p">Designar och bygger sajten. Sedan sköter vi drift, säkerhet, backuper och underhåll.</p></div>
+        <div><h3 data-i18n="sp_we">Det vi gör</h3><p data-i18n="sp_we_p">Designar och bygger sajten. Sedan sköter vi drift, säkerhet och underhåll.</p></div>
       </div>
       <form class="demo-edit" id="demoForm">
         <p class="demo-t" data-i18n="dm_t">Testa själv. Skriv ett erbjudande och publicera det.</p>
@@ -602,14 +615,21 @@
 </div>
 </section>
 
-<div class="band" aria-hidden="true"></div>
+<section id="how" class="how">
+  <div class="wrap">
+    <h2 data-i18n="hw_h">Inga mellanhänder.</h2>
+    <p class="how-p" data-i18n="hw_p">Ni jobbar direkt med den som bygger er sajt, från första samtalet och långt efter lanseringen.</p>
+    <div class="how-line" aria-hidden="true"><i></i><svg viewBox="0 0 92 212"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg></div>
+    <ol><li><b aria-hidden="true">1</b><h3 data-i18n="hw1">Prata</h3><p data-i18n="hw1p">Vad ni behöver, vad det kostar och när det kan vara klart.</p></li><li><b aria-hidden="true">2</b><h3 data-i18n="hw2">Bygga</h3><p data-i18n="hw2p">Designat efter er. Ni får se hur det växer fram.</p></li><li><b aria-hidden="true">3</b><h3 data-i18n="hw3">Lansera</h3><p data-i18n="hw3p">Testat på mobil och dator, sedan live på er domän.</p></li><li><b aria-hidden="true">4</b><h3 data-i18n="hw4">Ta hand om</h3><p data-i18n="hw4p">Vi håller den igång. Ni skriver när ni vill ändra något.</p></li></ol>
+  </div>
+</section>
 
 <section id="faq" class="faq">
   <div class="wrap faq-grid">
     <h2 data-i18n="faq_h2">Bra att veta</h2>
     <div id="faqList">
         <details name="faq"><summary>Hur lång tid tar ett projekt?</summary><p>Det beror på omfattningen och hur snabbt ert innehåll är klart. Ni får en tidsplan tillsammans med offerten, innan ni bestämmer något.</p></details>
-        <details name="faq"><summary>Ingår hosting?</summary><p>Ja, alltid. Hosting, säkerhet, backuper och uppdateringar sköts av oss för en fast månadsavgift, så håller sidan sig snabb, säker och tillgänglig.</p></details>
+        <details name="faq"><summary>Ingår hosting?</summary><p>Ja, alltid. Hosting, säkerhet och uppdateringar sköts av oss för en fast månadsavgift, så håller sidan sig snabb, säker och tillgänglig.</p></details>
         <details name="faq"><summary>Kan jag uppdatera webbplatsen själv?</summary><p>Ja. Bilder, texter, priser, personalprofiler, tjänster, nyheter och kampanjbanners. Nästan varje bild och textblock på sidan kan ni uppdatera direkt, ingen utvecklare behövs.</p></details>
         <details name="faq"><summary>Jobbar ni utanför Stockholm?</summary><p>Absolut. De flesta av våra kunder finns i Stockholm idag, men vi jobbar lika enkelt med kunder på andra håll, via videosamtal och mejl.</p></details>
         <details name="faq"><summary>Vem äger webbplatsen och koden?</summary><p>Din domän, ditt varumärke, texter, bilder, videor och affärsinnehåll är alltid dina. Stormie Studios behåller och underhåller den underliggande källkoden, utvecklingssystemet och produktionsmiljön.</p></details>
@@ -697,7 +717,6 @@
     <div class="footer-col">
       <p class="footer-col-title" data-i18n="footer_nav_title">Navigering</p>
       <a href="index.html#work" data-i18n="footer_nav_work">Arbete</a>
-      <a href="about.html" data-i18n="footer_nav_about">Om oss</a>
       <a href="who-i-work-with.html" data-i18n="footer_nav_who">Tjänster</a>
       <a href="index.html#faq" data-i18n="footer_nav_faq">Vanliga frågor</a>
       <a href="index.html#contact" data-i18n="footer_nav_contact">Kontakt</a>
@@ -726,21 +745,21 @@
   const FAQS_I18N = {
     en: [
       ["How long does a project take?", "It depends on the scope and on how quickly your content is ready. You get a timeline together with your quote, before you decide anything."],
-      ["Do you provide hosting?", "Yes, always. Hosting, security, backups and updates are handled by us for one flat monthly fee, that's how every site stays fast, secure and online."],
+      ["Do you provide hosting?", "Yes, always. Hosting, security and updates are handled by us for one flat monthly fee, that's how every site stays fast, secure and online."],
       ["Can I update the website myself?", "Yes. Photos, text, prices, team profiles, services, news and campaign banners. Nearly every image and text block across the site is yours to update directly, no developer needed."],
       ["Do you work outside Stockholm?", "Absolutely. Most of our clients are in Stockholm today, but we work just as easily with clients anywhere else, over video calls and email."],
       ["Who owns the website and the code?", "Your domain, brand, copy, images, videos and business content are always yours. Stormie Studios retains and maintains the underlying source code, development system and production setup."],
     ],
     sv: [
       ["Hur lång tid tar ett projekt?", "Det beror på omfattningen och hur snabbt ert innehåll är klart. Ni får en tidsplan tillsammans med offerten, innan ni bestämmer något."],
-      ["Ingår hosting?", "Ja, alltid. Hosting, säkerhet, backuper och uppdateringar sköts av oss för en fast månadsavgift, så håller sidan sig snabb, säker och tillgänglig."],
+      ["Ingår hosting?", "Ja, alltid. Hosting, säkerhet och uppdateringar sköts av oss för en fast månadsavgift, så håller sidan sig snabb, säker och tillgänglig."],
       ["Kan jag uppdatera webbplatsen själv?", "Ja. Bilder, texter, priser, personalprofiler, tjänster, nyheter och kampanjbanners. Nästan varje bild och textblock på sidan kan ni uppdatera direkt, ingen utvecklare behövs."],
       ["Jobbar ni utanför Stockholm?", "Absolut. De flesta av våra kunder finns i Stockholm idag, men vi jobbar lika enkelt med kunder på andra håll, via videosamtal och mejl."],
       ["Vem äger webbplatsen och koden?", "Din domän, ditt varumärke, texter, bilder, videor och affärsinnehåll är alltid dina. Stormie Studios behåller och underhåller den underliggande källkoden, utvecklingssystemet och produktionsmiljön."],
     ],
     th: [
       ["โปรเจกต์ใช้เวลานานแค่ไหน?", "ขึ้นอยู่กับขอบเขตงานและความพร้อมของเนื้อหา คุณจะได้รับกำหนดเวลาพร้อมใบเสนอราคาก่อนตัดสินใจ"],
-      ["มีบริการโฮสติ้งไหม?", "มีเสมอ การโฮสติ้ง ความปลอดภัย การสำรองข้อมูล และการอัปเดตดูแลโดยเราในค่าธรรมเนียมรายเดือนคงที่ เว็บไซต์จึงเร็ว ปลอดภัย และออนไลน์อยู่เสมอ"],
+      ["มีบริการโฮสติ้งไหม?", "มีเสมอ การโฮสติ้ง ความปลอดภัย และการอัปเดตดูแลโดยเราในค่าธรรมเนียมรายเดือนคงที่ เว็บไซต์จึงเร็ว ปลอดภัย และออนไลน์อยู่เสมอ"],
       ["ฉันสามารถอัปเดตเว็บไซต์เองได้ไหม?", "ได้ รูปภาพ ข้อความ ราคา โปรไฟล์ทีมงาน บริการ ข่าวสาร และแบนเนอร์แคมเปญ เกือบทุกรูปภาพและข้อความบนเว็บไซต์คุณสามารถอัปเดตได้เอง ไม่ต้องใช้นักพัฒนา"],
       ["ทำงานนอกสตอกโฮล์มไหม?", "แน่นอน ลูกค้าส่วนใหญ่ของเราอยู่ในสตอกโฮล์ม แต่เราทำงานกับลูกค้าที่อื่นได้ง่ายเช่นกัน ผ่านวิดีโอคอลและอีเมล"],
       ["ใครเป็นเจ้าของเว็บไซต์และโค้ด?", "โดเมน แบรนด์ เนื้อหา รูปภาพ วิดีโอ และเนื้อหาทางธุรกิจของคุณเป็นของคุณเสมอ Stormie Studios เก็บรักษาและดูแลซอร์สโค้ด ระบบพัฒนา และสภาพแวดล้อมการใช้งานจริง"],
@@ -886,6 +905,18 @@
     f.forEach(e => e.addEventListener('input', set));
     inView(c, s => { if (s) c.classList.add('drawn'); }, 0.3);
   })();
+
+  // How it works: the bolt runs along the steps as you scroll.
+  (function () {
+    const line = document.querySelector('.how-line'), ol = document.querySelector('.how ol'), li = [...ol.children]; if (still) return; let q = 0;
+    const set = () => {
+      q = 0; const tall = innerWidth <= 760, r = ol.getBoundingClientRect(), vh = innerHeight;
+      line.style.setProperty('--lh2', ol.offsetHeight + 'px');
+      const p = Math.max(0, Math.min(1, tall ? (vh * 0.72 - r.top) / r.height : (vh * 0.96 - r.top) / (vh * 0.5)));
+      line.style.setProperty('--p', p.toFixed(3)); li.forEach((e, i) => e.classList.toggle('off', p < (tall ? (e.offsetTop - ol.offsetTop) / ol.offsetHeight : i / 4) || p === 0));
+    };
+    addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(set); }, { passive: true }); addEventListener('resize', set); set();
+  })();
   function liveLang(lang) { filmLang(lang); bText(); }
 
   document.querySelectorAll('.chip').forEach(chip => {
@@ -992,6 +1023,16 @@
     "f_success_h": "Request received.",
     "f_success_p": "We'll review your project details and get back to you within one business day. If it looks like a good fit, you'll get a link to book a call.",
     "faq_h2": "Good to know",
+    "hw_h": "No middlemen.",
+    "hw_p": "You work directly with the person building your site, from the first call and long after launch.",
+    "hw1": "Talk",
+    "hw1p": "What you need, what it costs and when it can be ready.",
+    "hw2": "Build",
+    "hw2p": "Designed around you. You see it as it grows.",
+    "hw3": "Launch",
+    "hw3p": "Tested on phones and computers, then live on your domain.",
+    "hw4": "Look after",
+    "hw4p": "We keep it running. You write when you want something changed.",
     "fd_h2": "See your new website before you decide.",
     "fd_p": "We design a first draft of your homepage, with your name and your colours. You get a private link. No cost, no commitment.",
     "fd_sel": "Offered to selected businesses after a short review.",
@@ -1012,7 +1053,7 @@
     "fw_h2": "Selected work",
     "fw_cat_mg": "A new website for a Stockholm kickboxing club, built to turn visitors into members.",
     "sp_you_p": "Change text, images, prices and opening hours. Post news and offers. No code.",
-    "sp_we_p": "Design and build the site, then host it, secure it, back it up and keep it running.",
+    "sp_we_p": "Design and build the site, then host it, secure it and keep it running.",
     "dm_t": "Try it. Write an offer and publish it.",
     "dm_l": "Offer text",
     "dm_on": "Publish",
@@ -1073,6 +1114,16 @@
     "f_success_h": "Förfrågan mottagen.",
     "f_success_p": "Vi går igenom era uppgifter och återkommer inom en arbetsdag. Om det verkar passa får ni en länk för att boka ett samtal.",
     "faq_h2": "Bra att veta",
+    "hw_h": "Inga mellanhänder.",
+    "hw_p": "Ni jobbar direkt med den som bygger er sajt, från första samtalet och långt efter lanseringen.",
+    "hw1": "Prata",
+    "hw1p": "Vad ni behöver, vad det kostar och när det kan vara klart.",
+    "hw2": "Bygga",
+    "hw2p": "Designat efter er. Ni får se hur det växer fram.",
+    "hw3": "Lansera",
+    "hw3p": "Testat på mobil och dator, sedan live på er domän.",
+    "hw4": "Ta hand om",
+    "hw4p": "Vi håller den igång. Ni skriver när ni vill ändra något.",
     "fd_h2": "Se er nya hemsida innan ni bestämmer er.",
     "fd_p": "Vi designar ett första utkast av er startsida, med ert namn och era färger. Ni får en privat länk. Det kostar ingenting och ni binder er inte till något.",
     "fd_sel": "Erbjuds utvalda företag efter en kort genomgång.",
@@ -1093,7 +1144,7 @@
     "fw_h2": "Utvalda projekt",
     "fw_cat_mg": "En ny hemsida för en kickboxningsklubb i Stockholm, byggd för att göra besökare till medlemmar.",
     "sp_you_p": "Ändrar texter, bilder, priser och öppettider. Lägger ut nyheter och erbjudanden. Ingen kod.",
-    "sp_we_p": "Designar och bygger sajten. Sedan sköter vi drift, säkerhet, backuper och underhåll.",
+    "sp_we_p": "Designar och bygger sajten. Sedan sköter vi drift, säkerhet och underhåll.",
     "dm_t": "Testa själv. Skriv ett erbjudande och publicera det.",
     "dm_l": "Text i erbjudandet",
     "dm_on": "Publicera",
@@ -1154,6 +1205,16 @@
     "f_success_h": "ได้รับคำขอแล้ว",
     "f_success_p": "เราจะตรวจสอบรายละเอียดโปรเจกต์และติดต่อกลับภายในหนึ่งวันทำการ หากเหมาะสม คุณจะได้รับลิงก์สำหรับนัดเวลาคุย",
     "faq_h2": "สิ่งที่ควรรู้",
+    "hw_h": "ไม่มีคนกลาง",
+    "hw_p": "คุณทำงานกับคนที่สร้างเว็บไซต์ของคุณโดยตรง ตั้งแต่คุยครั้งแรกจนถึงหลังเปิดตัว",
+    "hw1": "คุยกัน",
+    "hw1p": "คุณต้องการอะไร ราคาเท่าไร และเสร็จเมื่อไร",
+    "hw2": "สร้าง",
+    "hw2p": "ออกแบบเพื่อคุณ และคุณได้เห็นทุกขั้นตอน",
+    "hw3": "เปิดตัว",
+    "hw3p": "ทดสอบบนมือถือและคอมพิวเตอร์ แล้วเปิดใช้บนโดเมนของคุณ",
+    "hw4": "ดูแล",
+    "hw4p": "เราดูแลให้ทำงานต่อเนื่อง อยากแก้ไขเมื่อไรก็เขียนมาได้",
     "fd_h2": "ดูเว็บไซต์ใหม่ของคุณก่อนตัดสินใจ",
     "fd_p": "เราออกแบบแบบร่างแรกของหน้าแรก พร้อมชื่อและสีของคุณ คุณจะได้รับลิงก์ส่วนตัว ไม่มีค่าใช้จ่ายและไม่มีข้อผูกมัด",
     "fd_sel": "สำหรับธุรกิจที่ได้รับการคัดเลือกหลังการพิจารณาเบื้องต้น",
@@ -1174,7 +1235,7 @@
     "fw_h2": "ผลงานที่คัดสรร",
     "fw_cat_mg": "เว็บไซต์ใหม่สำหรับยิมคิกบ็อกซิ่งในสตอกโฮล์ม สร้างมาเพื่อเปลี่ยนผู้เข้าชมเป็นสมาชิก",
     "sp_you_p": "แก้ไขข้อความ รูปภาพ ราคา และเวลาทำการ เผยแพร่ข่าวสารและข้อเสนอ ไม่ต้องเขียนโค้ด",
-    "sp_we_p": "ออกแบบและสร้างเว็บไซต์ จากนั้นดูแลโฮสติ้ง ความปลอดภัย การสำรองข้อมูล และการบำรุงรักษา",
+    "sp_we_p": "ออกแบบและสร้างเว็บไซต์ จากนั้นดูแลโฮสติ้ง ความปลอดภัย และการบำรุงรักษา",
     "dm_t": "ลองดู เขียนข้อเสนอแล้วเผยแพร่",
     "dm_l": "ข้อความข้อเสนอ",
     "dm_on": "เผยแพร่",
@@ -1189,7 +1250,7 @@
 
   window.onLangChange = function (lang) { renderFaqs(lang); demoLang(lang); liveLang(lang); };
 </script>
-<script src="/nav.js?v=20261229d"></script>
+<script src="/nav.js?v=20261229e"></script>
 
 </body>
 </html>
