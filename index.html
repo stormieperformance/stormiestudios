@@ -111,68 +111,19 @@
 }
 </script>
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261229">
+<link rel="stylesheet" href="styles.css?v=20261229b">
 <style>
-  /* ============ HERO: the old site and the new one, split by the logo's bolt ============ */
-  .hero { padding: clamp(36px, 4vw, 60px) 48px 0; border: 0; }
-  .hero-copy { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); gap: 32px 64px; align-items: end; max-width: 1344px; margin: 0 auto clamp(32px, 3.2vw, 48px); }
-  .hero h1 { font-size: clamp(38px, 5.5vw, 88px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 750; margin: 0; text-wrap: balance; }
-  .hero-side p { font-size: 18px; line-height: 1.5; color: var(--muted); max-width: 30em; margin-bottom: 24px; }
+  .hero-side p { font-size: 18px; line-height: 1.5; color: var(--muted); margin-bottom: 22px; }
   .hero-side strong { color: var(--text); font-weight: 650; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
-  .link { color: inherit; font-size: 16px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--accent); text-underline-offset: 6px; }
-  .link:hover { text-decoration-color: currentColor; }
-
-  @property --x { syntax: '<number>'; inherits: true; initial-value: 56; }
-  .stage { --x: 56; --bw: 43.4cqh; --l: calc(var(--x) * 1cqw - var(--bw) / 2); position: relative; container-type: size; height: clamp(420px, min(58vw, 76vh), 860px); margin: 0 -48px; overflow: hidden; background: #0b0b0b; }
-  .stage.strike { animation: strike 1.15s cubic-bezier(0.75, 0, 0.12, 1) 0.45s backwards; }
-  @keyframes strike { from { --x: -22; } }
-  .stage-in { position: absolute; inset: 0; --l: calc(var(--x) * 1cqw - var(--bw) / 2); }
-  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-  .stage .stage-new { clip-path: polygon(0 0, calc(var(--l) + var(--bw)) 0, calc(var(--l) + var(--bw) * 0.36) 52.8%, calc(var(--l) + var(--bw) * 0.5) 53.5%, var(--l) 100%, 0 100%); }
-  .stage-bolt { position: absolute; top: 0; left: var(--l); height: 100%; width: var(--bw); fill: var(--accent); pointer-events: none; }
-  .stage-tag { position: absolute; bottom: 24px; padding: 9px 14px; background: #0b0b0b; color: #fff; font-size: 14px; font-weight: 600; border-radius: 4px; pointer-events: none; }
-  .stage-tag-new { left: 48px; }
-  .stage-tag-old { right: 48px; background: #fff; color: #111; }
-  .stage-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
-  .stage-grip { position: absolute; top: 50%; left: calc(var(--x) * 1cqw); width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: #fff; color: #111; display: grid; place-items: center; pointer-events: none; }
-  .stage:has(.stage-range:focus-visible) .stage-grip { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .link { color: inherit; font-size: 16px; font-weight: 600; text-decoration: none; padding-bottom: 5px; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat; }
+  @media (hover: hover) { :is(.link:hover, .next:hover .link) { animation: redraw 0.55s cubic-bezier(0.6, 0, 0.1, 1); } }
+  @keyframes redraw { 0% { background-size: 100% 2px; background-position: 100% 100%; } 45% { background-size: 0 2px; background-position: 100% 100%; } 46% { background-size: 0 2px; background-position: 0 100%; } 100% { background-size: 100% 2px; background-position: 0 100%; } }
 
   /* ============ WORK ============ */
   .wrap { max-width: 1344px; margin: 0 auto; }
   .home h2 { font-size: clamp(30px, 4.4vw, 64px); line-height: 1.03; letter-spacing: -0.03em; font-weight: 720; text-wrap: balance; margin: 0; }
   .home section { border: 0; }
-  .work { padding-top: clamp(80px, 10vw, 150px); padding-bottom: clamp(72px, 9vw, 130px); }
-  .work-head { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); gap: 28px 64px; align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
-  .work-head p { font-size: 17px; line-height: 1.6; color: var(--muted); margin-bottom: 18px; }
-  .cmp { width: 100%; border-collapse: collapse; text-align: left; }
-  .cmp th, .cmp td { padding: 24px 32px 24px 0; vertical-align: baseline; border-top: 1px solid var(--line); }
-  .cmp thead td { border: 0; }
-  .cmp thead th { border: 0; padding-bottom: 14px; font-size: 15px; font-weight: 600; color: var(--muted); }
-  .cmp tbody th { width: 17%; font-size: 17px; font-weight: 600; }
-  .cmp .was { width: 30%; font-size: 17px; line-height: 1.45; color: var(--muted); }
-  .cmp .now { font-size: clamp(20px, 2vw, 28px); line-height: 1.25; letter-spacing: -0.015em; font-weight: 620; padding-right: 0; }
-  .yours { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 40px; margin-top: clamp(56px, 7vw, 100px); padding-top: 28px; border-top: 3px solid var(--text); color: var(--text); text-decoration: none; }
-  .yours-t { font-size: clamp(38px, 7.4vw, 112px); line-height: 1; letter-spacing: -0.04em; font-weight: 750; font-stretch: 118%; transition: color 0.2s; }
-  .yours:hover .yours-t { color: var(--accent); }
-
-  /* ============ CMS TOUR ============ */
-  .tour { background: #0b0b0b; color: #fff; padding-top: clamp(72px, 9vw, 130px); padding-bottom: clamp(72px, 9vw, 130px); }
-  .tour h2 { color: #fff; }
-  .tour-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 390px); gap: 56px 96px; align-items: center; }
-  .tour-lead { font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.72); max-width: 34em; margin: 28px 0 36px; }
-  .tour ul { list-style: none; max-width: 640px; margin-bottom: 38px; }
-  .tour li { padding: 17px 0; border-top: 1px solid rgba(255,255,255,0.2); font-size: 18px; line-height: 1.45; }
-  .tour-video { aspect-ratio: 9 / 16; overflow: hidden; border-radius: 10px; background: #15110d; }
-  .tour-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-  /* ============ WHO DOES WHAT ============ */
-  .split { padding-top: clamp(80px, 10vw, 150px); padding-bottom: clamp(80px, 10vw, 150px); }
-  .split-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 64px; margin-top: clamp(40px, 5vw, 72px); }
-  .split h3 { font-size: 17px; font-weight: 600; color: var(--muted); margin-bottom: 14px; }
-  .split ul { list-style: none; }
-  .split li { padding: 13px 0; border-top: 1px solid var(--line); font-size: clamp(20px, 2vw, 28px); line-height: 1.25; letter-spacing: -0.015em; font-weight: 620; }
-
   /* ============ FREE FIRST DRAFT ============ */
   .draft { background: #ff4d1c; color: #0b0b0b; padding-top: clamp(72px, 9vw, 130px); padding-bottom: clamp(72px, 9vw, 130px); }
   .draft h2 { color: #0b0b0b; font-size: clamp(34px, 5.2vw, 78px); }
@@ -182,8 +133,6 @@
   .draft ol li { counter-increment: s; display: flex; gap: 20px; padding: 15px 0; border-top: 1px solid rgba(0,0,0,0.35); font-size: 18px; font-weight: 600; }
   .draft ol li::before { content: counter(s); min-width: 1ch; }
   .draft-box { background: #fff; color: #111; padding: 32px; border-radius: 6px; --muted: #57575c; --line: #b9b9bd; --card: #fff; --text: #111; }
-  .btn-dark { background: #0b0b0b; color: #fff; }
-  .btn-dark:hover { background: #2b2b2b; }
 
   /* ============ FORMS ============ */
   .home form { display: flex; flex-direction: column; gap: 20px; }
@@ -205,7 +154,7 @@
   .form-success p { font-size: 16px; line-height: 1.6; color: var(--muted); }
   .form-error { display: none; font-size: 15px; color: #b3260a; }
   .form-error.show { display: block; }
-  .home form .btn { align-self: flex-start; }
+  .home form .go { align-self: flex-start; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   button[aria-busy="true"] { opacity: .6; pointer-events: none; }
 
@@ -213,9 +162,12 @@
   .contact { padding-top: clamp(80px, 10vw, 150px); padding-bottom: clamp(48px, 6vw, 80px); }
   .contact-grid, .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 36px 80px; align-items: start; }
   .contact-side p { font-size: 17px; line-height: 1.6; color: var(--muted); margin-top: 22px; max-width: 26em; }
-  .need-btn { display: flex; justify-content: space-between; align-items: baseline; width: 100%; padding: 18px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: clamp(20px, 2vw, 28px); font-weight: 620; letter-spacing: -0.015em; text-align: left; cursor: pointer; }
+  .need-btn { display: flex; justify-content: space-between; align-items: baseline; width: 100%; padding: 12px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: clamp(20px, 2vw, 28px); font-weight: 620; letter-spacing: -0.015em; text-align: left; cursor: pointer; }
   .need-btn:last-child { border-bottom: 1px solid var(--line); }
-  .need-btn:hover { color: var(--accent); }
+  .need-btn { align-items: center; transition: padding 0.35s cubic-bezier(0.2, 0.9, 0.25, 1); }
+  .need-btn::after { content: ''; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--arrow) center / 20px no-repeat, transparent; box-shadow: inset 0 0 0 1.5px var(--line); filter: var(--arrow-tint, none); transition: background-color 0.2s, box-shadow 0.2s, transform 0.35s cubic-bezier(0.3, 1.7, 0.5, 1); }
+  .need-btn:active { scale: 0.985; }
+  @media (hover: hover) { .need-btn:hover { padding-left: 18px; } .need-btn:hover::after { filter: none; background-color: var(--accent); box-shadow: none; transform: scale(1.12) rotate(-45deg); } }
   .need-back { border: 0; background: none; color: var(--muted); font: inherit; font-size: 16px; padding: 8px 0; margin-bottom: 18px; cursor: pointer; }
   .need-answer h3 { font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 12px; }
   .need-answer p { font-size: 17px; line-height: 1.6; color: var(--muted); margin-bottom: 32px; }
@@ -228,37 +180,93 @@
   .faq details[open] summary::after { content: '\2212'; }
   .faq details p { font-size: 17px; line-height: 1.6; color: var(--muted); max-width: 38em; padding-bottom: 24px; }
 
+  .home { --slant: clamp(44px, 9vw, 170px); }
+  .home .work { padding-bottom: clamp(40px, 4vw, 64px); }
+  .home .contact { padding-top: clamp(48px, 5vw, 80px); }
+  .home .faq { padding-bottom: clamp(32px, 3vw, 48px); }
+  .home footer { clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%); padding-top: calc(var(--slant) + 48px); }
+
   .home :is(a, button, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
   .draft :is(a, button):focus-visible { outline-color: #0b0b0b; }
   .home [id] { scroll-margin-top: 90px; }
-  .lang-th .hero h1, .lang-th.home h2, .lang-th .yours-t { line-height: 1.3; letter-spacing: 0; }
+  .lang-th.home h2, .lang-th .name { line-height: 1.3; letter-spacing: 0; }
 
-  @media (min-width: 901px) { :lang(sv) .hero h1 { font-size: clamp(38px, 4.5vw, 72px); } }
   @media (max-width: 900px) {
-    .hero { padding: 40px 20px 0; }
-    .hero-copy, .work-head, .tour-grid, .draft-grid, .contact-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); }
-    .hero-copy { gap: 22px; }
-    .hero h1 { font-size: clamp(34px, 10.4vw, 72px); }
-    .stage { height: clamp(380px, 56svh, 560px); margin: 0 -20px; }
-    .stage .stage-new { object-position: 3% 0; }
-    .stage .stage-old { object-position: 74% 0; }
-    .stage-tag { bottom: 16px; font-size: 13px; padding: 8px 11px; }
-    .stage-tag-new { left: 20px; } .stage-tag-old { right: 20px; }
-    .tour-video { max-width: 340px; width: 100%; margin: 0 auto; }
+    .draft-grid, .contact-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); }
     .draft-box { padding: 22px; margin: 0 -4px; }
   }
-  @media (max-width: 700px) {
-    .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto !important; }
-    .cmp tr { border-top: 1px solid var(--line); padding: 20px 0; }
-    .cmp tbody :is(th, td) { border: 0; padding: 0; }
-    .cmp tbody th { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
-    .cmp .was { font-size: 16px; margin-bottom: 8px; }
-    .cmp .was::before { content: 'Before: '; } :lang(sv) .cmp .was::before { content: 'Före: '; } :lang(th) .cmp .was::before { content: 'ก่อน: '; }
-    .cmp .now { font-size: 22px; }
-    .split-cols, .row2 { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 700px) { .row2 { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ============ HERO: the studio itself. The logo's bolt cuts the headline in two ============ */
+  .hero { --x: 71; --bw: 43.4cqh; --l: calc(var(--x) * 1cqw - var(--bw) / 2); position: relative; padding: 0; border: 0; }
+  @property --x { syntax: '<number>'; inherits: true; initial-value: 71; }
+  .cut { position: relative; container-type: size; height: clamp(520px, 78vh, 800px); overflow: hidden; }
+  .cut-in { position: absolute; inset: 0; --l: calc(var(--x) * 1cqw - var(--bw) / 2); }
+  .hero.strike .cut-in, .shot.strike .shot-in { animation: strike 1.1s cubic-bezier(0.75, 0, 0.12, 1) 0.25s backwards; }
+  @keyframes strike { from { --x: 125; } }
+  .cut-in { --x: 71; }
+  .cut-dark { position: absolute; inset: 0; background: var(--text); clip-path: polygon(calc(var(--l) + var(--bw)) 0, 100% 0, 100% 100%, var(--l) 100%, calc(var(--l) + var(--bw) * 0.707) 43.9%, calc(var(--l) + var(--bw) * 0.576) 44.3%); }
+  .cut-bolt { position: absolute; top: 0; left: var(--l); height: 100%; width: var(--bw); fill: var(--accent); }
+  .hero-h { position: absolute; left: 0; right: 0; top: clamp(44px, 11cqh, 96px); padding: 0 48px; font-size: clamp(40px, 9.1vw, 158px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 780; font-stretch: 118%; margin: 0; color: var(--text); }
+  .hero-h > * { white-space: nowrap; }
+  .hero-inv { position: absolute; inset: 0; clip-path: polygon(calc(var(--l) + var(--bw)) 0, 100% 0, 100% 100%, var(--l) 100%, calc(var(--l) + var(--bw) * 0.707) 43.9%, calc(var(--l) + var(--bw) * 0.576) 44.3%); }
+  .hero-inv .hero-h { color: var(--bg); }
+  .hero-side { position: absolute; left: 48px; bottom: clamp(36px, 7vh, 64px); max-width: 480px; }
+
+  /* ============ WORK: one project among more to come ============ */
+  .work { padding-top: clamp(72px, 8vw, 120px); }
+  .work-title { margin-bottom: clamp(32px, 4vw, 56px) !important; }
+  .project { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 40px 72px; align-items: center; }
+  .shot { position: relative; container-type: size; aspect-ratio: 1.6; overflow: hidden; border-radius: 6px; background: #0b0b0b; }
+  .shot-in { position: absolute; inset: 0; --x: 54; --bw: 43.4cqh; --l: calc(var(--x) * 1cqw - var(--bw) / 2); }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .shot-new { clip-path: polygon(0 0, calc(var(--l) + var(--bw)) 0, calc(var(--l) + var(--bw) * 0.36) 52.8%, calc(var(--l) + var(--bw) * 0.5) 53.5%, var(--l) 100%, 0 100%); }
+  .shot .cut-bolt { pointer-events: none; }
+  .shot-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .shot-grip { position: absolute; top: 50%; left: calc(var(--x) * 1cqw); width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #fff; color: #111; display: grid; place-items: center; pointer-events: none; }
+  .shot:has(.shot-range:focus-visible) .shot-grip { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .shot-cap { display: flex; justify-content: space-between; margin-top: 12px; font-size: 15px; color: var(--muted); }
+  .names { list-style: none; }
+  .names li { padding: 28px 0; border-top: 1px solid var(--line); }
+  .names li:first-child { border: 0; padding-top: 0; }
+  .names li:last-child { padding-bottom: 0; }
+  .name { font-size: clamp(34px, 4.5vw, 68px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 720; font-stretch: 118%; }
+  .names p + p { font-size: 17px; line-height: 1.5; color: var(--muted); margin: 12px 0 18px; }
+  .names .next { display: block; color: inherit; text-decoration: none; }
+  .next .name { color: var(--muted2); margin-bottom: 16px; transition: color 0.2s; }
+  .next:hover .name { color: var(--accent); }
+
+  /* ============ YOU / WE, with a client doing it for real ============ */
+  .care { background: #0b0b0b; color: #fff; }
+  .home .care h2 { color: #fff; }
+  .care-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 56px 96px; align-items: center; }
+  .care-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; margin-top: clamp(36px, 4vw, 60px); }
+  .care h3 { font-size: 17px; font-weight: 600; color: rgba(255,255,255,0.66); margin-bottom: 14px; }
+  .care ul { list-style: none; }
+  .care li { padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.22); font-size: clamp(18px, 1.5vw, 22px); line-height: 1.3; font-weight: 600; }
+  .care figcaption { margin-top: 16px; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.7); }
+  .care figcaption .link { font-size: 15px; color: #fff; display: inline-block; margin-top: 6px; }
+  .care-video { aspect-ratio: 9 / 16; overflow: hidden; border-radius: 6px; background: #15110d; }
+  .care-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .home .care, .home .draft { clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); padding-top: calc(var(--slant) + clamp(40px, 5vw, 80px)); padding-bottom: calc(var(--slant) + clamp(40px, 5vw, 80px)); }
+  .home .draft { margin-top: calc(var(--slant) * -1); }
+  .lang-th .hero-h { font-size: clamp(34px, 7vw, 120px); line-height: 1.35; letter-spacing: 0; }
+  :lang(sv) .hero-h { font-size: clamp(34px, 5.9vw, 104px); }
+
+  @media (max-width: 900px) {
+    .cut { height: clamp(270px, 76vw, 520px); }
+    .cut-in { --x: 76; }
+    .hero-h, :lang(sv) .hero-h { padding: 0 20px; top: 34px; font-size: clamp(40px, 13.4vw, 112px); }
+    :lang(sv) .hero-h { font-size: clamp(32px, 10.8vw, 92px); }
+    .lang-th .hero-h { font-size: clamp(26px, 9vw, 76px); }
+    .hero-h > * { white-space: normal; }
+    .hero-side { position: static; padding: 28px 20px 0; max-width: 560px; }
+    .project, .care-grid { grid-template-columns: minmax(0, 1fr); }
+    .care-grid figure { max-width: 300px; }
   }
-  @media (prefers-reduced-motion: reduce) { .stage.strike { animation: none; } }
+  @media (max-width: 560px) { .care-cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .hero.strike .cut-in { animation: none; } }
+
 </style>
 </head>
 <body class="home" data-theme="c">
@@ -277,7 +285,7 @@
       <button data-lang="sv">SV</button><span style="color:var(--line)">/</span>
       <button data-lang="th">TH</button>
     </div>
-    <a class="btn btn-head" href="#draft" data-i18n="nav_draft">Get a free draft</a>
+    <a class="go go-sm btn-head" href="#draft"><span class="go-fill" aria-hidden="true"></span><span class="go-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="go-label" data-i18n="nav_draft">Get a free draft</span></a>
     <button class="icon-toggle" data-mode-toggle aria-label="Toggle dark mode">
       <svg data-mode-icon viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
     </button>
@@ -303,71 +311,68 @@
   </div>
 </div>
 
-<section class="hero">
-  <div class="hero-copy">
-    <h1><span data-i18n="hero_h1_1">Custom websites.</span><br><span data-i18n="hero_h1_2">Built to perform.</span></h1>
-    <div class="hero-side">
-      <p><strong data-i18n="hero_tag">Professionally managed.</strong> <span data-i18n="hero_sub">Website design, development and ongoing support for your business.</span></p>
-      <div class="actions">
-        <a class="btn" href="#draft"><span data-i18n="hero_go">Get a free first draft</span></a>
-        <a class="link" href="#contact"><span data-i18n="hero_cta">Discuss a project</span></a>
-      </div>
+<section class="hero strike">
+  <div class="cut">
+    <div class="cut-in">
+      <div class="cut-dark"></div>
+      <svg class="cut-bolt" viewBox="0 0 92 212" preserveAspectRatio="none" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg>
+      <h1 class="hero-h"><span data-i18n="hero_h1_1">Custom websites.</span><br><span data-i18n="hero_h1_2">Built to perform.</span></h1>
+      <div class="hero-inv" aria-hidden="true"><div class="hero-h"><span data-i18n="hero_h1_1">Custom websites.</span><br><span data-i18n="hero_h1_2">Built to perform.</span></div></div>
     </div>
   </div>
-  <div class="stage strike" id="stage">
-    <div class="stage-in">
-      <img class="stage-old" src="hero-old.jpg" width="1600" height="886" alt="The old Masters Gym website: a full-screen team photo with a menu on top of it">
-      <img class="stage-new" src="hero-new.jpg" width="2000" height="1250" fetchpriority="high" alt="The new Masters Gym website: a large headline, Where everyone is equal, with buttons to book a trial and become a member">
-      <svg class="stage-bolt" viewBox="0 0 92 212" preserveAspectRatio="none" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg>
-      <span class="stage-grip" aria-hidden="true"><svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 2 8l6 6M18 2l6 6-6 6"/></svg></span>
-      <span class="stage-tag stage-tag-new" data-i18n="st_new">New site</span>
-      <span class="stage-tag stage-tag-old" data-i18n="st_old">Old site</span>
-      <input class="stage-range" type="range" min="0" max="100" value="56" aria-label="Compare the old and new Masters Gym website">
+  <div class="hero-side">
+    <p><strong data-i18n="hero_tag">Professionally managed.</strong> <span data-i18n="hero_sub">Website design, development and ongoing support for your business.</span></p>
+    <div class="actions">
+      <a class="go go-hero" href="#draft"><span class="go-fill" aria-hidden="true"></span><span class="go-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="go-label" data-i18n="hero_go">Get a free first draft</span></a>
+      <a class="ghost" href="#contact"><span data-i18n="hero_cta">Discuss a project</span></a>
     </div>
   </div>
 </section>
 
 <section id="work" class="work">
   <div class="wrap">
-    <div class="work-head">
-      <h2 data-i18n="wk_h2">The old site said the club existed. The new one is built to get people through the door.</h2>
+    <h2 class="work-title" data-i18n="fw_h2">Selected work</h2>
+    <div class="project">
       <div>
-        <p data-i18n="wk_p">Masters Gym is a kickboxing and Thai boxing club in Stockholm. The new site went live in December 2026.</p>
-        <div class="actions">
-          <a class="link" href="masters-gym-case.html"><span data-i18n="wk_case">See the full case</span></a>
-          <a class="link" href="https://mastersgym.se/" target="_blank" rel="noopener noreferrer"><span data-i18n="fw_preview_link">Visit mastersgym.se</span></a>
+        <div class="shot" id="shot">
+          <div class="shot-in">
+            <img src="hero-old.jpg" width="1600" height="886" loading="lazy" alt="The old Masters Gym website: a full-screen team photo with a menu on top of it">
+            <img class="shot-new" src="hero-new.jpg" width="2000" height="1250" loading="lazy" alt="The new Masters Gym website: a large headline, Where everyone is equal, with buttons to book a trial and become a member">
+            <svg class="cut-bolt" viewBox="0 0 92 212" preserveAspectRatio="none" aria-hidden="true"><polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/></svg>
+            <span class="shot-grip" aria-hidden="true"><svg width="22" height="14" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 2 8l6 6M18 2l6 6-6 6"/></svg></span>
+            <input class="shot-range" type="range" min="0" max="100" value="54" aria-label="Compare the old and new Masters Gym website">
+          </div>
         </div>
+        <div class="shot-cap"><span data-i18n="st_new">New site</span><span data-i18n="st_old">Old site</span></div>
       </div>
+      <ul class="names">
+        <li>
+          <p class="name">Masters Gym</p>
+          <p data-i18n="fw_cat_mg">A new website for a Stockholm kickboxing club, built to turn visitors into members.</p>
+          <div class="actions">
+            <a class="link" href="masters-gym-case.html"><span data-i18n="wk_case">See the full case</span></a>
+            <a class="link" href="https://mastersgym.se/" target="_blank" rel="noopener noreferrer"><span data-i18n="fw_preview_link">Visit mastersgym.se</span></a>
+          </div>
+        </li>
+        <li><a class="next" href="#draft"><p class="name" data-i18n="fw_yours">Your business?</p><span class="link" data-i18n="fw_yours_cta">Get a free first draft of your new homepage</span></a></li>
+      </ul>
     </div>
-    <table class="cmp">
-      <thead><tr><td></td><th data-i18n="c_was">Before</th><th data-i18n="c_now">Now</th></tr></thead>
-      <tbody>
-        <tr><th scope="row" data-i18n="c1">Booking a trial</th><td class="was" data-i18n="c1a">One email link, on one page</td><td class="now" data-i18n="c1b">A short form, within reach from 27 places on the site</td></tr>
-        <tr><th scope="row" data-i18n="c2">Prices</th><td class="was" data-i18n="c2a">Not on the site</td><td class="now" data-i18n="c2b">Shown openly, one tap from signing up</td></tr>
-        <tr><th scope="row" data-i18n="c3">Timetable</th><td class="was" data-i18n="c3a">A photo of a poster</td><td class="now" data-i18n="c3b">Live, sorted by level, and synced to members' own calendars</td></tr>
-        <tr><th scope="row" data-i18n="c4">Offers</th><td class="was" data-i18n="c4a">A seasonal banner, changed by hand</td><td class="now" data-i18n="c4b">Published by the club itself, live in about a minute</td></tr>
-        <tr><th scope="row" data-i18n="c5">Languages</th><td class="was" data-i18n="c5a">Swedish only</td><td class="now" data-i18n="c5b">Swedish and English, on every page</td></tr>
-        </tbody>
-    </table>
-    <a class="yours" href="#draft"><span class="yours-t" data-i18n="fw_yours">Your business?</span><span class="link" data-i18n="fw_yours_cta">Get a free first draft of your new homepage</span></a>
   </div>
 </section>
 
-<section class="tour">
-  <div class="wrap tour-grid">
+<section id="care" class="care">
+  <div class="wrap care-grid">
     <div>
-      <h2 data-i18n="ft_h">The club runs the site. Not the other way around.</h2>
-      <p class="tour-lead" data-i18n="ft_p">Masters Gym edits their own website in plain text fields. No code, no developer, no formatting rules. The site handles the design.</p>
-      <ul>
-        <li data-i18n="ft_l1">Campaigns go live in a minute and take themselves down on their end date</li>
-        <li data-i18n="ft_l2">Visitors book a trial with a text message that is already written</li>
-        <li data-i18n="ft_l3">Coach bios, prices, news and the schedule, in Swedish and English</li>
-      </ul>
-      <a class="link" href="masters-gym-case.html#cms"><span data-i18n="ft_link">Try the interactive tour</span></a>
+      <h2 data-i18n="care_h2">You run your business.<br>We run the website.</h2>
+      <div class="care-cols">
+        <div><h3 data-i18n="sp_you">What you do</h3><ul><li data-i18n="y1">Change text and images</li><li data-i18n="y2">Update prices and opening hours</li><li data-i18n="y3">Publish news and offers</li></ul></div>
+        <div><h3 data-i18n="sp_we">What we do</h3><ul><li data-i18n="w1">Design and build the site</li><li data-i18n="w2">Host it and keep it secure</li><li data-i18n="w3">Backups, updates and maintenance</li></ul></div>
+      </div>
     </div>
-    <div class="tour-video">
-      <video id="cmsTourVideo" muted loop playsinline preload="none" poster="/cms-tour-en-poster.jpg" aria-label="Video: Masters Gym publishing a campaign and a coach bio in their content system, and the website updating on a phone"></video>
-    </div>
+    <figure>
+      <div class="care-video"><video id="cmsTourVideo" muted loop playsinline preload="none" poster="/cms-tour-en-poster.jpg" aria-label="Video: Masters Gym publishing a campaign and a coach bio in their content system, and the website updating on a phone"></video></div>
+      <figcaption><span data-i18n="care_cap">A client publishing an offer on their own site.</span><br><a class="link" href="masters-gym-case.html#cms"><span data-i18n="ft_link">Try the interactive tour</span></a></figcaption>
+    </figure>
   </div>
   <script>
   (function () {
@@ -394,16 +399,6 @@
   </script>
 </section>
 
-<section id="care" class="split">
-  <div class="wrap">
-    <h2 data-i18n="care_h2">You run your business.<br>We run the website.</h2>
-    <div class="split-cols">
-      <div><h3 data-i18n="sp_you">What you do</h3><ul><li data-i18n="y1">Change text and images</li><li data-i18n="y2">Update prices and opening hours</li><li data-i18n="y3">Publish news and offers</li></ul></div>
-      <div><h3 data-i18n="sp_we">What we do</h3><ul><li data-i18n="w1">Design and build the site</li><li data-i18n="w2">Host it and keep it secure</li><li data-i18n="w3">Backups, updates and maintenance</li></ul></div>
-    </div>
-  </div>
-</section>
-
 <section id="draft" class="draft">
   <div class="wrap draft-grid">
     <div>
@@ -422,7 +417,7 @@
         <div class="field"><label for="fdSocial" data-i18n="fd_social">Social media (if you use it)</label><input id="fdSocial" name="social" type="text" placeholder="Instagram, Facebook, TikTok..." /></div>
         <div class="field"><label for="fdGoal" data-i18n="fd_goal">What should your new website do for you?</label><textarea id="fdGoal" name="goal" required></textarea></div>
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-dark" type="submit" data-i18n="fd_send">Request my draft</button>
+        <button class="go go-dark" type="submit"><span class="go-fill" aria-hidden="true"></span><span class="go-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="go-label" data-i18n="fd_send">Request my draft</span></button>
         <p class="form-error" role="alert" data-i18n="f_error">Something went wrong. Please email us at hello@stormiestudios.com.</p>
         <p class="form-privacy-note"><a href="privacy.html" data-i18n="f_privacy">Privacy policy</a></p>
       </form>
@@ -502,7 +497,7 @@
           </select>
         </div>
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit" data-i18n="f_send">Send</button>
+        <button class="go" type="submit"><span class="go-fill" aria-hidden="true"></span><span class="go-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="go-label" data-i18n="f_send">Send</span></button>
         <p class="form-error" role="alert" data-i18n="f_error">Something went wrong. Please email us at hello@stormiestudios.com.</p>
         <p class="form-privacy-note"><a href="privacy.html" data-i18n="f_privacy">Privacy policy</a></p>
       </form>
@@ -614,10 +609,10 @@
     faqList.innerHTML = (FAQS_I18N[lang] || FAQS_I18N.en).map(([q, a]) => `<details name="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
   }
 
-  // Before/after stage: the slider moves the bolt; the first touch takes over from the intro animation.
+  // Before/after picture: the slider moves the bolt.
   (function () {
-    const stage = document.getElementById('stage'), range = stage.querySelector('.stage-range');
-    range.addEventListener('input', () => { stage.classList.remove('strike'); stage.style.setProperty('--x', range.value); });
+    const shot = document.querySelector('.shot-in'), range = shot.querySelector('.shot-range');
+    range.addEventListener('input', () => shot.style.setProperty('--x', range.value));
   })();
 
   const NEEDS_I18N = {
@@ -736,11 +731,6 @@
     "fw_preview_link": "Visit mastersgym.se",
     "fw_yours": "Your business?",
     "fw_yours_cta": "Get a free first draft of your new homepage",
-    "ft_h": "The club runs the site. Not the other way around.",
-    "ft_p": "Masters Gym edits their own website in plain text fields. No code, no developer, no formatting rules. The site handles the design.",
-    "ft_l1": "Campaigns go live in a minute and take themselves down on their end date",
-    "ft_l2": "Visitors book a trial with a text message that is already written",
-    "ft_l3": "Coach bios, prices, news and the schedule, in Swedish and English",
     "ft_link": "Try the interactive tour",
     "care_h2": "You run your business.<br>We run the website.",
     "contact_h2": "Rather talk about a project first?",
@@ -807,26 +797,7 @@
     "hero_go": "Get a free first draft",
     "st_new": "New site",
     "st_old": "Old site",
-    "wk_h2": "The old site said the club existed. The new one is built to get people through the door.",
-    "wk_p": "Masters Gym is a kickboxing and Thai boxing club in Stockholm. The new site went live in December 2026.",
     "wk_case": "See the full case",
-    "c_was": "Before",
-    "c_now": "Now",
-    "c1": "Booking a trial",
-    "c1a": "One email link, on one page",
-    "c1b": "A short form, within reach from 27 places on the site",
-    "c2": "Prices",
-    "c2a": "Not on the site",
-    "c2b": "Shown openly, one tap from signing up",
-    "c3": "Timetable",
-    "c3a": "A photo of a poster",
-    "c3b": "Live, sorted by level, and synced to members' own calendars",
-    "c4": "Offers",
-    "c4a": "A seasonal banner, changed by hand",
-    "c4b": "Published by the club itself, live in about a minute",
-    "c5": "Languages",
-    "c5a": "Swedish only",
-    "c5b": "Swedish and English, on every page",
     "sp_you": "What you do",
     "sp_we": "What we do",
     "y1": "Change text and images",
@@ -834,7 +805,10 @@
     "y3": "Publish news and offers",
     "w1": "Design and build the site",
     "w2": "Host it and keep it secure",
-    "w3": "Backups, updates and maintenance"
+    "w3": "Backups, updates and maintenance",
+    "fw_h2": "Selected work",
+    "fw_cat_mg": "A new website for a Stockholm kickboxing club, built to turn visitors into members.",
+    "care_cap": "A client publishing an offer on their own site."
   },
   "sv": {
     "hero_h1_1": "Skräddarsydda webbplatser.",
@@ -845,11 +819,6 @@
     "fw_preview_link": "Besök mastersgym.se",
     "fw_yours": "Ert företag?",
     "fw_yours_cta": "Få ett gratis första utkast av er nya startsida",
-    "ft_h": "Klubben styr sajten. Inte tvärtom.",
-    "ft_p": "Masters Gym redigerar sin egen hemsida i vanliga textfält. Ingen kod, ingen utvecklare, inga formateringsregler. Sajten sköter designen.",
-    "ft_l1": "Kampanjer går live på en minut och plockar ner sig själva på slutdatumet",
-    "ft_l2": "Besökare bokar provpass med ett sms som redan är skrivet",
-    "ft_l3": "Coachtexter, priser, nyheter och schemat, på svenska och engelska",
     "ft_link": "Testa den interaktiva genomgången",
     "care_h2": "Ni driver företaget.<br>Vi sköter sajten.",
     "contact_h2": "Vill ni hellre prata om ett projekt först?",
@@ -916,26 +885,7 @@
     "hero_go": "Få ett gratis första utkast",
     "st_new": "Nya sajten",
     "st_old": "Gamla sajten",
-    "wk_h2": "Den gamla sajten sa att klubben fanns. Den nya är byggd för att få in folk genom dörren.",
-    "wk_p": "Masters Gym är en klubb för kickboxning och thaiboxning i Stockholm. Den nya sajten lanserades i december 2026.",
     "wk_case": "Se hela caset",
-    "c_was": "Före",
-    "c_now": "Nu",
-    "c1": "Boka provpass",
-    "c1a": "En mejllänk, på en sida",
-    "c1b": "Ett kort formulär, nåbart från 27 ställen på sajten",
-    "c2": "Priser",
-    "c2a": "Fanns inte på sajten",
-    "c2b": "Visas öppet, ett tryck från att bli medlem",
-    "c3": "Schema",
-    "c3a": "Ett foto av en affisch",
-    "c3b": "Alltid aktuellt, sorterat på nivå och synkat till medlemmarnas egna kalendrar",
-    "c4": "Erbjudanden",
-    "c4a": "En säsongsbanner som byttes för hand",
-    "c4b": "Publiceras av klubben själv, ute på ungefär en minut",
-    "c5": "Språk",
-    "c5a": "Bara svenska",
-    "c5b": "Svenska och engelska, på varje sida",
     "sp_you": "Det ni gör",
     "sp_we": "Det vi gör",
     "y1": "Ändra texter och bilder",
@@ -943,7 +893,10 @@
     "y3": "Publicera nyheter och erbjudanden",
     "w1": "Designa och bygga sajten",
     "w2": "Drifta den och hålla den säker",
-    "w3": "Backuper, uppdateringar och underhåll"
+    "w3": "Backuper, uppdateringar och underhåll",
+    "fw_h2": "Utvalda projekt",
+    "fw_cat_mg": "En ny hemsida för en kickboxningsklubb i Stockholm, byggd för att göra besökare till medlemmar.",
+    "care_cap": "En kund publicerar ett erbjudande på sin egen sajt."
   },
   "th": {
     "hero_h1_1": "เว็บไซต์ที่ออกแบบเฉพาะ",
@@ -953,11 +906,6 @@
     "hero_cta": "คุยเรื่องโปรเจกต์",
     "fw_yours": "ธุรกิจของคุณ?",
     "fw_yours_cta": "รับแบบร่างหน้าแรกเว็บไซต์ใหม่ของคุณฟรี",
-    "ft_h": "ยิมเป็นผู้ดูแลเว็บไซต์เอง ไม่ใช่ในทางกลับกัน",
-    "ft_p": "Masters Gym แก้ไขเว็บไซต์ของตัวเองผ่านช่องข้อความธรรมดา ไม่ต้องเขียนโค้ด ไม่ต้องพึ่งนักพัฒนา เว็บไซต์จัดการเรื่องดีไซน์ให้เอง",
-    "ft_l1": "แคมเปญเผยแพร่ได้ในหนึ่งนาที และปิดตัวเองเมื่อถึงวันสิ้นสุด",
-    "ft_l2": "ผู้เยี่ยมชมจองคลาสทดลองด้วยข้อความ SMS ที่เขียนไว้ให้แล้ว",
-    "ft_l3": "ประวัติโค้ช ราคา ข่าวสาร และตารางเรียน ทั้งภาษาสวีเดนและอังกฤษ",
     "ft_link": "ลองทัวร์แบบอินเทอร์แอคทีฟ",
     "fw_preview_link": "เยี่ยมชม mastersgym.se",
     "care_h2": "คุณบริหารธุรกิจ<br>เราดูแลเว็บไซต์",
@@ -1025,26 +973,7 @@
     "hero_go": "รับแบบร่างแรกฟรี",
     "st_new": "เว็บไซต์ใหม่",
     "st_old": "เว็บไซต์เก่า",
-    "wk_h2": "เว็บไซต์เก่าแค่บอกว่ามียิมอยู่ เว็บไซต์ใหม่สร้างมาเพื่อพาคนเข้ามาฝึก",
-    "wk_p": "Masters Gym คือยิมคิกบ็อกซิ่งและมวยไทยในสตอกโฮล์ม เว็บไซต์ใหม่เปิดตัวในเดือนธันวาคม 2026",
     "wk_case": "ดูกรณีศึกษาฉบับเต็ม",
-    "c_was": "ก่อน",
-    "c_now": "ตอนนี้",
-    "c1": "จองคลาสทดลอง",
-    "c1a": "ลิงก์อีเมลเดียวในหน้าเดียว",
-    "c1b": "ฟอร์มสั้นๆ ที่เข้าถึงได้จาก 27 จุดบนเว็บไซต์",
-    "c2": "ราคา",
-    "c2a": "ไม่มีบนเว็บไซต์",
-    "c2b": "แสดงอย่างเปิดเผย แตะครั้งเดียวเพื่อสมัคร",
-    "c3": "ตารางเรียน",
-    "c3a": "รูปถ่ายโปสเตอร์",
-    "c3b": "อัปเดตสด แยกตามระดับ และซิงก์กับปฏิทินของสมาชิก",
-    "c4": "ข้อเสนอพิเศษ",
-    "c4a": "แบนเนอร์ตามฤดูกาลที่ต้องเปลี่ยนด้วยมือ",
-    "c4b": "ยิมเผยแพร่เอง ขึ้นเว็บภายในประมาณหนึ่งนาที",
-    "c5": "ภาษา",
-    "c5a": "ภาษาสวีเดนเท่านั้น",
-    "c5b": "ภาษาสวีเดนและอังกฤษทุกหน้า",
     "sp_you": "สิ่งที่คุณทำ",
     "sp_we": "สิ่งที่เราทำ",
     "y1": "แก้ไขข้อความและรูปภาพ",
@@ -1052,7 +981,10 @@
     "y3": "เผยแพร่ข่าวสารและข้อเสนอ",
     "w1": "ออกแบบและสร้างเว็บไซต์",
     "w2": "ดูแลโฮสติ้งและความปลอดภัย",
-    "w3": "สำรองข้อมูล อัปเดต และบำรุงรักษา"
+    "w3": "สำรองข้อมูล อัปเดต และบำรุงรักษา",
+    "fw_h2": "ผลงานที่คัดสรร",
+    "fw_cat_mg": "เว็บไซต์ใหม่สำหรับยิมคิกบ็อกซิ่งในสตอกโฮล์ม สร้างมาเพื่อเปลี่ยนผู้เข้าชมเป็นสมาชิก",
+    "care_cap": "ลูกค้าเผยแพร่ข้อเสนอบนเว็บไซต์ของตัวเอง"
   }
 };
 
@@ -1064,7 +996,7 @@
     }
   };
 </script>
-<script src="nav.js?v=20261229"></script>
+<script src="nav.js?v=20261229b"></script>
 
 </body>
 </html>

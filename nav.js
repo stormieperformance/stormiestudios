@@ -137,6 +137,46 @@
   }
   applyLang(savedLang);
 
+  // ---------- Buttons: lean towards the pointer, roll over, and spark when pressed ----------
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function sparks(x, y) {
+    for (var i = 0; i < 9; i++) {
+      var el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      el.setAttribute('viewBox', '0 0 92 212'); el.setAttribute('class', 'spark'); el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<polygon points="92,0 29,112 41,113 0,212 65,93 53,94"/>';
+      el.style.left = x + 'px'; el.style.top = y + 'px';
+      document.body.appendChild(el);
+      var a = (i / 9) * Math.PI * 2 + Math.random() * 0.5, d = 75 + Math.random() * 55, turn = a * 57.3 + 65;
+      el.animate([
+        { transform: 'rotate(' + turn + 'deg) scale(0.4)', opacity: 1 },
+        { transform: 'translate(' + Math.cos(a) * d + 'px,' + Math.sin(a) * d + 'px) rotate(' + turn + 'deg) scale(' + (0.8 + Math.random() * 0.7) + ')', opacity: 1, offset: 0.7 },
+        { transform: 'translate(' + Math.cos(a) * d * 1.25 + 'px,' + Math.sin(a) * d * 1.25 + 'px) rotate(' + turn + 'deg) scale(0.2)', opacity: 0 }
+      ], { duration: 620 + Math.random() * 200, easing: 'cubic-bezier(0.1, 0.8, 0.3, 1)' }).onfinish = (function (n) { return function () { n.remove(); }; })(el);
+    }
+  }
+  document.querySelectorAll('.go').forEach(function (b) {
+    if (canHover) {
+      b.addEventListener('pointerenter', function () { b.classList.add('is-on'); });
+      b.addEventListener('pointermove', function (e) {
+        if (calm) return;
+        var r = b.getBoundingClientRect();
+        var mx = parseFloat(b.style.getPropertyValue('--mx')) || 0, my = parseFloat(b.style.getPropertyValue('--my')) || 0;
+        b.style.setProperty('--mx', ((e.clientX - (r.left - mx + r.width / 2)) * 0.12).toFixed(1) + 'px');
+        b.style.setProperty('--my', ((e.clientY - (r.top - my + r.height / 2)) * 0.25).toFixed(1) + 'px');
+      });
+      b.addEventListener('pointerleave', function () { b.classList.remove('is-on'); b.style.removeProperty('--mx'); b.style.removeProperty('--my'); });
+    } else {
+      // on a phone the roll plays on tap
+      b.addEventListener('pointerdown', function () { b.classList.add('is-on'); setTimeout(function () { b.classList.remove('is-on'); }, 700); });
+    }
+    b.addEventListener('click', function (e) {
+      if (calm) return;
+      var r = b.getBoundingClientRect(), key = !e.clientX && !e.clientY;
+      sparks(key ? r.left + r.width / 2 : e.clientX, key ? r.top + r.height / 2 : e.clientY);
+    });
+  });
+
   // Scroll reveal: fade+slide elements up into place as they enter the viewport.
   if ('IntersectionObserver' in window) {
     var revealObserver = new IntersectionObserver(function (entries) {
